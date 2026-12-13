@@ -1,0 +1,6 @@
+export type Hospital={ccn:string;name:string;state:string;city:string;system:string;hospital_type:string;overall_rating:number|null;system_evidence:string};
+export type Measure={measure_id:string;name:string;category:string;unit:string;direction:string;definition:string;methodology_url:string};
+export type Performance={id:string;ccn:string;hospital_name:string;state:string;system:string;measure_id:string;measure_name:string;category:string;period_id:string;period_label:string;value:number|null;unit:string;direction:string;value_status:string;footnote:string;footnote_text:string;comparison:string;snapshot_id:string;source_row:number;national?:number|null;gap?:{absolute:number|null;relative_percent:number|null;unfavorable:boolean|null}};
+export type Issue={id:string;ccn:string;measure_id:string;rule:string;severity:string;message:string;status:string;resolution:string;source_row:number};
+export type Initiative={id:string;title:string;ccn:string;measure_id:string;period_id:string;baseline:number;target:number;owner_role:string;hypothesis:string;status:string;actions:{text:string;due_date:string|null;done:boolean}[];cycles:{plan:string;do:string;study:string;act:string}[]};
+export const formatValue=(v:number|null|undefined,digits=1)=>v==null?'Not available':new Intl.NumberFormat('en-US',{maximumFractionDigits:digits}).format(v);

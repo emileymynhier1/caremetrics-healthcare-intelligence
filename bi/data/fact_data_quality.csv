@@ -1,0 +1,3 @@
+rule,severity,count
+foreign_key,error,275
+unavailable_value,info,79215

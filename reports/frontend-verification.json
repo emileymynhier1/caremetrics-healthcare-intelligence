@@ -1,0 +1,15 @@
+{
+  "typescript_vite_build": "passed",
+  "vite_version": "7.3.8",
+  "js_bytes_displayed_kb": 734.36,
+  "gzip_kb": 218.44,
+  "vitest": {
+    "passed": 4,
+    "duration_seconds": 2.76
+  },
+  "playwright": {
+    "passed": 8,
+    "duration_seconds": 11.4
+  },
+  "warning": "Vite bundle exceeds 500KB recommendation; no build failure."
+}

@@ -1,0 +1,35 @@
+{
+  "verified_local_date": "2026-12-12",
+  "timezone": "America/Los_Angeles",
+  "source_distributions": 21,
+  "source_rows": 1048302,
+  "accepted_facts": 213857,
+  "analyzed_facilities": 4787,
+  "supported_measures": 48,
+  "official_benchmarks": 1496,
+  "pytest_passed": 52,
+  "pytest_seconds": 2.73,
+  "vitest_passed": 4,
+  "playwright_passed": 8,
+  "dbt_tests_passed": 10,
+  "pdf_pages": {
+    "case-study/executive-brief.pdf": 2,
+    "case-study/analytical-report.pdf": 7,
+    "reports/executive-sample.pdf": 5,
+    "reports/initiative-sample.pdf": 1,
+    "reports/benchmark-sample.pdf": 5,
+    "reports/experience-sample.pdf": 3,
+    "reports/quality-sample.pdf": 2
+  },
+  "final_artifact_sha256": {
+    "bi/caremetrics-analysis.xlsx": "d4239fa94d1c599b2eb0ba12350118efc2db205ad5182c24d0cfb48d538073c5",
+    "case-study/caremetrics-case-study.pptx": "d052a9ec1c06f2c48fd73317a1bac404b6ce39781d47a6f31d259da80a71fc87"
+  },
+  "unexecuted": [
+    "Docker Compose runtime",
+    "remote GitHub Actions",
+    "Microsoft Office UI editing",
+    "Power BI Desktop"
+  ],
+  "publication": "Initial local verification snapshot from December 12, 2026. Owner authorized public source publication on December 13, 2026; current CI results are available in GitHub Actions."
+}

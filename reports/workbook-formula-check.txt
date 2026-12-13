@@ -1,0 +1,3 @@
+Business rule reviewed for Benchmark calculations!E7:M26: CMS suppressed and unavailable measurements must remain blank; guard numeric inputs and the zero-reference relative gap
+Formula checks passed (0 declared Active Selection ranges).
+Direct links passed (1 declared ranges).

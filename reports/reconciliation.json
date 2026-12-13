@@ -1,0 +1,12 @@
+{
+  "fact_values_and_original_rows_reconciled": 213857,
+  "null_values_preserved": 79215,
+  "official_benchmarks_reconciled": 1496,
+  "idempotent_counts": {
+    "fact_hospital_performance": 213857,
+    "fact_benchmark": 1496,
+    "source_snapshot": 21,
+    "fact_data_quality": 79490
+  },
+  "duration_seconds": 8.252
+}

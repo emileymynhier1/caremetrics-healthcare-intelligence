@@ -1,0 +1,11 @@
+.git
+.env
+.venv
+data
+frontend/node_modules
+frontend/dist
+case-study
+bi
+screenshots
+reports
+**/__pycache__

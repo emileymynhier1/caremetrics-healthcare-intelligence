@@ -1,0 +1,993 @@
+[
+  {
+    "accessLevel": "public",
+    "landingPage": "https://data.cms.gov/provider-data/dataset/ynj2-r877",
+    "bureauCode": [
+      "009:38"
+    ],
+    "issued": "2023-07-05",
+    "@type": "dcat:Dataset",
+    "modified": "2026-11-20",
+    "released": "2026-12-07",
+    "keyword": [
+      "Complications",
+      "Death",
+      "Mortality",
+      "Hip Knee",
+      "PSI"
+    ],
+    "contactPoint": {
+      "@type": "vcard:Contact",
+      "fn": "Hospital Compare",
+      "hasEmail": "cmsqualitysupport@servicenowservices.com",
+      "hasURL": "https://cmsqualitysupport.servicenowservices.com/qnet_qa"
+    },
+    "publisher": {
+      "@type": "org:Organization",
+      "name": "Centers for Medicare & Medicaid Services (CMS)"
+    },
+    "identifier": "ynj2-r877",
+    "description": "Complications and deaths - provider data. This data set includes provider-level data for the hip/knee complication measure, the CMS Patient Safety Indicators, and 30-day death rates.",
+    "title": "Complications and Deaths - Hospital",
+    "programCode": [
+      "009:000"
+    ],
+    "distribution": [
+      {
+        "@type": "dcat:Distribution",
+        "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/6af7c44d77436e5a1caac3ce39a83fe9_1795241115/Complications_and_Deaths-Hospital.csv",
+        "mediaType": "text/csv",
+        "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+        "describedByType": "application/pdf"
+      }
+    ],
+    "theme": [
+      "Hospitals"
+    ]
+  },
+  {
+    "accessLevel": "public",
+    "landingPage": "https://data.cms.gov/provider-data/dataset/qqw3-t4ie",
+    "bureauCode": [
+      "009:38"
+    ],
+    "issued": "2020-12-10",
+    "@type": "dcat:Dataset",
+    "modified": "2026-11-20",
+    "released": "2026-12-07",
+    "keyword": [
+      "Complications",
+      "Death",
+      "Mortality",
+      "Hip Knee",
+      "PSI",
+      "National"
+    ],
+    "contactPoint": {
+      "@type": "vcard:Contact",
+      "fn": "Hospital Compare",
+      "hasEmail": "cmsqualitysupport@servicenowservices.com",
+      "hasURL": "https://cmsqualitysupport.servicenowservices.com/qnet_qa"
+    },
+    "publisher": {
+      "@type": "org:Organization",
+      "name": "Centers for Medicare & Medicaid Services (CMS)"
+    },
+    "identifier": "qqw3-t4ie",
+    "description": "Complications and deaths - national data. This data set includes national-level data for the hip/knee complication measure, the CMS Patient Safety Indicators, and 30-day death rates.",
+    "title": "Complications and Deaths - National",
+    "programCode": [
+      "009:000"
+    ],
+    "distribution": [
+      {
+        "@type": "dcat:Distribution",
+        "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/aba37eca11edcd4272afff9e6dc78bda_1795241115/Complications_and_Deaths-National.csv",
+        "mediaType": "text/csv",
+        "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+        "describedByType": "application/pdf"
+      }
+    ],
+    "theme": [
+      "Hospitals"
+    ]
+  },
+  {
+    "accessLevel": "public",
+    "landingPage": "https://data.cms.gov/provider-data/dataset/bs2r-24vh",
+    "bureauCode": [
+      "009:38"
+    ],
+    "issued": "2020-12-10",
+    "@type": "dcat:Dataset",
+    "modified": "2026-11-20",
+    "released": "2026-12-07",
+    "keyword": [
+      "Complications",
+      "Death",
+      "Mortality",
+      "Hip Knee",
+      "PSI",
+      "State"
+    ],
+    "contactPoint": {
+      "@type": "vcard:Contact",
+      "fn": "Hospital Compare",
+      "hasEmail": "cmsqualitysupport@servicenowservices.com",
+      "hasURL": "https://cmsqualitysupport.servicenowservices.com/qnet_qa"
+    },
+    "publisher": {
+      "@type": "org:Organization",
+      "name": "Centers for Medicare & Medicaid Services (CMS)"
+    },
+    "identifier": "bs2r-24vh",
+    "description": "Complications and deaths - state data. This data set includes state-level data for the hip/knee complication measure, the CMS Patient Safety Indicators, and 30-day death rates.",
+    "title": "Complications and Deaths - State",
+    "programCode": [
+      "009:000"
+    ],
+    "distribution": [
+      {
+        "@type": "dcat:Distribution",
+        "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/247bb4364e310313773d74ccb0fb3231_1795241116/Complications_and_Deaths-State.csv",
+        "mediaType": "text/csv",
+        "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+        "describedByType": "application/pdf"
+      }
+    ],
+    "theme": [
+      "Hospitals"
+    ]
+  },
+  {
+    "accessLevel": "public",
+    "landingPage": "https://data.cms.gov/provider-data/dataset/y9us-9xdf",
+    "bureauCode": [
+      "009:38"
+    ],
+    "issued": "2020-12-10",
+    "@type": "dcat:Dataset",
+    "modified": "2025-09-18",
+    "released": "2026-11-12",
+    "keyword": [
+      "General Information"
+    ],
+    "contactPoint": {
+      "@type": "vcard:Contact",
+      "fn": "Hospital Compare",
+      "hasEmail": "cmsqualitysupport@servicenowservices.com",
+      "hasURL": "https://cmsqualitysupport.servicenowservices.com/qnet_qa"
+    },
+    "publisher": {
+      "@type": "org:Organization",
+      "name": "Centers for Medicare & Medicaid Services (CMS)"
+    },
+    "identifier": "y9us-9xdf",
+    "description": "The footnote crosswalk displays a list of footnotes and their summary.",
+    "title": "Footnote Crosswalk",
+    "programCode": [
+      "009:000"
+    ],
+    "distribution": [
+      {
+        "@type": "dcat:Distribution",
+        "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/f29bb7c812e242f6edfef0a4b7d0eaca_1760630713/Footnote_Crosswalk.csv",
+        "mediaType": "text/csv",
+        "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+        "describedByType": "application/pdf"
+      }
+    ],
+    "theme": [
+      "Hospitals"
+    ]
+  },
+  {
+    "accessLevel": "public",
+    "landingPage": "https://data.cms.gov/provider-data/dataset/dgck-syfz",
+    "bureauCode": [
+      "009:38"
+    ],
+    "issued": "2026-10-19",
+    "@type": "dcat:Dataset",
+    "modified": "2026-10-19",
+    "released": "2026-11-12",
+    "keyword": [
+      "CAHPS",
+      "Patient Survey",
+      "Patient Experience of Care",
+      "Survey"
+    ],
+    "contactPoint": {
+      "@type": "vcard:Contact",
+      "fn": "Hospital Compare",
+      "hasEmail": "cmsqualitysupport@servicenowservices.com",
+      "hasURL": "https://cmsqualitysupport.servicenowservices.com/qnet_qa"
+    },
+    "publisher": {
+      "@type": "org:Organization",
+      "name": "Centers for Medicare & Medicaid Services (CMS)"
+    },
+    "identifier": "dgck-syfz",
+    "description": "A list of hospital ratings for the Hospital Consumer Assessment of Healthcare Providers and Systems (HCAHPS). HCAHPS is a national, standardized survey of hospital patients about their experiences during a recent inpatient hospital stay.",
+    "title": "Patient survey (HCAHPS) - Hospital",
+    "programCode": [
+      "009:000"
+    ],
+    "distribution": [
+      {
+        "@type": "dcat:Distribution",
+        "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/78a50346fbe828ea0ce2837847af6a7c_1792599592/HCAHPS-Hospital.csv",
+        "mediaType": "text/csv",
+        "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+        "describedByType": "application/pdf"
+      }
+    ],
+    "theme": [
+      "Hospitals"
+    ]
+  },
+  {
+    "accessLevel": "public",
+    "landingPage": "https://data.cms.gov/provider-data/dataset/99ue-w85f",
+    "bureauCode": [
+      "009:38"
+    ],
+    "issued": "2020-12-10",
+    "@type": "dcat:Dataset",
+    "modified": "2026-10-19",
+    "released": "2026-11-12",
+    "keyword": [
+      "CAHPS",
+      "Patient Survey",
+      "Patient Experience of Care",
+      "Survey",
+      "National"
+    ],
+    "contactPoint": {
+      "@type": "vcard:Contact",
+      "fn": "Hospital Compare",
+      "hasEmail": "cmsqualitysupport@servicenowservices.com",
+      "hasURL": "https://cmsqualitysupport.servicenowservices.com/qnet_qa"
+    },
+    "publisher": {
+      "@type": "org:Organization",
+      "name": "Centers for Medicare & Medicaid Services (CMS)"
+    },
+    "identifier": "99ue-w85f",
+    "description": "The national average for the HCAHPS survey categories. HCAHPS is a national, standardized survey of hospital patients about their experiences during a recent inpatient hospital stay.",
+    "title": "Patient survey (HCAHPS) - National",
+    "programCode": [
+      "009:000"
+    ],
+    "distribution": [
+      {
+        "@type": "dcat:Distribution",
+        "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/08eefc5ab7c6cce7b3555fd79b0d8eec_1792599600/HCAHPS-National.csv",
+        "mediaType": "text/csv",
+        "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+        "describedByType": "application/pdf"
+      }
+    ],
+    "theme": [
+      "Hospitals"
+    ]
+  },
+  {
+    "accessLevel": "public",
+    "landingPage": "https://data.cms.gov/provider-data/dataset/84jm-wiui",
+    "bureauCode": [
+      "009:38"
+    ],
+    "issued": "2020-12-10",
+    "@type": "dcat:Dataset",
+    "modified": "2026-10-19",
+    "released": "2026-11-12",
+    "keyword": [
+      "CAHPS",
+      "Patient Survey",
+      "Patient Experience of Care",
+      "Survey",
+      "State"
+    ],
+    "contactPoint": {
+      "@type": "vcard:Contact",
+      "fn": "Hospital Compare",
+      "hasEmail": "cmsqualitysupport@servicenowservices.com",
+      "hasURL": "https://cmsqualitysupport.servicenowservices.com/qnet_qa"
+    },
+    "publisher": {
+      "@type": "org:Organization",
+      "name": "Centers for Medicare & Medicaid Services (CMS)"
+    },
+    "identifier": "84jm-wiui",
+    "description": "A list of the state averages for the HCAHPS survey responses. HCAHPS is a national, standardized survey of hospital patients about their experiences during a recent inpatient hospital stay.",
+    "title": "Patient survey (HCAHPS) - State",
+    "programCode": [
+      "009:000"
+    ],
+    "distribution": [
+      {
+        "@type": "dcat:Distribution",
+        "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/e4ca53701c73500a3188874f2bbd2854_1792599605/HCAHPS-State.csv",
+        "mediaType": "text/csv",
+        "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+        "describedByType": "application/pdf"
+      }
+    ],
+    "theme": [
+      "Hospitals"
+    ]
+  },
+  {
+    "accessLevel": "public",
+    "landingPage": "https://data.cms.gov/provider-data/dataset/77hc-ibv8",
+    "bureauCode": [
+      "009:38"
+    ],
+    "issued": "2023-07-05",
+    "@type": "dcat:Dataset",
+    "modified": "2026-10-19",
+    "released": "2026-11-12",
+    "keyword": [
+      "Healthcare Associated Infections",
+      "MRSA",
+      "Surgical Site Infections",
+      "Central Line Associated Blood Stream Infections",
+      "Catheter Associated Urinary Tract Infections",
+      "C.Difficile"
+    ],
+    "contactPoint": {
+      "@type": "vcard:Contact",
+      "fn": "Hospital Compare",
+      "hasEmail": "cmsqualitysupport@servicenowservices.com",
+      "hasURL": "https://cmsqualitysupport.servicenowservices.com/qnet_qa"
+    },
+    "publisher": {
+      "@type": "org:Organization",
+      "name": "Centers for Medicare & Medicaid Services (CMS)"
+    },
+    "identifier": "77hc-ibv8",
+    "description": "The Healthcare-Associated Infection (HAI) measures - provider data. These measures are developed by Centers for Disease Control and Prevention (CDC) and collected through the National Healthcare Safety Network (NHSN). They provide information on infections that occur while the patient is in the hospital. These infections can be related to devices, such as central lines and urinary catheters, or spread from patient to patient after contact with an infected person or surface. Many healthcare associated infections can be prevented when the hospitals use CDC-recommended infection control steps.",
+    "title": "Healthcare Associated Infections - Hospital",
+    "programCode": [
+      "009:000"
+    ],
+    "distribution": [
+      {
+        "@type": "dcat:Distribution",
+        "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/43825e12dc0c923df9ba5cbdf473c9d5_1792599610/Healthcare_Associated_Infections-Hospital.csv",
+        "mediaType": "text/csv",
+        "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+        "describedByType": "application/pdf"
+      }
+    ],
+    "theme": [
+      "Hospitals"
+    ]
+  },
+  {
+    "accessLevel": "public",
+    "landingPage": "https://data.cms.gov/provider-data/dataset/yd3s-jyhd",
+    "bureauCode": [
+      "009:38"
+    ],
+    "issued": "2020-12-10",
+    "@type": "dcat:Dataset",
+    "modified": "2026-10-19",
+    "released": "2026-11-12",
+    "keyword": [
+      "Healthcare Associated Infections",
+      "MRSA",
+      "Surgical Site Infections",
+      "Central Line Associated Blood Stream Infections",
+      "Catheter Associated Urinary Tract Infections",
+      "C.Difficile",
+      "National"
+    ],
+    "contactPoint": {
+      "@type": "vcard:Contact",
+      "fn": "Hospital Compare",
+      "hasEmail": "cmsqualitysupport@servicenowservices.com",
+      "hasURL": "https://cmsqualitysupport.servicenowservices.com/qnet_qa"
+    },
+    "publisher": {
+      "@type": "org:Organization",
+      "name": "Centers for Medicare & Medicaid Services (CMS)"
+    },
+    "identifier": "yd3s-jyhd",
+    "description": "The Healthcare-Associated Infections (HAI) measures - national data. These measures are developed by Centers for Disease Control and Prevention (CDC) and collected through the National Healthcare Safety Network (NHSN). They provide information on infections that occur while the patient is in the hospital. These infections can be related to devices, such as central lines and urinary catheters, or spread from patient to patient after contact with an infected person or surface. Many healthcare associated infections can be prevented when the hospitals use CDC-recommended infection control steps.",
+    "title": "Healthcare Associated Infections - National",
+    "programCode": [
+      "009:000"
+    ],
+    "distribution": [
+      {
+        "@type": "dcat:Distribution",
+        "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/a87585b27c50c3899eec6a857958a5f0_1792599613/Healthcare_Associated_Infections-National.csv",
+        "mediaType": "text/csv",
+        "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+        "describedByType": "application/pdf"
+      }
+    ],
+    "theme": [
+      "Hospitals"
+    ]
+  },
+  {
+    "accessLevel": "public",
+    "landingPage": "https://data.cms.gov/provider-data/dataset/k2ze-bqvw",
+    "bureauCode": [
+      "009:38"
+    ],
+    "issued": "2020-12-10",
+    "@type": "dcat:Dataset",
+    "modified": "2026-10-19",
+    "released": "2026-11-12",
+    "keyword": [
+      "Healthcare Associated Infections",
+      "MRSA",
+      "Surgical Site Infections",
+      "Central Line Associated Blood Stream Infections",
+      "Catheter Associated Urinary Tract Infections",
+      "C.Difficile",
+      "State"
+    ],
+    "contactPoint": {
+      "@type": "vcard:Contact",
+      "fn": "Hospital Compare",
+      "hasEmail": "cmsqualitysupport@servicenowservices.com",
+      "hasURL": "https://cmsqualitysupport.servicenowservices.com/qnet_qa"
+    },
+    "publisher": {
+      "@type": "org:Organization",
+      "name": "Centers for Medicare & Medicaid Services (CMS)"
+    },
+    "identifier": "k2ze-bqvw",
+    "description": "The Healthcare-Associated Infections (HAI) measures - state data. These measures are developed by Centers for Disease Control and Prevention (CDC) and collected through the National Healthcare Safety Network (NHSN). They provide information on infections that occur while the patient is in the hospital. These infections can be related to devices, such as central lines and urinary catheters, or spread from patient to patient after contact with an infected person or surface. Many healthcare associated infections can be prevented when the hospitals use CDC-recommended infection control steps.",
+    "title": "Healthcare Associated Infections - State",
+    "programCode": [
+      "009:000"
+    ],
+    "distribution": [
+      {
+        "@type": "dcat:Distribution",
+        "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/27986ce2f1193d3fcad7fa1bddc93c3b_1792599620/Healthcare_Associated_Infections-State.csv",
+        "mediaType": "text/csv",
+        "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+        "describedByType": "application/pdf"
+      }
+    ],
+    "theme": [
+      "Hospitals"
+    ]
+  },
+  {
+    "accessLevel": "public",
+    "landingPage": "https://data.cms.gov/provider-data/dataset/xubh-q36u",
+    "bureauCode": [
+      "009:38"
+    ],
+    "issued": "2025-01-08",
+    "@type": "dcat:Dataset",
+    "modified": "2026-10-26",
+    "released": "2026-11-12",
+    "keyword": [
+      "General Information",
+      "Address",
+      "Overall Hospital Rating"
+    ],
+    "contactPoint": {
+      "@type": "vcard:Contact",
+      "fn": "Hospital Compare",
+      "hasEmail": "cmsqualitysupport@servicenowservices.com",
+      "hasURL": "https://cmsqualitysupport.servicenowservices.com/qnet_qa"
+    },
+    "publisher": {
+      "@type": "org:Organization",
+      "name": "Centers for Medicare & Medicaid Services (CMS)"
+    },
+    "identifier": "xubh-q36u",
+    "description": "A list of all hospitals that have been registered with Medicare. The list includes addresses, phone numbers, hospital type, and overall hospital rating.",
+    "title": "Hospital General Information",
+    "programCode": [
+      "009:000"
+    ],
+    "distribution": [
+      {
+        "@type": "dcat:Distribution",
+        "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/d3bf87c5505155f549d603688414f3c6_1793059553/Hospital_General_Information_2.csv",
+        "mediaType": "text/csv",
+        "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+        "describedByType": "application/pdf"
+      }
+    ],
+    "theme": [
+      "Hospitals"
+    ]
+  },
+  {
+    "accessLevel": "public",
+    "landingPage": "https://data.cms.gov/provider-data/dataset/yq43-i98g",
+    "bureauCode": [
+      "009:38"
+    ],
+    "issued": "2024-01-08",
+    "@type": "dcat:Dataset",
+    "modified": "2026-01-26",
+    "released": "2026-11-12",
+    "keyword": [
+      "PSI",
+      "Complications",
+      "Hospital-Acquired Condition",
+      "Healthcare Associated Infections",
+      "Surgical Site Infections",
+      "MRSA",
+      "Catheter Associated Urinary Tract Infections",
+      "Central Line Associated Blood Stream Infections",
+      "C.Difficile"
+    ],
+    "contactPoint": {
+      "@type": "vcard:Contact",
+      "fn": "Hospital Compare",
+      "hasEmail": "cmsqualitysupport@servicenowservices.com",
+      "hasURL": "https://cmsqualitysupport.servicenowservices.com/qnet_qa"
+    },
+    "publisher": {
+      "@type": "org:Organization",
+      "name": "Centers for Medicare & Medicaid Services (CMS)"
+    },
+    "identifier": "yq43-i98g",
+    "description": "Hospital-Acquired Condition (HAC) Reduction Program (HACRP) - In October 2014, CMS began reducing Medicare fee-for-service payments for subsection (d) hospitals that rank in the worst-performing quartile with respect to hospital-acquired condition (HAC) quality measures. Hospitals with a Total HAC Score above the 75th percentile of the Total HAC Score distribution will be subject to a 1-percent payment reduction. This table contains hospitals' measure and Total HAC scores. The Total HAC Score is calculated as the equally weighted average of hospitals' individual measure scores.",
+    "title": "Hospital-Acquired Condition (HAC) Reduction Program",
+    "programCode": [
+      "009:000"
+    ],
+    "distribution": [
+      {
+        "@type": "dcat:Distribution",
+        "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/74be67fd6833391f578abb5605d03ce6_1770163605/FY_2026_HAC_Reduction_Program_Hospital.csv",
+        "mediaType": "text/csv",
+        "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+        "describedByType": "application/pdf"
+      }
+    ],
+    "theme": [
+      "Hospitals"
+    ]
+  },
+  {
+    "accessLevel": "public",
+    "landingPage": "https://data.cms.gov/provider-data/dataset/9n3s-kdb3",
+    "bureauCode": [
+      "009:38"
+    ],
+    "issued": "2020-12-10",
+    "@type": "dcat:Dataset",
+    "modified": "2026-01-26",
+    "released": "2026-11-12",
+    "keyword": [
+      "Hospital Readmissions Reduction Program",
+      "Readmissions",
+      "Acute Myocardial Infarction",
+      "Heart Failure",
+      "Pneumonia",
+      "Chronic Obstructive Pulmonary Disease",
+      "Total Hip and/or Total Knee Arthroplasty",
+      "Coronary Artery Bypass Graft"
+    ],
+    "contactPoint": {
+      "@type": "vcard:Contact",
+      "fn": "Hospital Compare",
+      "hasEmail": "cmsqualitysupport@servicenowservices.com",
+      "hasURL": "https://cmsqualitysupport.servicenowservices.com/qnet_qa"
+    },
+    "publisher": {
+      "@type": "org:Organization",
+      "name": "Centers for Medicare & Medicaid Services (CMS)"
+    },
+    "identifier": "9n3s-kdb3",
+    "description": "In October 2012, CMS began reducing Medicare payments for subsection(d) hospitals with excess readmissions under the Hospital Readmissions Reduction Program (HRRP). Excess readmissions are measured by a ratio, calculated by dividing a hospital's predicted rate of readmissions for heart attack (AMI), heart failure (HF), pneumonia, chronic obstructive pulmonary disease (COPD), hip/knee replacement (THA/TKA), and coronary artery bypass graft surgery (CABG) by the expected rate of readmissions, based on an average hospital with similar patients.",
+    "title": "Hospital Readmissions Reduction Program",
+    "programCode": [
+      "009:000"
+    ],
+    "distribution": [
+      {
+        "@type": "dcat:Distribution",
+        "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/a171bc36c488d3e0dc33ec63abb469a6_1770163617/FY_2026_Hospital_Readmissions_Reduction_Program_Hospital.csv",
+        "mediaType": "text/csv",
+        "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+        "describedByType": "application/pdf"
+      }
+    ],
+    "theme": [
+      "Hospitals"
+    ]
+  },
+  {
+    "accessLevel": "public",
+    "landingPage": "https://data.cms.gov/provider-data/dataset/ypbt-wvdk",
+    "bureauCode": [
+      "009:38"
+    ],
+    "issued": "2023-07-05",
+    "@type": "dcat:Dataset",
+    "modified": "2026-01-26",
+    "released": "2026-11-12",
+    "keyword": [
+      "Value Based Purchasing",
+      "Linking Quality to Payment",
+      "Total Performance Score",
+      "Achievement",
+      "Performance",
+      "Efficiency and Cost Reduction Domain",
+      "Efficiency",
+      "Clinical Outcomes",
+      "CAHPS",
+      "Patient Experience of Care"
+    ],
+    "contactPoint": {
+      "@type": "vcard:Contact",
+      "fn": "Hospital Compare",
+      "hasEmail": "cmsqualitysupport@servicenowservices.com",
+      "hasURL": "https://cmsqualitysupport.servicenowservices.com/qnet_qa"
+    },
+    "publisher": {
+      "@type": "org:Organization",
+      "name": "Centers for Medicare & Medicaid Services (CMS)"
+    },
+    "identifier": "ypbt-wvdk",
+    "description": "A list of hospitals participating in the FY 2026 Hospital VBP Program and their domain scores and Total Performance Scores.",
+    "title": "Hospital Value-Based Purchasing (HVBP) - Total Performance Score",
+    "programCode": [
+      "009:000"
+    ],
+    "distribution": [
+      {
+        "@type": "dcat:Distribution",
+        "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/5551d4839c1dd75e3f7fe1310a1e2369_1770163628/hvbp_tps.csv",
+        "mediaType": "text/csv",
+        "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+        "describedByType": "application/pdf"
+      }
+    ],
+    "theme": [
+      "Hospitals"
+    ]
+  },
+  {
+    "accessLevel": "public",
+    "landingPage": "https://data.cms.gov/provider-data/dataset/4j6d-yzce",
+    "bureauCode": [
+      "009:38"
+    ],
+    "issued": "2020-12-10",
+    "@type": "dcat:Dataset",
+    "modified": "2026-10-19",
+    "released": "2026-11-12",
+    "keyword": [
+      "Data Collection Period",
+      "Reporting Period"
+    ],
+    "contactPoint": {
+      "@type": "vcard:Contact",
+      "fn": "Hospital Compare",
+      "hasEmail": "cmsqualitysupport@servicenowservices.com",
+      "hasURL": "https://cmsqualitysupport.servicenowservices.com/qnet_qa"
+    },
+    "publisher": {
+      "@type": "org:Organization",
+      "name": "Centers for Medicare & Medicaid Services (CMS)"
+    },
+    "identifier": "4j6d-yzce",
+    "description": "Data Collection Periods for all measures.",
+    "title": "Measure Dates",
+    "programCode": [
+      "009:000"
+    ],
+    "distribution": [
+      {
+        "@type": "dcat:Distribution",
+        "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/633113381312e1fa86c8e0ba8b14ed0f_1792599851/Measure_Dates.csv",
+        "mediaType": "text/csv",
+        "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+        "describedByType": "application/pdf"
+      }
+    ],
+    "theme": [
+      "Hospitals"
+    ]
+  },
+  {
+    "accessLevel": "public",
+    "landingPage": "https://data.cms.gov/provider-data/dataset/yv7e-xc69",
+    "bureauCode": [
+      "009:38"
+    ],
+    "issued": "2023-07-05",
+    "@type": "dcat:Dataset",
+    "modified": "2026-10-19",
+    "released": "2026-11-12",
+    "keyword": [
+      "Timely and Effective Care",
+      "Emergency Department"
+    ],
+    "contactPoint": {
+      "@type": "vcard:Contact",
+      "fn": "Hospital Compare",
+      "hasEmail": "cmsqualitysupport@servicenowservices.com",
+      "hasURL": "https://cmsqualitysupport.servicenowservices.com/qnet_qa"
+    },
+    "publisher": {
+      "@type": "org:Organization",
+      "name": "Centers for Medicare & Medicaid Services (CMS)"
+    },
+    "identifier": "yv7e-xc69",
+    "description": "Timely and Effective Care measures - provider data. This data set includes provider-level data for measures of cataract surgery outcome, colonoscopy follow-up, emergency department care, preventive care, and pregnancy and delivery care.",
+    "title": "Timely and Effective Care - Hospital",
+    "programCode": [
+      "009:000"
+    ],
+    "distribution": [
+      {
+        "@type": "dcat:Distribution",
+        "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/0437b5494ac61507ad90f2af6b8085a7_1792599910/Timely_and_Effective_Care-Hospital.csv",
+        "mediaType": "text/csv",
+        "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+        "describedByType": "application/pdf"
+      }
+    ],
+    "theme": [
+      "Hospitals"
+    ]
+  },
+  {
+    "accessLevel": "public",
+    "landingPage": "https://data.cms.gov/provider-data/dataset/isrn-hqyy",
+    "bureauCode": [
+      "009:38"
+    ],
+    "issued": "2020-12-10",
+    "@type": "dcat:Dataset",
+    "modified": "2026-10-19",
+    "released": "2026-11-12",
+    "keyword": [
+      "Timely and Effective Care",
+      "Emergency Department",
+      "National"
+    ],
+    "contactPoint": {
+      "@type": "vcard:Contact",
+      "fn": "Hospital Compare",
+      "hasEmail": "cmsqualitysupport@servicenowservices.com",
+      "hasURL": "https://cmsqualitysupport.servicenowservices.com/qnet_qa"
+    },
+    "publisher": {
+      "@type": "org:Organization",
+      "name": "Centers for Medicare & Medicaid Services (CMS)"
+    },
+    "identifier": "isrn-hqyy",
+    "description": "Timely and Effective Care measures - national data. This data set includes national-level data for measures of cataract surgery outcome, colonoscopy follow-up,  emergency department care, preventive care, and pregnancy and delivery care.",
+    "title": "Timely and Effective Care - National",
+    "programCode": [
+      "009:000"
+    ],
+    "distribution": [
+      {
+        "@type": "dcat:Distribution",
+        "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/b298b4a8c05addc75d1e9c9c9b2e4706_1792599916/Timely_and_Effective_Care-National.csv",
+        "mediaType": "text/csv",
+        "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+        "describedByType": "application/pdf"
+      }
+    ],
+    "theme": [
+      "Hospitals"
+    ]
+  },
+  {
+    "accessLevel": "public",
+    "landingPage": "https://data.cms.gov/provider-data/dataset/apyc-v239",
+    "bureauCode": [
+      "009:38"
+    ],
+    "issued": "2020-12-10",
+    "@type": "dcat:Dataset",
+    "modified": "2026-10-19",
+    "released": "2026-11-12",
+    "keyword": [
+      "Timely and Effective Care",
+      "Emergency Department",
+      "State"
+    ],
+    "contactPoint": {
+      "@type": "vcard:Contact",
+      "fn": "Hospital Compare",
+      "hasEmail": "cmsqualitysupport@servicenowservices.com",
+      "hasURL": "https://cmsqualitysupport.servicenowservices.com/qnet_qa"
+    },
+    "publisher": {
+      "@type": "org:Organization",
+      "name": "Centers for Medicare & Medicaid Services (CMS)"
+    },
+    "identifier": "apyc-v239",
+    "description": "Timely and Effective Care measures - state data. This data set includes state-level data for measures of cataract surgery outcome, colonoscopy follow-up, emergency department care, preventive care, and pregnancy and delivery care.",
+    "title": "Timely and Effective Care - State",
+    "programCode": [
+      "009:000"
+    ],
+    "distribution": [
+      {
+        "@type": "dcat:Distribution",
+        "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/c4f74a440cc6ce4ed941fa3c9de2ab58_1792599922/Timely_and_Effective_Care-State.csv",
+        "mediaType": "text/csv",
+        "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+        "describedByType": "application/pdf"
+      }
+    ],
+    "theme": [
+      "Hospitals"
+    ]
+  },
+  {
+    "accessLevel": "public",
+    "landingPage": "https://data.cms.gov/provider-data/dataset/632h-zaca",
+    "bureauCode": [
+      "009:38"
+    ],
+    "issued": "2023-07-05",
+    "@type": "dcat:Dataset",
+    "modified": "2026-10-20",
+    "released": "2026-11-12",
+    "keyword": [
+      "Unplanned Hospital Visits",
+      "Readmissions",
+      "Excess Days in Acute Care",
+      "Outpatient Surgery",
+      "Outpatient",
+      "Pneumonia",
+      "Acute Myocardial Infarction",
+      "Heart Failure",
+      "Chronic Obstructive Pulmonary Disease",
+      "Coronary Artery Bypass Graft",
+      "Colonoscopy",
+      "Total Hip and/or Total Knee Arthroplasty"
+    ],
+    "contactPoint": {
+      "@type": "vcard:Contact",
+      "fn": "Hospital Compare",
+      "hasEmail": "cmsqualitysupport@servicenowservices.com",
+      "hasURL": "https://cmsqualitysupport.servicenowservices.com/qnet_qa"
+    },
+    "publisher": {
+      "@type": "org:Organization",
+      "name": "Centers for Medicare & Medicaid Services (CMS)"
+    },
+    "identifier": "632h-zaca",
+    "description": "Unplanned Hospital Visits: provider data. This data set includes provider data for the hospital return days (or excess days in acute care [EDAC]) measures, the unplanned readmissions measures, and measures of unplanned hospital visits after outpatient procedures.",
+    "title": "Unplanned Hospital Visits - Hospital",
+    "programCode": [
+      "009:000"
+    ],
+    "distribution": [
+      {
+        "@type": "dcat:Distribution",
+        "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/30edc1d0417a34b58affcc2495a02b0a_1792599927/Unplanned_Hospital_Visits-Hospital.csv",
+        "mediaType": "text/csv",
+        "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+        "describedByType": "application/pdf"
+      }
+    ],
+    "theme": [
+      "Hospitals"
+    ]
+  },
+  {
+    "accessLevel": "public",
+    "landingPage": "https://data.cms.gov/provider-data/dataset/cvcs-xecj",
+    "bureauCode": [
+      "009:38"
+    ],
+    "issued": "2020-12-10",
+    "@type": "dcat:Dataset",
+    "modified": "2026-10-20",
+    "released": "2026-11-12",
+    "keyword": [
+      "Unplanned Hospital Visits",
+      "Readmissions",
+      "Excess Days in Acute Care",
+      "National",
+      "Outpatient Surgery",
+      "Outpatient",
+      "Pneumonia",
+      "Acute Myocardial Infarction",
+      "Heart Failure",
+      "Chronic Obstructive Pulmonary Disease",
+      "Coronary Artery Bypass Graft",
+      "Colonoscopy",
+      "Total Hip and/or Total Knee Arthroplasty"
+    ],
+    "contactPoint": {
+      "@type": "vcard:Contact",
+      "fn": "Hospital Compare",
+      "hasEmail": "cmsqualitysupport@servicenowservices.com",
+      "hasURL": "https://cmsqualitysupport.servicenowservices.com/qnet_qa"
+    },
+    "publisher": {
+      "@type": "org:Organization",
+      "name": "Centers for Medicare & Medicaid Services (CMS)"
+    },
+    "identifier": "cvcs-xecj",
+    "description": "Unplanned Hospital Visits: national data. This data set includes national-level data for the hospital return days (or excess days in acute care [EDAC]) measures, the unplanned readmissions measures, and measures of unplanned hospital visits after outpatient procedures.",
+    "title": "Unplanned Hospital Visits - National",
+    "programCode": [
+      "009:000"
+    ],
+    "distribution": [
+      {
+        "@type": "dcat:Distribution",
+        "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/d30b0557f1d06bee1d5646d2eaede709_1792599932/Unplanned_Hospital_Visits-National.csv",
+        "mediaType": "text/csv",
+        "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+        "describedByType": "application/pdf"
+      }
+    ],
+    "theme": [
+      "Hospitals"
+    ]
+  },
+  {
+    "accessLevel": "public",
+    "landingPage": "https://data.cms.gov/provider-data/dataset/4gkm-5ypv",
+    "bureauCode": [
+      "009:38"
+    ],
+    "issued": "2020-12-10",
+    "@type": "dcat:Dataset",
+    "modified": "2026-10-20",
+    "released": "2026-11-12",
+    "keyword": [
+      "Unplanned Hospital Visits",
+      "Readmissions",
+      "Excess Days in Acute Care",
+      "State",
+      "Outpatient Surgery",
+      "Outpatient",
+      "Pneumonia",
+      "Acute Myocardial Infarction",
+      "Heart Failure",
+      "Chronic Obstructive Pulmonary Disease",
+      "Coronary Artery Bypass Graft",
+      "Colonoscopy",
+      "Total Hip and/or Total Knee Arthroplasty"
+    ],
+    "contactPoint": {
+      "@type": "vcard:Contact",
+      "fn": "Hospital Compare",
+      "hasEmail": "cmsqualitysupport@servicenowservices.com",
+      "hasURL": "https://cmsqualitysupport.servicenowservices.com/qnet_qa"
+    },
+    "publisher": {
+      "@type": "org:Organization",
+      "name": "Centers for Medicare & Medicaid Services (CMS)"
+    },
+    "identifier": "4gkm-5ypv",
+    "description": "Unplanned Hospital Visits: state data. This data set includes state-level data for the hospital return days (or excess days in acute care [EDAC]) measures, the unplanned readmissions measures, and measures of unplanned hospital visits after outpatient procedures.",
+    "title": "Unplanned Hospital Visits - State",
+    "programCode": [
+      "009:000"
+    ],
+    "distribution": [
+      {
+        "@type": "dcat:Distribution",
+        "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/73ce05bc6ecbb5def0e859818a906f7b_1792599937/Unplanned_Hospital_Visits-State.csv",
+        "mediaType": "text/csv",
+        "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+        "describedByType": "application/pdf"
+      }
+    ],
+    "theme": [
+      "Hospitals"
+    ]
+  }
+]

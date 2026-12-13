@@ -1,0 +1,41 @@
+// Add separately as measures; preserve exact measure + period context.
+Comparable Selection =
+    HASONEVALUE(dim_measure[measure_id]) && HASONEVALUE(dim_reporting_period[period_id])
+
+Hospital Value =
+    IF([Comparable Selection] && HASONEVALUE(dim_hospital[ccn]),
+       SELECTEDVALUE(fact_hospital_performance[value]))
+
+Numeric Results = COUNT(fact_hospital_performance[value])
+Supported Rows = COUNTROWS(fact_hospital_performance)
+Reporting Coverage = DIVIDE([Numeric Results], [Supported Rows])
+
+CA Facility Mean =
+    IF([Comparable Selection],
+       CALCULATE(AVERAGE(fact_hospital_performance[value]),
+                 REMOVEFILTERS(dim_hospital), dim_hospital[state] = "CA"))
+
+CA Numeric N =
+    IF([Comparable Selection],
+       CALCULATE(COUNT(fact_hospital_performance[value]),
+                 REMOVEFILTERS(dim_hospital), dim_hospital[state] = "CA"))
+
+CMS National =
+    IF([Comparable Selection],
+       CALCULATE(SELECTEDVALUE(fact_benchmark[value]),
+                 REMOVEFILTERS(dim_hospital), fact_benchmark[geography] = "US"))
+
+CMS California =
+    IF([Comparable Selection],
+       CALCULATE(SELECTEDVALUE(fact_benchmark[value]),
+                 REMOVEFILTERS(dim_hospital), fact_benchmark[geography] = "CA"))
+
+Gap to US =
+    IF(NOT ISBLANK([Hospital Value]) && NOT ISBLANK([CMS National]),
+       [Hospital Value] - [CMS National])
+
+Relative Gap = DIVIDE([Gap to US], ABS([CMS National]))
+
+Unfavorable Gap =
+    IF(ISBLANK([Gap to US]), BLANK(),
+       IF(SELECTEDVALUE(dim_measure[direction]) = "lower", [Gap to US] > 0, [Gap to US] < 0))

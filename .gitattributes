@@ -1,0 +1,14 @@
+*.csv text eol=lf
+*.pdf binary
+*.pptx binary
+*.xlsx binary
+*.png binary
+*.jpg binary
+
+# Generated data and analytical outputs should not dominate the source-language summary.
+bi/data/** linguist-generated=true
+case-study/*.csv linguist-generated=true
+case-study/*.json linguist-generated=true
+provenance/** linguist-generated=true
+reports/** linguist-generated=true
+etl/sources.json linguist-generated=true

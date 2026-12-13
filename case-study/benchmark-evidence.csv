@@ -1,0 +1,21 @@
+ccn,hospital,measure_id,measure,period_id,unit,direction,hospital_value,official_us,official_ca,ca_facility_mean,ca_numeric_facilities,gap_to_us
+050133,Adventist Rideout,READM_30_HF,HF readmissions,2023-07-01_2025-06-30,%,lower,22.0,21.3,,21.41025641025641,273,0.6999999999999993
+050335,Adventist Sonora,READM_30_HF,HF readmissions,2023-07-01_2025-06-30,%,lower,19.6,21.3,,21.41025641025641,273,-1.6999999999999993
+050039,Enloe Health,READM_30_HF,HF readmissions,2023-07-01_2025-06-30,%,lower,20.7,21.3,,21.41025641025641,273,-0.6000000000000014
+050772,Kaiser Roseville,READM_30_HF,HF readmissions,2023-07-01_2025-06-30,%,lower,21.8,21.3,,21.41025641025641,273,0.5
+050133,Adventist Rideout,H_COMP_1_A_P,Nurse communication,2025-01-01_2025-12-31,%,higher,75.0,80.0,76.0,75.65551839464882,299,-5.0
+050335,Adventist Sonora,H_COMP_1_A_P,Nurse communication,2025-01-01_2025-12-31,%,higher,80.0,80.0,76.0,75.65551839464882,299,0.0
+050039,Enloe Health,H_COMP_1_A_P,Nurse communication,2025-01-01_2025-12-31,%,higher,77.0,80.0,76.0,75.65551839464882,299,-3.0
+050772,Kaiser Roseville,H_COMP_1_A_P,Nurse communication,2025-01-01_2025-12-31,%,higher,73.0,80.0,76.0,75.65551839464882,299,-7.0
+050133,Adventist Rideout,H_HSP_RATING_9_10,Overall rating 9-10,2025-01-01_2025-12-31,%,higher,57.0,72.0,67.0,67.46153846153847,299,-15.0
+050335,Adventist Sonora,H_HSP_RATING_9_10,Overall rating 9-10,2025-01-01_2025-12-31,%,higher,65.0,72.0,67.0,67.46153846153847,299,-7.0
+050039,Enloe Health,H_HSP_RATING_9_10,Overall rating 9-10,2025-01-01_2025-12-31,%,higher,68.0,72.0,67.0,67.46153846153847,299,-4.0
+050772,Kaiser Roseville,H_HSP_RATING_9_10,Overall rating 9-10,2025-01-01_2025-12-31,%,higher,63.0,72.0,67.0,67.46153846153847,299,-9.0
+050133,Adventist Rideout,H_RECMND_DY,Definitely recommend,2025-01-01_2025-12-31,%,higher,54.0,71.0,69.0,68.83277591973244,299,-17.0
+050335,Adventist Sonora,H_RECMND_DY,Definitely recommend,2025-01-01_2025-12-31,%,higher,64.0,71.0,69.0,68.83277591973244,299,-7.0
+050039,Enloe Health,H_RECMND_DY,Definitely recommend,2025-01-01_2025-12-31,%,higher,73.0,71.0,69.0,68.83277591973244,299,2.0
+050772,Kaiser Roseville,H_RECMND_DY,Definitely recommend,2025-01-01_2025-12-31,%,higher,67.0,71.0,69.0,68.83277591973244,299,-4.0
+050133,Adventist Rideout,SEP_1,Sepsis care,2025-01-01_2025-12-31,%,higher,86.0,66.0,71.0,69.59191176470588,272,20.0
+050335,Adventist Sonora,SEP_1,Sepsis care,2025-01-01_2025-12-31,%,higher,83.0,66.0,71.0,69.59191176470588,272,17.0
+050039,Enloe Health,SEP_1,Sepsis care,2025-01-01_2025-12-31,%,higher,92.0,66.0,71.0,69.59191176470588,272,26.0
+050772,Kaiser Roseville,SEP_1,Sepsis care,2025-01-01_2025-12-31,%,higher,90.0,66.0,71.0,69.59191176470588,272,24.0

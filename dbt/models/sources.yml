@@ -1,0 +1,32 @@
+version: 2
+sources:
+  - name: caremetrics
+    schema: public
+    tables:
+      - name: current_performance
+      - name: dim_hospital
+      - name: dim_measure
+      - name: dim_reporting_period
+      - name: fact_benchmark
+      - name: source_snapshot
+models:
+  - name: hospital_performance
+    columns:
+      - name: id
+        tests: [unique, not_null]
+      - name: ccn
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: source('caremetrics', 'dim_hospital')
+                field: ccn
+      - name: value_status
+        tests:
+          - accepted_values:
+              arguments:
+                values: [available, unavailable, missing, suppressed, not_applicable]
+  - name: peer_benchmarks
+    columns:
+      - name: numeric_facilities
+        tests: [not_null]

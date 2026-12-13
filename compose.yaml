@@ -1,0 +1,37 @@
+services:
+  database:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: caremetrics
+      POSTGRES_DB: caremetrics
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U caremetrics -d caremetrics]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://caremetrics:${POSTGRES_PASSWORD}@database:5432/caremetrics
+      DEMO_MODE: ${DEMO_MODE:-true}
+      ROLE_TOKENS_JSON: ${ROLE_TOKENS_JSON}
+    ports: ["127.0.0.1:8000:8000"]
+    volumes:
+      - raw:/app/data/raw
+      - processed:/app/data/processed
+      - reports:/app/reports
+    depends_on:
+      database:
+        condition: service_healthy
+  web:
+    build: frontend
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on: [api]
+volumes:
+  database:
+  raw:
+  processed:
+  reports:

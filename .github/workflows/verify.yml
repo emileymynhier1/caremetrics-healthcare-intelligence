@@ -1,0 +1,67 @@
+name: Verify CareMetrics
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: pip install -r requirements.txt pip-audit
+      - run: python scripts/scan_secrets.py
+      - run: pip-audit -r requirements.txt
+      - run: npm ci --legacy-peer-deps && npm audit --audit-level=high && npm run build && npm test -- --run
+        working-directory: frontend
+      - run: python -m etl.download && python -m etl.pipeline
+      - run: python scripts/verify.py
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - name: Start local application
+        run: |
+          uvicorn backend.main:app --host 127.0.0.1 --port 8000 > /tmp/api.log 2>&1 &
+          cd frontend
+          npm run dev -- --host 127.0.0.1 > /tmp/web.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:5173/ && break; sleep 1; done
+      - run: npm run e2e
+        working-directory: frontend
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-evidence
+          path: |
+            reports
+            screenshots
+  postgres-dbt:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: caremetrics
+          POSTGRES_PASSWORD: ci_ephemeral_password
+          POSTGRES_DB: caremetrics
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U caremetrics" --health-interval 5s --health-retries 20
+    env:
+      DATABASE_URL: postgresql+psycopg://caremetrics:ci_ephemeral_password@localhost:5432/caremetrics
+      PGHOST: localhost
+      PGUSER: caremetrics
+      PGPASSWORD: ci_ephemeral_password
+      PGDATABASE: caremetrics
+      DBT_SEND_ANONYMOUS_USAGE_STATS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt -r requirements-dbt-lock.txt
+      - run: python -m etl.download && python -m etl.pipeline
+      - run: dbt build --project-dir dbt --profiles-dir dbt
