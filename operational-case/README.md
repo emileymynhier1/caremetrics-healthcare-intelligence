@@ -42,9 +42,10 @@ Only after a validated local baseline would a team define a small workflow test 
 
 ## Reproduce
 
-From the repository root, after installing Python requirements:
+From the repository root, install the Python requirements. Verify the distributed files before regenerating them. Both synthetic CSV files use UTF-8 with CRLF record endings. The encounter file must match the SHA-256 recorded in the case evidence, verification report and public snapshot.
 
 ```sh
+python scripts/verify_public_snapshot.py
 python -m scripts.build_operational_case
 python -m scripts.build_operational_report
 pytest tests/test_operational_case.py -q

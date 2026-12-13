@@ -10,7 +10,7 @@ from backend.db import engine, init_db, initiative, quality, audit, report_sched
 from backend.analytics import rows, one, performance, comparison, history
 from backend.fhir_demo import SAMPLE,validate_bundle
 
-app=FastAPI(title='CareMetrics',version='2.0.1',description='Independent CMS aggregate-data analytics and isolated synthetic interoperability demonstration. No clinical deployment claims.')
+app=FastAPI(title='CareMetrics',version='2.0.2',description='Independent CMS aggregate-data analytics and isolated synthetic interoperability demonstration. No clinical deployment claims.')
 app.add_middleware(CORSMiddleware,allow_origins=['http://127.0.0.1:5173','http://localhost:5173'],allow_methods=['GET','POST','PATCH'],allow_headers=['Content-Type','X-Demo-Role','Authorization'])
 ROLES=['executive','analyst','quality_manager','administrator']
 def now():return datetime.now(timezone.utc).isoformat()

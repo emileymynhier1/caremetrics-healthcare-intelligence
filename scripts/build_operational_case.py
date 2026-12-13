@@ -84,10 +84,10 @@ def build(records,database):
 def main():
     folder=ROOT/'operational-case';(folder/'synthetic').mkdir(parents=True,exist_ok=True)
     records=generate();source=folder/'synthetic/encounters.csv'
-    with source.open('w',newline='') as stream:
-        writer=csv.DictWriter(stream,fieldnames=list(records[0]));writer.writeheader();writer.writerows(records)
-    with (folder/'synthetic/shifts.csv').open('w',newline='') as stream:
-        writer=csv.DictWriter(stream,fieldnames=list(SHIFTS[0]));writer.writeheader();writer.writerows(SHIFTS)
+    with source.open('w',encoding='utf-8',newline='') as stream:
+        writer=csv.DictWriter(stream,fieldnames=list(records[0]),lineterminator='\r\n');writer.writeheader();writer.writerows(records)
+    with (folder/'synthetic/shifts.csv').open('w',encoding='utf-8',newline='') as stream:
+        writer=csv.DictWriter(stream,fieldnames=list(SHIFTS[0]),lineterminator='\r\n');writer.writeheader();writer.writerows(SHIFTS)
     result=build(records,ROOT/'data/processed/synthetic-operations.db')
     result.update(scope='Entirely synthetic ED encounter scenario. No actual hospital, patient or operational improvement is represented.',seed=20261213,days=90,source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),definitions={'wait':'Clinician first-contact timestamp minus arrival; excludes left-before-seen encounters, which remain in arrival counts.','length_of_stay':'Departure minus arrival for each accepted encounter.','boarding':'Departure minus admission decision for admitted encounters only; this is a scenario definition, not an asserted CMS metric.','left_before_seen':'Count of accepted left_before_seen encounters / all accepted arrivals × 100.','threshold':'240 minutes is a scenario investigation threshold, not a regulatory standard or clinical recommendation.','rolling_volume':'Mean over up to seven observed daily rows. Window count is disclosed; this generator includes every calendar day.'})
     (folder/'evidence.json').write_text(json.dumps(result,indent=2))

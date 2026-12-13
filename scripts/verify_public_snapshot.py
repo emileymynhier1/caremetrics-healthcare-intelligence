@@ -19,3 +19,18 @@ for name,entry in manifest['files'].items():
     assert hashlib.sha256(data).hexdigest()==entry['sha256'],name
     assert len(data)==entry['bytes'],name
 print(f"Verified {len(manifest['files'])} committed public data files")
+
+# Read the distributed bytes before any generator can overwrite a bad checkout.
+repo = Path(__file__).resolve().parents[1]
+case = repo / 'operational-case'
+source = case / 'synthetic' / 'encounters.csv'
+digest = hashlib.sha256(source.read_bytes()).hexdigest()
+for record in (case / 'evidence.json', repo / 'reports' / 'operational-verification.json',
+               root / 'data' / 'operations.json'):
+    expected = json.loads(record.read_text(encoding='utf-8'))['source_sha256']
+    if digest != expected:
+        raise SystemExit(f"Synthetic encounter checksum differs from {record.relative_to(repo)}")
+shifts = (case / 'synthetic' / 'shifts.csv').read_bytes()
+if hashlib.sha256(shifts).hexdigest() != 'fe3387c14a64910d0eaed97d7f5a29bf746f8015c3354e355d2c7fb848b81403':
+    raise SystemExit("Unexpected synthetic shift definitions or CSV encoding")
+print("Verified the original synthetic encounter and shift files")
