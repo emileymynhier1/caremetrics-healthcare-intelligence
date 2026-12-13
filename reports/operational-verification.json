@@ -1,0 +1,16 @@
+{
+  "seed": 20261213,
+  "days": 90,
+  "source_rows": 4332,
+  "accepted_encounters": 4303,
+  "quarantined_rows": 29,
+  "source_sha256": "6def023bdcf51ddf88355732fcecd93b8915c79ef1d57ef3f57e048d2054f0c5",
+  "query_plan": [
+    {
+      "id": 5,
+      "parent": 0,
+      "notused": 61,
+      "detail": "SEARCH encounter USING INDEX ix_operational_shift_wait (shift_id=?)"
+    }
+  ]
+}

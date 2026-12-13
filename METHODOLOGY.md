@@ -20,7 +20,7 @@ Means, medians, minima, maxima and sample standard deviations are calculated on 
 
 ## Time and process control
 
-Historical observations deduplicate revisions by CCN/measure/period, retaining the latest snapshot for that observation. Period-over-period changes require non-overlapping dated periods and numeric values. Fiscal program scores combine differing component windows and are not treated as simple time series. The loaded release has no adequate comparable history for trend claims.
+Historical observations deduplicate revisions by CCN/measure/period, retaining the latest snapshot for that observation. Period-over-period changes are withheld even when numeric dated periods do not overlap: a documented review of specification stability and eligible populations is still required. The API returns no automatic change value. Fiscal program scores combine differing component windows and are not treated as simple time series. The loaded release has no adequate comparable history for trend claims.
 
 An exploratory individuals-chart calculation is gated at 20 numeric sequential observations; sigma is mean moving range / 1.128 and limits are center ± 3 sigma. Eligibility also requires an analyst’s review of stable definitions, independent observations and process stability. The current data do not meet this condition; no SPC chart is asserted. HCAHPS instrument changes require explicit comparability review.
 

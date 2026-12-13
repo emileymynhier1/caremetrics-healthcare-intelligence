@@ -1,0 +1,51 @@
+{
+  "viewport": 390,
+  "views": [
+    {
+      "route": "overview",
+      "viewport": 390,
+      "width": 390
+    },
+    {
+      "route": "clinical",
+      "viewport": 390,
+      "width": 390
+    },
+    {
+      "route": "experience",
+      "viewport": 390,
+      "width": 390
+    },
+    {
+      "route": "benchmark",
+      "viewport": 390,
+      "width": 390
+    },
+    {
+      "route": "governance",
+      "viewport": 390,
+      "width": 390
+    },
+    {
+      "route": "improvement",
+      "viewport": 390,
+      "width": 390
+    },
+    {
+      "route": "reports",
+      "viewport": 390,
+      "width": 390
+    },
+    {
+      "route": "operations",
+      "viewport": 390,
+      "width": 390
+    },
+    {
+      "route": "interoperability",
+      "viewport": 390,
+      "width": 390
+    }
+  ],
+  "overflow": []
+}

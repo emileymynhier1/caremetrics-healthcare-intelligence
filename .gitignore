@@ -20,3 +20,6 @@ dbt/logs/
 reports/scheduled/
 
 work/
+
+# Local authoring runtime may be a directory symlink.
+scripts/artifacts/node_modules

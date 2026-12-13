@@ -1,9 +1,11 @@
 # Contributing
 
-Use a branch for each change. Read METHODOLOGY.md before changing clinical measure semantics. Keep CCNs as text, distinguish publication/retrieval/observation dates, preserve suppression and raw provenance, and avoid inferring ownership from names. Never add patient-level data or secrets.
+CareMetrics welcomes focused improvements to data correctness, reproducibility, accessibility and clear interpretation. Open an issue describing the problem, relevant source release and a reproducible example before proposing a large scope change. Keep changes small enough to review.
 
-For a new CMS measure, add explicit units, direction, allowed ranges and definition references in `etl/registry.py`. Supply representative numeric, missing, zero and invalid-value tests. Review schema differences before a source refresh. Do not turn unavailable values into zeros or use a calculated cohort mean as an official CMS reference.
+Use Python 3.12 and Node 22. Run the checks relevant to a change: Python tests and raw-source reconciliation for ingestion/analytics; TypeScript, Vitest and Playwright for interface changes; saved-value reconciliation and rendered review for reports. See [engineering verification](ENGINEERING_VERIFICATION.md).
 
-Run `python scripts/verify.py` after acquisition, frontend build/unit tests, and browser workflows after relevant UI changes. PostgreSQL/dbt changes also require dbt build against PostgreSQL. Record actual results and limitations rather than passing over skipped integration tests. Update the dictionary and requirements traceability when behavior changes.
+Preserve original source bytes, CCN text, null-versus-zero semantics, units and observation periods. New measures need an explicit adapter contract, methodology reference, missingness handling and tests. New peer filters need a stated denominator and source-quality policy. Never infer clinical case-mix equivalence from directory fields.
 
-Generated documents must reconcile to `case-study/evidence.json`; refresh provenance with the data snapshot. Keep screenshots free of private user information. The delivered project was developed with AI assistance; maintain transparent attribution and have a human review analytical claims before public release or interviews.
+Use only public aggregates or clearly isolated synthetic fixtures. Do not submit patient records, credentials, private correspondence or proprietary systems material. Avoid unsupported affiliation, adoption, certification, causality or outcome claims. See [security](SECURITY.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
+
+Document AI assistance and independently review the resulting code, source claims and calculations. Screenshots must reflect the actual application. Public documentation should explain the product, its methods, evidence and limitations.

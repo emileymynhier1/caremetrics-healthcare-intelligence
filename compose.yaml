@@ -1,3 +1,5 @@
+# Local analysis only. The database stays on the Compose network.
+# Named volumes retain downloaded sources, synthetic storage and generated reports.
 services:
   database:
     image: postgres:16-alpine

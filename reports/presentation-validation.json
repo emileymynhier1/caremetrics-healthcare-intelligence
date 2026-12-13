@@ -1,7 +1,7 @@
 {
   "schemaVersion": "presentation-finalization.v1",
-  "finalSha256": "d052a9ec1c06f2c48fd73317a1bac404b6ce39781d47a6f31d259da80a71fc87",
-  "byteCount": 367857,
+  "finalSha256": "7cc58f019c235c4917ae352915f0c23e682688e98c38766103356eb1cdb2d457",
+  "byteCount": 378162,
   "packageIntegrity": {
     "chart_count": 2,
     "claim_boundary": "Structural package checks only; no slide text, notes, formulas, chart values, or native PowerPoint execution were inspected.",
@@ -135,7 +135,7 @@
     "performed": true,
     "passed": true,
     "slideCount": 10,
-    "sha256": "d052a9ec1c06f2c48fd73317a1bac404b6ce39781d47a6f31d259da80a71fc87",
+    "sha256": "7cc58f019c235c4917ae352915f0c23e682688e98c38766103356eb1cdb2d457",
     "runtimeNodeModules": "/Users/emilymynhier/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules",
     "nodeExecutable": "/Users/emilymynhier/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"
   },
@@ -195,7 +195,7 @@
     "native_chart_count": 2,
     "native_powerpoint_verified": false,
     "passed": true,
-    "presentation_sha256": "d052a9ec1c06f2c48fd73317a1bac404b6ce39781d47a6f31d259da80a71fc87",
+    "presentation_sha256": "7cc58f019c235c4917ae352915f0c23e682688e98c38766103356eb1cdb2d457",
     "review_items": [],
     "schema_version": "presentation-native-chart-titles.v1",
     "slide_count": 10,
@@ -245,7 +245,7 @@
       "failed_slides": [],
       "formal_human_reviewed": false,
       "native_application_open_verified": false,
-      "package_sha256": "d052a9ec1c06f2c48fd73317a1bac404b6ce39781d47a6f31d259da80a71fc87",
+      "package_sha256": "7cc58f019c235c4917ae352915f0c23e682688e98c38766103356eb1cdb2d457",
       "passed": true,
       "results": [
         {

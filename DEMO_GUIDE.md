@@ -1,48 +1,35 @@
-# Demonstration and interview guide
+# Product walkthrough
 
-## 60–90 second product demo
+[Open CareMetrics](https://emileymynhier1.github.io/caremetrics-healthcare-intelligence/) and choose **Take the five-minute tour**. Each of the nine steps is directly selectable, and the tour can be closed at any point.
 
-**0–15 seconds:** Open Executive overview for Adventist Health and Rideout, CCN 050133. Explain the audience: a quality analyst preparing a committee review from public hospital aggregates. State this is an independent portfolio initiative, not employment or clinical deployment.
+| Time | Step | What to show | Why it matters |
+|---|---|---|---|
+| 0:00-0:25 | Quality overview | Rideout, CCN 050133; 44 numeric results among 48 supported rows | Defines scope without implying reporting compliance |
+| 0:25-0:55 | Clinical measure | Heart-failure readmissions, 22.0%, July 2023-June 2025 | Keeps value, unit and period together |
+| 0:55-1:25 | Definition | Risk-standardized outcome, eligible population and source guidance | Prevents reconstructing event counts from adjusted rates |
+| 1:25-1:55 | Benchmarks | CMS US 21.3%; calculated CA mean 21.41%, numeric n 273 | Distinguishes official references from an unweighted mean |
+| 1:55-2:25 | Patient experience | Adjusted overall rating 57% versus CMS US 72% | Preserves survey-mode/patient-mix adjustment |
+| 2:25-3:00 | Source inspection | CSV row, raw value, footnotes, URL and hash | Makes a result traceable |
+| 3:00-3:35 | Data governance | Quarantine and the two directory conflicts | Shows how conflicting evidence remains visible |
+| 3:35-4:20 | Improvement proposal | Add a hypothesis, simulated role and prospective PDSA plan | Connects interpretation to an explicitly proposed next step |
+| 4:20-5:00 | Reporting | Print selected review or download CSV and case artifacts | Carries context and limitations with the result |
 
-**15–35 seconds:** Click heart failure readmissions. Show 22.0%, the July 2023–June 2025 period, source row, footnotes and SHA-256. The published US reference is 21.3%; the descriptive gap is +0.7 pp. Emphasize traceability.
+The tour's order is a product workflow, not a claim that a hospital performed these activities. Public proposals are session-only and disappear on reload. Use aggregate, non-sensitive text.
 
-**35–55 seconds:** Open Clinical quality. Point out California's unweighted 21.41% across 273 numeric facilities, distinctly labeled from official CMS national data. Historical comparability explains why no trend is drawn.
+## Additional explorations
 
-**55–75 seconds:** Open Data governance, choose Error, and inspect a foreign-key finding with original fields. Explain that review dispositions preserve source data and quarantine.
+The operational scenario uses generated ED encounters. Change the arrival shift, inspect the numeric wait denominator and open rejected records. The afternoon pattern is deliberately encoded; it is not a finding about a real hospital.
 
-**75–90 seconds:** Show a proposed PDSA initiative and download the executive PDF. Close with the two-page brief and workbook. Do not claim the hypothesis was implemented or outcomes improved.
+The interoperability lab displays recorded fixture runs from a synthetic HL7 message through scoped FHIR validation and separate database storage. Choose an invalid unit, impossible timestamp or conflicting replay to see the failure path. The browser is not connected to an EHR.
 
-## Five-minute technical walkthrough
+## Short project introduction
 
-| Time | Evidence | Explain |
-|---|---|---|
-|0:00–0:45|Architecture diagram|CSV → immutable raw → typed staging → validation → relational facts → API/reporting|
-|0:45–1:40|Manifest and pipeline|21 distributions, checksums, periods, source-row linkage, typed nulls, atomic/idempotent loads|
-|1:40–2:30|SQL and dbt|Fact grain, FK/unique constraints, exact-period joins, official vs calculated benchmarks|
-|2:30–3:15|API and browser|Server-side demo permissions, source drill-down, filters and error paths|
-|3:15–4:10|Tests and reconciliation|Executed PostgreSQL/dbt and local tests; verify stored facts against original CSV rows|
-|4:10–5:00|Boundaries|Synthetic FHIR subset, no clinical integration, no production assurance, Docker/remote CI unexecuted|
+CareMetrics is an independent open-source exploration of hospital quality data and the systems needed to interpret it responsibly. It combines a reproducible CMS pipeline with exact-period comparisons, source inspection, exception investigation and reporting. The clinical case asks focused questions about public aggregates. Separate synthetic operational and interoperability cases demonstrate workflows without using private patient records. The code, calculations and limitations are available for review.
 
-## Ten-minute healthcare analytics interview
+## Suggested 75-second recording
 
-1. **Business question, 1 minute:** Which published gaps warrant follow-up at two verified Adventist facilities? Explain why this is useful for preparation, not a performance verdict.
-2. **Data and identity, 1 minute:** Discuss CMS CCNs, public aggregates, independently reviewed facility identities and why a subset is not a system roster.
-3. **Validation, 2 minutes:** Explain 275 unmatched-directory rows across 38 CCNs and 79,215 expected null facts. Walk through why null is not zero and why a name match is inadequate.
-4. **Findings, 2 minutes:** Read the brief. Contrast Rideout's HF +0.7 pp descriptive gap with Sonora 19.6%. Explain rating 57% versus US 72%, with the 2025 period. Do not infer causes.
-5. **Follow-up, 1 minute:** Propose an authorized review of survey and transition processes. Use a hypothetical PDSA question with a future measurement plan; no real intervention occurred.
-6. **Reporting/Excel, 1 minute:** Trace a workbook formula to a source value and explain the distinct official/calculated references. Describe Power BI import without claiming Desktop execution.
-7. **Judgment, 1 minute:** Explain why insufficient comparable history blocks trends and SPC.
-8. **Ownership, 1 minute:** Transparently describe AI-assisted implementation and the parts Emily has independently reviewed and practiced. Discuss remaining operational work candidly.
+0-10 seconds: landing page and project scope. 10-25: select Rideout and open heart-failure readmissions. 25-40: compare CMS US and the California cohort, then inspect the source. 40-52: show adjusted HCAHPS interpretation. 52-63: inspect a governance exception. 63-75: open reporting and show the clinical and explicitly synthetic operational artifacts. Use real screen capture, readable captions and no invented customer, deployment or outcome claims. The separate recording package contains the exact script and capture evidence.
 
-## Practice questions Emily should answer independently
+## Recorded product tour
 
-- Why is 22.0−21.3 a 0.7 percentage-point gap rather than 0.7% relative change?
-- Why can a facility SIR mean not be called a statewide infection rate?
-- What happens to a source value of“Not Available,”“Too Few to Report,” and“0”?
-- How does an identical snapshot avoid adding duplicate records?
-- What must be reviewed before comparing a changed HCAHPS instrument across years?
-- What would you do before accepting a quarantined CCN?
-- Why is the demo role selector not secure user authentication?
-- What evidence would be needed to claim that a PDSA intervention improved outcomes?
-
-Rehearse using the actual app and source files. Replace no technical explanation with a claim of employment, EHR access, clinical expertise or an outcome not demonstrated here.
+[Watch the actual 79-second application recording](frontend/public/media/caremetrics-product-tour.mp4). The [recording package](media/README.md) includes screen states, captions and narration text. The video is silent and captioned.

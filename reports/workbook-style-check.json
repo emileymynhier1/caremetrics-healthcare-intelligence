@@ -3,11 +3,12 @@
   "expected": "Helvetica Neue",
   "pass": true,
   "checked": {
-    "titleRanges": 6,
+    "titleRanges": 1,
     "theme": 2,
     "normal": 1,
-    "worksheets": 6,
-    "cells": 3187,
+    "worksheets": 7,
+    "cells": 3222,
+    "ordinaryTableRows": 3,
     "charts": 2,
     "chartThemeDefault": 2,
     "chartTypefaces": 8
@@ -17,70 +18,10 @@
       "expectedColumns": 7,
       "missing": [],
       "extendsTo": []
-    },
-    "Hospital performance!B2:H2": {
-      "expectedColumns": 7,
-      "missing": [],
-      "extendsTo": []
-    },
-    "Benchmark calculations!B2:H2": {
-      "expectedColumns": 7,
-      "missing": [],
-      "extendsTo": []
-    },
-    "Data quality!B2:H2": {
-      "expectedColumns": 7,
-      "missing": [],
-      "extendsTo": []
-    },
-    "Data dictionary!B2:H2": {
-      "expectedColumns": 7,
-      "missing": [],
-      "extendsTo": []
-    },
-    "Sources!B2:H2": {
-      "expectedColumns": 7,
-      "missing": [],
-      "extendsTo": []
     }
   },
   "gutters": {
     "Executive summary": {
-      "A": {
-        "storedWidth": "2.83203125",
-        "excelWidth": 2.0,
-        "hidden": false
-      }
-    },
-    "Hospital performance": {
-      "A": {
-        "storedWidth": "2.83203125",
-        "excelWidth": 2.0,
-        "hidden": false
-      }
-    },
-    "Benchmark calculations": {
-      "A": {
-        "storedWidth": "2.83203125",
-        "excelWidth": 2.0,
-        "hidden": false
-      }
-    },
-    "Data quality": {
-      "A": {
-        "storedWidth": "2.83203125",
-        "excelWidth": 2.0,
-        "hidden": false
-      }
-    },
-    "Data dictionary": {
-      "A": {
-        "storedWidth": "2.83203125",
-        "excelWidth": 2.0,
-        "hidden": false
-      }
-    },
-    "Sources": {
       "A": {
         "storedWidth": "2.83203125",
         "excelWidth": 2.0,
@@ -100,17 +41,9 @@
       "bodySizePt": 10,
       "checkedCells": 28
     },
-    "Benchmark calculations": {
+    "Review register": {
       "bodySizePt": 10,
-      "checkedCells": 176
-    },
-    "Data quality": {
-      "bodySizePt": 10,
-      "checkedCells": 14
-    },
-    "Data dictionary": {
-      "bodySizePt": 10,
-      "checkedCells": 0
+      "checkedCells": 16
     }
   },
   "violations": {},

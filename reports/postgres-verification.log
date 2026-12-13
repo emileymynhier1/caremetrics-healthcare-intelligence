@@ -1,29 +1,11 @@
-ynj2-r877 33509 0 17314
-qqw3-t4ie 0 7 0
-bs2r-24vh 0 0 0
-dgck-syfz 52657 0 9642
-99ue-w85f 0 11 0
-84jm-wiui 0 616 0
-77hc-ibv8 28722 0 18292
-yd3s-jyhd 0 6 0
-k2ze-bqvw 0 336 0
-yq43-i98g 3018 0 151
-9n3s-kdb3 18108 0 6686
-ypbt-wvdk 2439 0 16
-yv7e-xc69 41895 0 12851
-isrn-hqyy 0 9 0
-apyc-v239 0 504 0
-632h-zaca 33509 0 14538
-cvcs-xecj 0 7 0
-4gkm-5ypv 0 0 0
 {
   "source_rows": 1048302,
   "datasets": 21,
-  "loaded_facts": 213857,
-  "loaded_benchmarks": 1496,
-  "quarantined": 275,
-  "skipped_snapshots": 0,
-  "unsupported_rows": 827029,
+  "loaded_facts": 0,
+  "loaded_benchmarks": 0,
+  "quarantined": 0,
+  "skipped_snapshots": 21,
+  "unsupported_rows": 0,
   "rules": [
     "schema_columns",
     "checksum",
@@ -41,42 +23,104 @@ cvcs-xecj 0 7 0
   "facilities": 5435,
   "measures": 48,
   "quality_findings": 79490,
-  "duration_seconds": 27.576
+  "duration_seconds": 1.005
 }
-07:21:52  Running with dbt=1.12.8
-07:21:54  Registered adapter: postgres=1.11.0
-07:21:54  Unable to do partial parsing because of a version mismatch
-07:21:55  Found 2 models, 10 data tests, 6 sources, 480 macros
-07:21:55
-07:21:55  Concurrency: 2 threads (target='local')
-07:21:55
-07:21:55  1 of 12 START sql view model public.hospital_performance ....................... [RUN]
-07:21:55  1 of 12 OK created sql view model public.hospital_performance .................. [CREATE VIEW in 0.12s]
-07:21:55  2 of 12 START test accepted_values_hospital_performance_value_status__available__unavailable__missing__suppressed__not_applicable  [RUN]
-07:21:55  3 of 12 START test available_values_present .................................... [RUN]
-07:21:56  2 of 12 PASS accepted_values_hospital_performance_value_status__available__unavailable__missing__suppressed__not_applicable  [PASS in 1.21s]
-07:21:56  3 of 12 PASS available_values_present .......................................... [PASS in 1.21s]
-07:21:56  4 of 12 START test not_null_hospital_performance_ccn ........................... [RUN]
-07:21:56  5 of 12 START test not_null_hospital_performance_id ............................ [RUN]
-07:21:56  4 of 12 PASS not_null_hospital_performance_ccn ................................. [PASS in 0.04s]
-07:21:56  5 of 12 PASS not_null_hospital_performance_id .................................. [PASS in 0.03s]
-07:21:56  6 of 12 START test percentages_in_range ........................................ [RUN]
-07:21:56  7 of 12 START test period_order ................................................ [RUN]
-07:21:56  7 of 12 PASS period_order ...................................................... [PASS in 0.01s]
-07:21:56  8 of 12 START test relationships_hospital_performance_ccn__ccn__source_caremetrics_dim_hospital_  [RUN]
-07:21:57  8 of 12 PASS relationships_hospital_performance_ccn__ccn__source_caremetrics_dim_hospital_  [PASS in 0.65s]
-07:21:57  9 of 12 START test unique_hospital_performance_id .............................. [RUN]
-07:21:58  9 of 12 PASS unique_hospital_performance_id .................................... [PASS in 0.65s]
-07:22:00  6 of 12 PASS percentages_in_range .............................................. [PASS in 3.15s]
-07:22:00  10 of 12 START sql view model public.peer_benchmarks ........................... [RUN]
-07:22:00  10 of 12 OK created sql view model public.peer_benchmarks ...................... [CREATE VIEW in 0.03s]
-07:22:00  11 of 12 START test benchmark_reconciliation ................................... [RUN]
-07:22:00  12 of 12 START test not_null_peer_benchmarks_numeric_facilities ................ [RUN]
-07:22:00  12 of 12 PASS not_null_peer_benchmarks_numeric_facilities ...................... [PASS in 0.80s]
-07:22:01  11 of 12 PASS benchmark_reconciliation ......................................... [PASS in 1.39s]
-07:22:01
-07:22:01  Finished running 10 data tests, 2 view models in 0 hours 0 minutes and 6.04 seconds (6.04s).
-07:22:01
-07:22:01  Completed successfully
-07:22:01
-07:22:01  Done. PASS=12 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=12
+09:57:58  Running with dbt=1.12.8
+09:57:58  Registered adapter: postgres=1.11.0
+09:57:59  Found 2 models, 10 data tests, 7 sources, 480 macros
+09:57:59
+09:57:59  Concurrency: 2 threads (target='local')
+09:57:59
+09:57:59  1 of 12 START sql view model public.hospital_performance ....................... [RUN]
+09:57:59  1 of 12 OK created sql view model public.hospital_performance .................. [CREATE VIEW in 0.05s]
+09:57:59  2 of 12 START test accepted_values_hospital_performance_value_status__available__unavailable__missing__suppressed__not_applicable  [RUN]
+09:57:59  3 of 12 START test available_values_present .................................... [RUN]
+09:58:00  3 of 12 PASS available_values_present .......................................... [PASS in 0.64s]
+09:58:00  2 of 12 PASS accepted_values_hospital_performance_value_status__available__unavailable__missing__suppressed__not_applicable  [PASS in 0.64s]
+09:58:00  4 of 12 START test not_null_hospital_performance_ccn ........................... [RUN]
+09:58:00  5 of 12 START test not_null_hospital_performance_id ............................ [RUN]
+09:58:00  4 of 12 PASS not_null_hospital_performance_ccn ................................. [PASS in 0.04s]
+09:58:00  6 of 12 START test percentages_in_range ........................................ [RUN]
+09:58:00  5 of 12 PASS not_null_hospital_performance_id .................................. [PASS in 0.04s]
+09:58:00  7 of 12 START test period_order ................................................ [RUN]
+09:58:00  7 of 12 PASS period_order ...................................................... [PASS in 0.01s]
+09:58:00  8 of 12 START test relationships_hospital_performance_ccn__ccn__source_caremetrics_dim_hospital_  [RUN]
+09:58:00  8 of 12 PASS relationships_hospital_performance_ccn__ccn__source_caremetrics_dim_hospital_  [PASS in 0.32s]
+09:58:00  9 of 12 START test unique_hospital_performance_id .............................. [RUN]
+09:58:00  9 of 12 PASS unique_hospital_performance_id .................................... [PASS in 0.46s]
+09:58:02  6 of 12 PASS percentages_in_range .............................................. [PASS in 2.14s]
+09:58:02  10 of 12 START sql view model public.peer_benchmarks ........................... [RUN]
+09:58:02  10 of 12 OK created sql view model public.peer_benchmarks ...................... [CREATE VIEW in 0.02s]
+09:58:02  11 of 12 START test benchmark_reconciliation ................................... [RUN]
+09:58:02  12 of 12 START test not_null_peer_benchmarks_numeric_facilities ................ [RUN]
+09:58:03  12 of 12 PASS not_null_peer_benchmarks_numeric_facilities ...................... [PASS in 1.28s]
+09:58:04  11 of 12 PASS benchmark_reconciliation ......................................... [PASS in 2.31s]
+09:58:04
+09:58:04  Finished running 10 data tests, 2 view models in 0 hours 0 minutes and 5.28 seconds (5.28s).
+09:58:04
+09:58:04  Completed successfully
+09:58:04
+09:58:04  Done. PASS=12 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=12
+{
+  "source_rows": 1048302,
+  "datasets": 21,
+  "loaded_facts": 0,
+  "loaded_benchmarks": 0,
+  "quarantined": 0,
+  "skipped_snapshots": 21,
+  "unsupported_rows": 0,
+  "rules": [
+    "schema_columns",
+    "checksum",
+    "foreign_key",
+    "identifier",
+    "numeric_type",
+    "measure_range",
+    "period_order",
+    "duplicate",
+    "unavailable_value",
+    "schema_change",
+    "source_freshness"
+  ],
+  "total_facts": 213857,
+  "facilities": 5435,
+  "measures": 48,
+  "quality_findings": 79490,
+  "duration_seconds": 0.313
+}
+09:58:06  Running with dbt=1.12.8
+09:58:06  Registered adapter: postgres=1.11.0
+09:58:06  Found 2 models, 10 data tests, 7 sources, 480 macros
+09:58:06
+09:58:06  Concurrency: 2 threads (target='local')
+09:58:06
+09:58:06  1 of 12 START sql view model public.hospital_performance ....................... [RUN]
+09:58:06  1 of 12 OK created sql view model public.hospital_performance .................. [CREATE VIEW in 0.05s]
+09:58:06  2 of 12 START test accepted_values_hospital_performance_value_status__available__unavailable__missing__suppressed__not_applicable  [RUN]
+09:58:06  3 of 12 START test available_values_present .................................... [RUN]
+09:58:07  2 of 12 PASS accepted_values_hospital_performance_value_status__available__unavailable__missing__suppressed__not_applicable  [PASS in 0.31s]
+09:58:07  3 of 12 PASS available_values_present .......................................... [PASS in 0.31s]
+09:58:07  4 of 12 START test not_null_hospital_performance_ccn ........................... [RUN]
+09:58:07  5 of 12 START test not_null_hospital_performance_id ............................ [RUN]
+09:58:07  4 of 12 PASS not_null_hospital_performance_ccn ................................. [PASS in 0.02s]
+09:58:07  5 of 12 PASS not_null_hospital_performance_id .................................. [PASS in 0.02s]
+09:58:07  6 of 12 START test percentages_in_range ........................................ [RUN]
+09:58:07  7 of 12 START test period_order ................................................ [RUN]
+09:58:07  7 of 12 PASS period_order ...................................................... [PASS in 0.01s]
+09:58:07  8 of 12 START test relationships_hospital_performance_ccn__ccn__source_caremetrics_dim_hospital_  [RUN]
+09:58:07  8 of 12 PASS relationships_hospital_performance_ccn__ccn__source_caremetrics_dim_hospital_  [PASS in 0.54s]
+09:58:07  9 of 12 START test unique_hospital_performance_id .............................. [RUN]
+09:58:08  9 of 12 PASS unique_hospital_performance_id .................................... [PASS in 0.47s]
+09:58:09  6 of 12 PASS percentages_in_range .............................................. [PASS in 2.14s]
+09:58:09  10 of 12 START sql view model public.peer_benchmarks ........................... [RUN]
+09:58:09  10 of 12 OK created sql view model public.peer_benchmarks ...................... [CREATE VIEW in 0.02s]
+09:58:09  11 of 12 START test benchmark_reconciliation ................................... [RUN]
+09:58:09  12 of 12 START test not_null_peer_benchmarks_numeric_facilities ................ [RUN]
+09:58:10  12 of 12 PASS not_null_peer_benchmarks_numeric_facilities ...................... [PASS in 1.34s]
+09:58:11  11 of 12 PASS benchmark_reconciliation ......................................... [PASS in 2.40s]
+09:58:11
+09:58:11  Finished running 10 data tests, 2 view models in 0 hours 0 minutes and 5.02 seconds (5.02s).
+09:58:11
+09:58:11  Completed successfully
+09:58:11
+09:58:11  Done. PASS=12 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=12

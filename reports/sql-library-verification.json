@@ -1,0 +1,1196 @@
+{
+  "parameters": {
+    "ccn": "050133",
+    "state": "CA",
+    "measure_id": "READM_30_HF",
+    "period_id": "2023-07-01_2025-06-30"
+  },
+  "results": {
+    "01_exact_period_benchmark.sql": {
+      "rows": 1,
+      "query_sha256": "cb1ca9d955c9a77fc9d38ebdd3bd78aaf73e5fe70a3dfaba9925a1ec8b8896f6",
+      "result": [
+        {
+          "ccn": "050133",
+          "name": "ADVENTIST HEALTH AND RIDEOUT",
+          "value": 22.0,
+          "supported_rows": 336,
+          "numeric_n": 273,
+          "facility_mean": 21.41025641025641,
+          "descriptive_gap": 0.5897435897435912
+        }
+      ]
+    },
+    "02_missingness.sql": {
+      "rows": 48,
+      "query_sha256": "7b8cb88e6ee2d9ce5b1f4d991379d7ae8caacd591a3476c3caf1482aecc13971",
+      "result": [
+        {
+          "measure_id": "COMP_HIP_KNEE",
+          "period_id": "2023-04-01_2025-03-31",
+          "supported_rows": 336,
+          "numeric_rows": 180,
+          "missing_rows": 156,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.5357142857142857
+        },
+        {
+          "measure_id": "HAC_TOTAL",
+          "period_id": "FY2026",
+          "supported_rows": 274,
+          "numeric_rows": 274,
+          "missing_rows": 0,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 1.0
+        },
+        {
+          "measure_id": "HAI_1_SIR",
+          "period_id": "2025-01-01_2025-12-31",
+          "supported_rows": 336,
+          "numeric_rows": 209,
+          "missing_rows": 127,
+          "genuine_zero_rows": 43,
+          "numeric_coverage": 0.6220238095238095
+        },
+        {
+          "measure_id": "HAI_2_SIR",
+          "period_id": "2025-01-01_2025-12-31",
+          "supported_rows": 336,
+          "numeric_rows": 216,
+          "missing_rows": 120,
+          "genuine_zero_rows": 38,
+          "numeric_coverage": 0.6428571428571429
+        },
+        {
+          "measure_id": "HAI_3_SIR",
+          "period_id": "2025-01-01_2025-12-31",
+          "supported_rows": 336,
+          "numeric_rows": 164,
+          "missing_rows": 172,
+          "genuine_zero_rows": 23,
+          "numeric_coverage": 0.4880952380952381
+        },
+        {
+          "measure_id": "HAI_4_SIR",
+          "period_id": "2025-01-01_2025-12-31",
+          "supported_rows": 336,
+          "numeric_rows": 47,
+          "missing_rows": 289,
+          "genuine_zero_rows": 11,
+          "numeric_coverage": 0.13988095238095238
+        },
+        {
+          "measure_id": "HAI_5_SIR",
+          "period_id": "2025-01-01_2025-12-31",
+          "supported_rows": 336,
+          "numeric_rows": 183,
+          "missing_rows": 153,
+          "genuine_zero_rows": 24,
+          "numeric_coverage": 0.5446428571428571
+        },
+        {
+          "measure_id": "HAI_6_SIR",
+          "period_id": "2025-01-01_2025-12-31",
+          "supported_rows": 336,
+          "numeric_rows": 261,
+          "missing_rows": 75,
+          "genuine_zero_rows": 24,
+          "numeric_coverage": 0.7767857142857143
+        },
+        {
+          "measure_id": "HVBP_TPS",
+          "period_id": "FY2026",
+          "supported_rows": 248,
+          "numeric_rows": 248,
+          "missing_rows": 0,
+          "genuine_zero_rows": 1,
+          "numeric_coverage": 1.0
+        },
+        {
+          "measure_id": "H_CARE_STAY_Y_D_P",
+          "period_id": "2025-01-01_2025-12-31",
+          "supported_rows": 336,
+          "numeric_rows": 289,
+          "missing_rows": 47,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.8601190476190477
+        },
+        {
+          "measure_id": "H_CLEAN_HSP_A_P",
+          "period_id": "2025-01-01_2025-12-31",
+          "supported_rows": 336,
+          "numeric_rows": 299,
+          "missing_rows": 37,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.8898809523809523
+        },
+        {
+          "measure_id": "H_COMP_1_A_P",
+          "period_id": "2025-01-01_2025-12-31",
+          "supported_rows": 336,
+          "numeric_rows": 299,
+          "missing_rows": 37,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.8898809523809523
+        },
+        {
+          "measure_id": "H_COMP_2_A_P",
+          "period_id": "2025-01-01_2025-12-31",
+          "supported_rows": 336,
+          "numeric_rows": 299,
+          "missing_rows": 37,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.8898809523809523
+        },
+        {
+          "measure_id": "H_COMP_3_A_P",
+          "period_id": "2025-01-01_2025-12-31",
+          "supported_rows": 336,
+          "numeric_rows": 299,
+          "missing_rows": 37,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.8898809523809523
+        },
+        {
+          "measure_id": "H_COMP_5_A_P",
+          "period_id": "2025-01-01_2025-12-31",
+          "supported_rows": 336,
+          "numeric_rows": 299,
+          "missing_rows": 37,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.8898809523809523
+        },
+        {
+          "measure_id": "H_COMP_6_Y_P",
+          "period_id": "2025-01-01_2025-12-31",
+          "supported_rows": 336,
+          "numeric_rows": 299,
+          "missing_rows": 37,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.8898809523809523
+        },
+        {
+          "measure_id": "H_COMP_8_A_P",
+          "period_id": "2025-01-01_2025-12-31",
+          "supported_rows": 336,
+          "numeric_rows": 299,
+          "missing_rows": 37,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.8898809523809523
+        },
+        {
+          "measure_id": "H_COMP_9_A_P",
+          "period_id": "2025-01-01_2025-12-31",
+          "supported_rows": 336,
+          "numeric_rows": 299,
+          "missing_rows": 37,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.8898809523809523
+        },
+        {
+          "measure_id": "H_HSP_RATING_9_10",
+          "period_id": "2025-01-01_2025-12-31",
+          "supported_rows": 336,
+          "numeric_rows": 299,
+          "missing_rows": 37,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.8898809523809523
+        },
+        {
+          "measure_id": "H_RECMND_DY",
+          "period_id": "2025-01-01_2025-12-31",
+          "supported_rows": 336,
+          "numeric_rows": 299,
+          "missing_rows": 37,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.8898809523809523
+        },
+        {
+          "measure_id": "Hybrid_HWR",
+          "period_id": "2024-07-01_2025-06-30",
+          "supported_rows": 336,
+          "numeric_rows": 305,
+          "missing_rows": 31,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.9077380952380952
+        },
+        {
+          "measure_id": "IMM_3",
+          "period_id": "2025-10-01_2026-03-31",
+          "supported_rows": 328,
+          "numeric_rows": 301,
+          "missing_rows": 27,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.9176829268292683
+        },
+        {
+          "measure_id": "MORT_30_AMI",
+          "period_id": "2022-07-01_2025-06-30",
+          "supported_rows": 336,
+          "numeric_rows": 162,
+          "missing_rows": 174,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.48214285714285715
+        },
+        {
+          "measure_id": "MORT_30_CABG",
+          "period_id": "2022-07-01_2025-06-30",
+          "supported_rows": 336,
+          "numeric_rows": 82,
+          "missing_rows": 254,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.24404761904761904
+        },
+        {
+          "measure_id": "MORT_30_COPD",
+          "period_id": "2022-07-01_2025-06-30",
+          "supported_rows": 336,
+          "numeric_rows": 214,
+          "missing_rows": 122,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.6369047619047619
+        },
+        {
+          "measure_id": "MORT_30_HF",
+          "period_id": "2022-07-01_2025-06-30",
+          "supported_rows": 336,
+          "numeric_rows": 243,
+          "missing_rows": 93,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.7232142857142857
+        },
+        {
+          "measure_id": "MORT_30_PN",
+          "period_id": "2022-07-01_2025-06-30",
+          "supported_rows": 336,
+          "numeric_rows": 273,
+          "missing_rows": 63,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.8125
+        },
+        {
+          "measure_id": "MORT_30_STK",
+          "period_id": "2023-07-01_2025-06-30",
+          "supported_rows": 336,
+          "numeric_rows": 233,
+          "missing_rows": 103,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.6934523809523809
+        },
+        {
+          "measure_id": "OP_18a",
+          "period_id": "2025-01-01_2025-12-31",
+          "supported_rows": 328,
+          "numeric_rows": 262,
+          "missing_rows": 66,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.7987804878048781
+        },
+        {
+          "measure_id": "OP_18b",
+          "period_id": "2025-01-01_2025-12-31",
+          "supported_rows": 328,
+          "numeric_rows": 267,
+          "missing_rows": 61,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.8140243902439024
+        },
+        {
+          "measure_id": "OP_18c",
+          "period_id": "2025-01-01_2025-12-31",
+          "supported_rows": 328,
+          "numeric_rows": 215,
+          "missing_rows": 113,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.6554878048780488
+        },
+        {
+          "measure_id": "OP_18d",
+          "period_id": "2025-01-01_2025-12-31",
+          "supported_rows": 328,
+          "numeric_rows": 110,
+          "missing_rows": 218,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.3353658536585366
+        },
+        {
+          "measure_id": "OP_22",
+          "period_id": "2024-01-01_2024-12-31",
+          "supported_rows": 328,
+          "numeric_rows": 259,
+          "missing_rows": 69,
+          "genuine_zero_rows": 21,
+          "numeric_coverage": 0.7896341463414634
+        },
+        {
+          "measure_id": "OP_23",
+          "period_id": "2025-01-01_2025-12-31",
+          "supported_rows": 328,
+          "numeric_rows": 106,
+          "missing_rows": 222,
+          "genuine_zero_rows": 1,
+          "numeric_coverage": 0.3231707317073171
+        },
+        {
+          "measure_id": "OP_29",
+          "period_id": "2024-01-01_2024-12-31",
+          "supported_rows": 328,
+          "numeric_rows": 197,
+          "missing_rows": 131,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.600609756097561
+        },
+        {
+          "measure_id": "READM-30-AMI-HRRP",
+          "period_id": "2021-07-01_2024-06-30",
+          "supported_rows": 274,
+          "numeric_rows": 140,
+          "missing_rows": 134,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.5109489051094891
+        },
+        {
+          "measure_id": "READM-30-CABG-HRRP",
+          "period_id": "2021-07-01_2024-06-30",
+          "supported_rows": 274,
+          "numeric_rows": 86,
+          "missing_rows": 188,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.31386861313868614
+        },
+        {
+          "measure_id": "READM-30-COPD-HRRP",
+          "period_id": "2021-07-01_2024-06-30",
+          "supported_rows": 274,
+          "numeric_rows": 199,
+          "missing_rows": 75,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.7262773722627737
+        },
+        {
+          "measure_id": "READM-30-HF-HRRP",
+          "period_id": "2021-07-01_2024-06-30",
+          "supported_rows": 274,
+          "numeric_rows": 233,
+          "missing_rows": 41,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.8503649635036497
+        },
+        {
+          "measure_id": "READM-30-HIP-KNEE-HRRP",
+          "period_id": "2021-07-01_2024-06-30",
+          "supported_rows": 274,
+          "numeric_rows": 135,
+          "missing_rows": 139,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.4927007299270073
+        },
+        {
+          "measure_id": "READM-30-PN-HRRP",
+          "period_id": "2021-07-01_2024-06-30",
+          "supported_rows": 274,
+          "numeric_rows": 237,
+          "missing_rows": 37,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.864963503649635
+        },
+        {
+          "measure_id": "READM_30_AMI",
+          "period_id": "2023-07-01_2025-06-30",
+          "supported_rows": 336,
+          "numeric_rows": 182,
+          "missing_rows": 154,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.5416666666666666
+        },
+        {
+          "measure_id": "READM_30_CABG",
+          "period_id": "2023-07-01_2025-06-30",
+          "supported_rows": 336,
+          "numeric_rows": 98,
+          "missing_rows": 238,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.2916666666666667
+        },
+        {
+          "measure_id": "READM_30_COPD",
+          "period_id": "2023-07-01_2025-06-30",
+          "supported_rows": 336,
+          "numeric_rows": 261,
+          "missing_rows": 75,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.7767857142857143
+        },
+        {
+          "measure_id": "READM_30_HF",
+          "period_id": "2023-07-01_2025-06-30",
+          "supported_rows": 336,
+          "numeric_rows": 273,
+          "missing_rows": 63,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.8125
+        },
+        {
+          "measure_id": "READM_30_HIP_KNEE",
+          "period_id": "2023-07-01_2025-06-30",
+          "supported_rows": 336,
+          "numeric_rows": 176,
+          "missing_rows": 160,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.5238095238095238
+        },
+        {
+          "measure_id": "READM_30_PN",
+          "period_id": "2023-07-01_2025-06-30",
+          "supported_rows": 336,
+          "numeric_rows": 289,
+          "missing_rows": 47,
+          "genuine_zero_rows": 0,
+          "numeric_coverage": 0.8601190476190477
+        },
+        {
+          "measure_id": "SEP_1",
+          "period_id": "2025-01-01_2025-12-31",
+          "supported_rows": 328,
+          "numeric_rows": 272,
+          "missing_rows": 56,
+          "genuine_zero_rows": 1,
+          "numeric_coverage": 0.8292682926829268
+        }
+      ]
+    },
+    "03_unmatched_identifiers.sql": {
+      "rows": 38,
+      "query_sha256": "e2e5300ebbb7577f316af1859e708182646c6a49f516c4229ba2748cb2badae2",
+      "result": [
+        {
+          "ccn": "010120",
+          "quarantined_rows": 8,
+          "source_snapshots": 3
+        },
+        {
+          "ccn": "010125",
+          "quarantined_rows": 8,
+          "source_snapshots": 3
+        },
+        {
+          "ccn": "050125",
+          "quarantined_rows": 8,
+          "source_snapshots": 3
+        },
+        {
+          "ccn": "050589",
+          "quarantined_rows": 8,
+          "source_snapshots": 3
+        },
+        {
+          "ccn": "100092",
+          "quarantined_rows": 8,
+          "source_snapshots": 3
+        },
+        {
+          "ccn": "140001",
+          "quarantined_rows": 8,
+          "source_snapshots": 3
+        },
+        {
+          "ccn": "150158",
+          "quarantined_rows": 8,
+          "source_snapshots": 3
+        },
+        {
+          "ccn": "150161",
+          "quarantined_rows": 8,
+          "source_snapshots": 3
+        },
+        {
+          "ccn": "170204",
+          "quarantined_rows": 8,
+          "source_snapshots": 3
+        },
+        {
+          "ccn": "230055",
+          "quarantined_rows": 8,
+          "source_snapshots": 3
+        },
+        {
+          "ccn": "240052",
+          "quarantined_rows": 8,
+          "source_snapshots": 3
+        },
+        {
+          "ccn": "260176",
+          "quarantined_rows": 8,
+          "source_snapshots": 3
+        },
+        {
+          "ccn": "390146",
+          "quarantined_rows": 8,
+          "source_snapshots": 3
+        },
+        {
+          "ccn": "390326",
+          "quarantined_rows": 8,
+          "source_snapshots": 3
+        },
+        {
+          "ccn": "390337",
+          "quarantined_rows": 8,
+          "source_snapshots": 3
+        },
+        {
+          "ccn": "010008",
+          "quarantined_rows": 7,
+          "source_snapshots": 2
+        },
+        {
+          "ccn": "010018",
+          "quarantined_rows": 7,
+          "source_snapshots": 2
+        },
+        {
+          "ccn": "010059",
+          "quarantined_rows": 7,
+          "source_snapshots": 2
+        },
+        {
+          "ccn": "010073",
+          "quarantined_rows": 7,
+          "source_snapshots": 2
+        },
+        {
+          "ccn": "040067",
+          "quarantined_rows": 7,
+          "source_snapshots": 2
+        },
+        {
+          "ccn": "040072",
+          "quarantined_rows": 7,
+          "source_snapshots": 2
+        },
+        {
+          "ccn": "040153",
+          "quarantined_rows": 7,
+          "source_snapshots": 2
+        },
+        {
+          "ccn": "050785",
+          "quarantined_rows": 7,
+          "source_snapshots": 2
+        },
+        {
+          "ccn": "070012",
+          "quarantined_rows": 7,
+          "source_snapshots": 2
+        },
+        {
+          "ccn": "100047",
+          "quarantined_rows": 7,
+          "source_snapshots": 2
+        },
+        {
+          "ccn": "150193",
+          "quarantined_rows": 7,
+          "source_snapshots": 2
+        },
+        {
+          "ccn": "260070",
+          "quarantined_rows": 7,
+          "source_snapshots": 2
+        },
+        {
+          "ccn": "330060",
+          "quarantined_rows": 7,
+          "source_snapshots": 2
+        },
+        {
+          "ccn": "330166",
+          "quarantined_rows": 7,
+          "source_snapshots": 2
+        },
+        {
+          "ccn": "360080",
+          "quarantined_rows": 7,
+          "source_snapshots": 2
+        },
+        {
+          "ccn": "370245",
+          "quarantined_rows": 7,
+          "source_snapshots": 2
+        },
+        {
+          "ccn": "370246",
+          "quarantined_rows": 7,
+          "source_snapshots": 2
+        },
+        {
+          "ccn": "450143",
+          "quarantined_rows": 7,
+          "source_snapshots": 2
+        },
+        {
+          "ccn": "450271",
+          "quarantined_rows": 7,
+          "source_snapshots": 2
+        },
+        {
+          "ccn": "450411",
+          "quarantined_rows": 7,
+          "source_snapshots": 2
+        },
+        {
+          "ccn": "450827",
+          "quarantined_rows": 7,
+          "source_snapshots": 2
+        },
+        {
+          "ccn": "520215",
+          "quarantined_rows": 7,
+          "source_snapshots": 2
+        },
+        {
+          "ccn": "420117",
+          "quarantined_rows": 1,
+          "source_snapshots": 1
+        }
+      ]
+    },
+    "04_duplicate_grain.sql": {
+      "rows": 0,
+      "query_sha256": "4b61ac71f374130a493819ff0f944fd47c6617804d0a6a1daa34738600dee755",
+      "result": []
+    },
+    "05_lineage.sql": {
+      "rows": 1,
+      "query_sha256": "03c3a4a0ae4f36894a00481a3df424d77341873cf5db788dde010bc699595964",
+      "result": [
+        {
+          "ccn": "050133",
+          "measure_id": "READM_30_HF",
+          "period_id": "2023-07-01_2025-06-30",
+          "value": 22.0,
+          "raw_value": "22",
+          "value_status": "available",
+          "source_row": 4885,
+          "dataset_id": "632h-zaca",
+          "sha256": "c89470bb1fa175dbe4765c4f61609cc02d14bf321006eb2408886a8173b029d7",
+          "retrieved_at": "2026-12-13T06:19:21.907273+00:00",
+          "url": "https://data.cms.gov/provider-data/sites/default/files/resources/30edc1d0417a34b58affcc2495a02b0a_1792599927/Unplanned_Hospital_Visits-Hospital.csv"
+        }
+      ]
+    },
+    "06_observation_inventory.sql": {
+      "rows": 48,
+      "query_sha256": "1316c617d9b639a7fe9ce03b0fdc99d25184aefb990c74b5949009fa17de352b",
+      "result": [
+        {
+          "ccn": "050133",
+          "measure_id": "COMP_HIP_KNEE",
+          "period_id": "2023-04-01_2025-03-31",
+          "start_date": "2023-04-01",
+          "end_date": "2025-03-31",
+          "value": null,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "HAC_TOTAL",
+          "period_id": "FY2026",
+          "start_date": null,
+          "end_date": null,
+          "value": -0.1259,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "HAI_1_SIR",
+          "period_id": "2025-01-01_2025-12-31",
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31",
+          "value": 0.0,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "HAI_2_SIR",
+          "period_id": "2025-01-01_2025-12-31",
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31",
+          "value": 0.274,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "HAI_3_SIR",
+          "period_id": "2025-01-01_2025-12-31",
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31",
+          "value": 0.567,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "HAI_4_SIR",
+          "period_id": "2025-01-01_2025-12-31",
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31",
+          "value": null,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "HAI_5_SIR",
+          "period_id": "2025-01-01_2025-12-31",
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31",
+          "value": 1.099,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "HAI_6_SIR",
+          "period_id": "2025-01-01_2025-12-31",
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31",
+          "value": 0.877,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "HVBP_TPS",
+          "period_id": "FY2026",
+          "start_date": null,
+          "end_date": null,
+          "value": 22.75,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "H_CARE_STAY_Y_D_P",
+          "period_id": "2025-01-01_2025-12-31",
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31",
+          "value": 68.0,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "H_CLEAN_HSP_A_P",
+          "period_id": "2025-01-01_2025-12-31",
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31",
+          "value": 67.0,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "H_COMP_1_A_P",
+          "period_id": "2025-01-01_2025-12-31",
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31",
+          "value": 75.0,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "H_COMP_2_A_P",
+          "period_id": "2025-01-01_2025-12-31",
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31",
+          "value": 74.0,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "H_COMP_3_A_P",
+          "period_id": "2025-01-01_2025-12-31",
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31",
+          "value": 55.0,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "H_COMP_5_A_P",
+          "period_id": "2025-01-01_2025-12-31",
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31",
+          "value": 59.0,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "H_COMP_6_Y_P",
+          "period_id": "2025-01-01_2025-12-31",
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31",
+          "value": 86.0,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "H_COMP_8_A_P",
+          "period_id": "2025-01-01_2025-12-31",
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31",
+          "value": 48.0,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "H_COMP_9_A_P",
+          "period_id": "2025-01-01_2025-12-31",
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31",
+          "value": 68.0,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "H_HSP_RATING_9_10",
+          "period_id": "2025-01-01_2025-12-31",
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31",
+          "value": 57.0,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "H_RECMND_DY",
+          "period_id": "2025-01-01_2025-12-31",
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31",
+          "value": 54.0,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "Hybrid_HWR",
+          "period_id": "2024-07-01_2025-06-30",
+          "start_date": "2024-07-01",
+          "end_date": "2025-06-30",
+          "value": 16.3,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "IMM_3",
+          "period_id": "2025-10-01_2026-03-31",
+          "start_date": "2025-10-01",
+          "end_date": "2026-03-31",
+          "value": 91.0,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "MORT_30_AMI",
+          "period_id": "2022-07-01_2025-06-30",
+          "start_date": "2022-07-01",
+          "end_date": "2025-06-30",
+          "value": 12.3,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "MORT_30_CABG",
+          "period_id": "2022-07-01_2025-06-30",
+          "start_date": "2022-07-01",
+          "end_date": "2025-06-30",
+          "value": 4.9,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "MORT_30_COPD",
+          "period_id": "2022-07-01_2025-06-30",
+          "start_date": "2022-07-01",
+          "end_date": "2025-06-30",
+          "value": 7.5,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "MORT_30_HF",
+          "period_id": "2022-07-01_2025-06-30",
+          "start_date": "2022-07-01",
+          "end_date": "2025-06-30",
+          "value": 12.1,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "MORT_30_PN",
+          "period_id": "2022-07-01_2025-06-30",
+          "start_date": "2022-07-01",
+          "end_date": "2025-06-30",
+          "value": 16.2,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "MORT_30_STK",
+          "period_id": "2023-07-01_2025-06-30",
+          "start_date": "2023-07-01",
+          "end_date": "2025-06-30",
+          "value": 8.2,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "OP_18a",
+          "period_id": "2025-01-01_2025-12-31",
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31",
+          "value": 197.0,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "OP_18b",
+          "period_id": "2025-01-01_2025-12-31",
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31",
+          "value": 189.0,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "OP_18c",
+          "period_id": "2025-01-01_2025-12-31",
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31",
+          "value": 462.0,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "OP_18d",
+          "period_id": "2025-01-01_2025-12-31",
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31",
+          "value": 589.0,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "OP_22",
+          "period_id": "2024-01-01_2024-12-31",
+          "start_date": "2024-01-01",
+          "end_date": "2024-12-31",
+          "value": 2.0,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "OP_23",
+          "period_id": "2025-01-01_2025-12-31",
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31",
+          "value": 94.0,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "OP_29",
+          "period_id": "2024-01-01_2024-12-31",
+          "start_date": "2024-01-01",
+          "end_date": "2024-12-31",
+          "value": 77.0,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "READM-30-AMI-HRRP",
+          "period_id": "2021-07-01_2024-06-30",
+          "start_date": "2021-07-01",
+          "end_date": "2024-06-30",
+          "value": 1.036,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "READM-30-CABG-HRRP",
+          "period_id": "2021-07-01_2024-06-30",
+          "start_date": "2021-07-01",
+          "end_date": "2024-06-30",
+          "value": 0.8871,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "READM-30-COPD-HRRP",
+          "period_id": "2021-07-01_2024-06-30",
+          "start_date": "2021-07-01",
+          "end_date": "2024-06-30",
+          "value": 1.0596,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "READM-30-HF-HRRP",
+          "period_id": "2021-07-01_2024-06-30",
+          "start_date": "2021-07-01",
+          "end_date": "2024-06-30",
+          "value": 1.0936,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "READM-30-HIP-KNEE-HRRP",
+          "period_id": "2021-07-01_2024-06-30",
+          "start_date": "2021-07-01",
+          "end_date": "2024-06-30",
+          "value": null,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "READM-30-PN-HRRP",
+          "period_id": "2021-07-01_2024-06-30",
+          "start_date": "2021-07-01",
+          "end_date": "2024-06-30",
+          "value": 1.0601,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "READM_30_AMI",
+          "period_id": "2023-07-01_2025-06-30",
+          "start_date": "2023-07-01",
+          "end_date": "2025-06-30",
+          "value": 15.3,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "READM_30_CABG",
+          "period_id": "2023-07-01_2025-06-30",
+          "start_date": "2023-07-01",
+          "end_date": "2025-06-30",
+          "value": 12.4,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "READM_30_COPD",
+          "period_id": "2023-07-01_2025-06-30",
+          "start_date": "2023-07-01",
+          "end_date": "2025-06-30",
+          "value": 21.4,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "READM_30_HF",
+          "period_id": "2023-07-01_2025-06-30",
+          "start_date": "2023-07-01",
+          "end_date": "2025-06-30",
+          "value": 22.0,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "READM_30_HIP_KNEE",
+          "period_id": "2023-07-01_2025-06-30",
+          "start_date": "2023-07-01",
+          "end_date": "2025-06-30",
+          "value": null,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "READM_30_PN",
+          "period_id": "2023-07-01_2025-06-30",
+          "start_date": "2023-07-01",
+          "end_date": "2025-06-30",
+          "value": 17.6,
+          "prior_period": null,
+          "prior_end_date": null
+        },
+        {
+          "ccn": "050133",
+          "measure_id": "SEP_1",
+          "period_id": "2025-01-01_2025-12-31",
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31",
+          "value": 86.0,
+          "prior_period": null,
+          "prior_end_date": null
+        }
+      ]
+    },
+    "07_official_reference.sql": {
+      "rows": 1,
+      "query_sha256": "e55671c65390e57d806b76893ba307ff0f6b924802a601f70e4c6e7406f72aa4",
+      "result": [
+        {
+          "geography": "US",
+          "value": 21.3,
+          "raw_value": "21.3",
+          "source_row": 13,
+          "dataset_id": "cvcs-xecj",
+          "sha256": "fcf5beb1973e80bcb40b329694c1fcb31fb22a42aa758e2219f005268beb85c0"
+        }
+      ]
+    },
+    "08_sqlite_query_plan.sql": {
+      "rows": 1,
+      "query_sha256": "f53e759b392801606cbd4a4a029cb976d1e92ab8e1005317dee4e7fcee93eacd",
+      "result": [
+        {
+          "id": 3,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH fact_hospital_performance USING INDEX sqlite_autoindex_fact_hospital_performance_2 (ccn=? AND measure_id=? AND period_id=?)"
+        }
+      ]
+    }
+  },
+  "boundary": "SQLite execution on the bundled source snapshot. Query plans are not production performance benchmarks."
+}

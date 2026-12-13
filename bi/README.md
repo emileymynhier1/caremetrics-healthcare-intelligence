@@ -1,6 +1,6 @@
 # Power BI and Excel analytical package
 
-The CSV star tables are a reproducible **California extract** from the validated release, with nationwide official benchmarks. They are not patient-level data. `caremetrics-analysis.xlsx` is a six-tab analytical workbook with four case-study hospitals, 192 source measure rows, 20 benchmark comparisons, formulas, conditional formatting, native charts, quality results, dictionary and provenance. Power BI Desktop and Microsoft Excel UI execution were not performed; no `.pbix` or fabricated project file is supplied.
+The CSV star tables are a reproducible **California extract** from the validated release, with nationwide official benchmarks. They are not patient-level data. `caremetrics-analysis.xlsx` is a seven-tab analytical workbook with four case-study hospitals, 192 source measure rows, 20 benchmark comparisons, formulas, conditional formatting, native charts, a validated review-status dropdown, quality results, dictionary and provenance. Power BI Desktop and Microsoft Excel UI execution were not performed; no `.pbix` or fabricated project file is supplied.
 
 ## Import
 
@@ -31,3 +31,16 @@ With CCN050133, READM_30_HF and `2023-07-01_2025-06-30`: hospital22.0; CMS natio
 Start with Executive summary. Hospital performance is a filterable Excel Table with published inputs and source keys; Benchmark calculations links to those inputs and computes gaps. Sources and Data dictionary explain provenance and interpretation. Counts and source-derived benchmark inputs are snapshots; to refresh them rerun acquisition, validation and the authoring builder. Formulas and chart data are editable; comments and narrative do not auto-rewrite when data change. A verified perturbation of Rideout HF input to zero produced a real zero and −21.3pp gap; clearing it produced unavailable output; the original22.0 was restored before delivery.
 
 The DAX/Power Query text has been reviewed against the relational model and expected values, but not executed in Power BI Desktop. The SQL/Python and workbook calculations are the executed reconciliation evidence.
+
+Review register provides a separate editable workflow. Choose Not started, In review or Reviewed. A reviewed row requires both a reviewer role and follow-up note before its calculated readiness becomes Review recorded. This records a local review; it does not modify or approve CMS data. The saved file starts with all five rows Not started and no invented review activity.
+
+## Refresh and validation procedure
+
+1. Acquire and validate a new source snapshot locally. Run raw-to-fact reconciliation before replacing extracts.
+2. Run `python -m scripts.build_case_study` and rebuild the workbook using the documented artifact-authoring runtime. The original raw inputs remain immutable.
+3. Refresh the Power Query folder parameter in Power BI Desktop. Reject type errors, preserve leading-zero CCNs and check the fact grain before refresh completion.
+4. Re-run `python -m scripts.verify_sql_library`. Compare the same CCN, measure and observation period in Power BI against the SQL results. A different source release may change the expected values; record both source hashes.
+5. Verify one hospital, multi-hospital, no-hospital, one-period and multi-period filter contexts. Hospital Value must be blank unless exactly one hospital, measure and period is selected. Official reference cards ignore hospital selection; the unweighted CA mean intentionally removes all hospital attribute filters.
+6. Drill through with CCN + measure + period, retaining raw text, footnotes, source row and snapshot URL. Confirm a missing official state value stays blank and a genuine zero stays numeric.
+
+The published DAX defines an all-California mean, not the public demo's configurable ownership/type cohort. Do not label it as a filtered peer mean. Adding those filters requires explicit field-level conflict handling and a new reconciliation check. HCAHPS percentages retain CMS patient-mix and survey-mode adjustment and cannot reconstruct raw response counts.

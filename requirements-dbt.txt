@@ -1,2 +1,3 @@
+# Direct modeling tools. Install the supplemental lock alongside requirements.txt to reproduce the verified environment.
 dbt-core==1.12.8
 dbt-postgres==1.11.0

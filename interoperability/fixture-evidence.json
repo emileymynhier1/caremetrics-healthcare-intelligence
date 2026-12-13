@@ -1,0 +1,279 @@
+{
+  "scope": "Executed synthetic fixture evidence; public site displays precomputed results. Local API/CLI performs actual transformation and separate SQLite persistence. No CMS links or real patient records.",
+  "cases": [
+    {
+      "name": "valid",
+      "source": "MSH|^~\\&|CAREMetrics|SYNTHETIC|DEMO|SYNTHETIC|20260101120000+0000||ORU^R01|synthetic-message-001|T|2.5.1\nPID|||synthetic-person-001^^^CAREMetrics-SYNTHETIC^MR\nPV1||I|||||||||||||||||synthetic-visit-001\nOBR|1|||SYNTHETIC^Synthetic observation request^L\nOBX|1|NM|8310-5^Body temperature^LN||37.0|Cel^degree Celsius^UCUM|||||F|||20260101120000+0000\n",
+      "result": {
+        "valid": true,
+        "replayed": false,
+        "bundle": {
+          "resourceType": "Bundle",
+          "type": "collection",
+          "entry": [
+            {
+              "resource": {
+                "resourceType": "Patient",
+                "id": "synthetic-person-001",
+                "meta": {
+                  "tag": [
+                    {
+                      "system": "https://example.org/caremetrics",
+                      "code": "SYNTHETIC"
+                    }
+                  ]
+                },
+                "identifier": [
+                  {
+                    "system": "https://example.org/caremetrics/synthetic-identifiers",
+                    "value": "synthetic-person-001"
+                  }
+                ],
+                "active": true
+              }
+            },
+            {
+              "resource": {
+                "resourceType": "Encounter",
+                "id": "synthetic-visit-001",
+                "meta": {
+                  "tag": [
+                    {
+                      "system": "https://example.org/caremetrics",
+                      "code": "SYNTHETIC"
+                    }
+                  ]
+                },
+                "identifier": [
+                  {
+                    "system": "https://example.org/caremetrics/synthetic-identifiers",
+                    "value": "synthetic-visit-001"
+                  }
+                ],
+                "status": "finished",
+                "class": {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+                  "code": "IMP"
+                },
+                "subject": {
+                  "reference": "Patient/synthetic-person-001"
+                }
+              }
+            },
+            {
+              "resource": {
+                "resourceType": "Observation",
+                "id": "synthetic-message-001-obx-1",
+                "meta": {
+                  "tag": [
+                    {
+                      "system": "https://example.org/caremetrics",
+                      "code": "SYNTHETIC"
+                    }
+                  ]
+                },
+                "status": "final",
+                "code": {
+                  "coding": [
+                    {
+                      "system": "http://loinc.org",
+                      "code": "8310-5",
+                      "display": "Body temperature"
+                    }
+                  ]
+                },
+                "subject": {
+                  "reference": "Patient/synthetic-person-001"
+                },
+                "encounter": {
+                  "reference": "Encounter/synthetic-visit-001"
+                },
+                "effectiveDateTime": "2026-01-01T12:00:00+00:00",
+                "valueQuantity": {
+                  "value": 37.0,
+                  "unit": "degree Celsius",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "Cel"
+                }
+              }
+            }
+          ]
+        },
+        "storage_counts": {
+          "demo_message": 1,
+          "demo_person": 1,
+          "demo_visit": 1,
+          "demo_observation": 1,
+          "demo_exception": 0
+        },
+        "analytics": {
+          "linked_observations": 1,
+          "coded_unit_coverage_percent": 100
+        },
+        "cms_link": null,
+        "limitation": "Extracted-resource collection Bundle; scoped subset validation only. Separate synthetic SQLite storage. No full HL7/FHIR conformance or clinical interpretation."
+      }
+    },
+    {
+      "name": "invalid_unit",
+      "source": "MSH|^~\\&|CAREMetrics|SYNTHETIC|DEMO|SYNTHETIC|20260101120000+0000||ORU^R01|synthetic-message-001|T|2.5.1\nPID|||synthetic-person-001^^^CAREMetrics-SYNTHETIC^MR\nPV1||I|||||||||||||||||synthetic-visit-001\nOBR|1|||SYNTHETIC^Synthetic observation request^L\nOBX|1|NM|8310-5^Body temperature^LN||37.0|mg/dL^mass concentration^UCUM|||||F|||20260101120000+0000\n",
+      "result": {
+        "valid": false,
+        "errors": [
+          "Unsupported LOINC/UCUM pairing; no unit conversion or terminology guessing"
+        ],
+        "cms_link": null,
+        "accepted_observations": 0
+      }
+    },
+    {
+      "name": "invalid_timestamp",
+      "source": "MSH|^~\\&|CAREMetrics|SYNTHETIC|DEMO|SYNTHETIC|20260230120000+0000||ORU^R01|synthetic-message-001|T|2.5.1\nPID|||synthetic-person-001^^^CAREMetrics-SYNTHETIC^MR\nPV1||I|||||||||||||||||synthetic-visit-001\nOBR|1|||SYNTHETIC^Synthetic observation request^L\nOBX|1|NM|8310-5^Body temperature^LN||37.0|Cel^degree Celsius^UCUM|||||F|||20260230120000+0000\n",
+      "result": {
+        "valid": false,
+        "errors": [
+          "day is out of range for month"
+        ],
+        "cms_link": null,
+        "accepted_observations": 0
+      }
+    },
+    {
+      "name": "conflicting_replay",
+      "source": "MSH|^~\\&|CAREMetrics|SYNTHETIC|DEMO|SYNTHETIC|20260101120000+0000||ORU^R01|synthetic-message-001|T|2.5.1\nPID|||synthetic-person-001^^^CAREMetrics-SYNTHETIC^MR\nPV1||I|||||||||||||||||synthetic-visit-001\nOBR|1|||SYNTHETIC^Synthetic observation request^L\nOBX|1|NM|8310-5^Body temperature^LN||38.0|Cel^degree Celsius^UCUM|||||F|||20260101120000+0000\n",
+      "result": {
+        "valid": false,
+        "errors": [
+          "Conflicting replay: message control identifier already has different content"
+        ],
+        "cms_link": null,
+        "accepted_observations": 1
+      }
+    }
+  ],
+  "replay": {
+    "valid": true,
+    "replayed": true,
+    "bundle": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "Patient",
+            "id": "synthetic-person-001",
+            "meta": {
+              "tag": [
+                {
+                  "system": "https://example.org/caremetrics",
+                  "code": "SYNTHETIC"
+                }
+              ]
+            },
+            "identifier": [
+              {
+                "system": "https://example.org/caremetrics/synthetic-identifiers",
+                "value": "synthetic-person-001"
+              }
+            ],
+            "active": true
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Encounter",
+            "id": "synthetic-visit-001",
+            "meta": {
+              "tag": [
+                {
+                  "system": "https://example.org/caremetrics",
+                  "code": "SYNTHETIC"
+                }
+              ]
+            },
+            "identifier": [
+              {
+                "system": "https://example.org/caremetrics/synthetic-identifiers",
+                "value": "synthetic-visit-001"
+              }
+            ],
+            "status": "finished",
+            "class": {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+              "code": "IMP"
+            },
+            "subject": {
+              "reference": "Patient/synthetic-person-001"
+            }
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "id": "synthetic-message-001-obx-1",
+            "meta": {
+              "tag": [
+                {
+                  "system": "https://example.org/caremetrics",
+                  "code": "SYNTHETIC"
+                }
+              ]
+            },
+            "status": "final",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8310-5",
+                  "display": "Body temperature"
+                }
+              ]
+            },
+            "subject": {
+              "reference": "Patient/synthetic-person-001"
+            },
+            "encounter": {
+              "reference": "Encounter/synthetic-visit-001"
+            },
+            "effectiveDateTime": "2026-01-01T12:00:00+00:00",
+            "valueQuantity": {
+              "value": 37.0,
+              "unit": "degree Celsius",
+              "system": "http://unitsofmeasure.org",
+              "code": "Cel"
+            }
+          }
+        }
+      ]
+    },
+    "storage_counts": {
+      "demo_message": 1,
+      "demo_person": 1,
+      "demo_visit": 1,
+      "demo_observation": 1,
+      "demo_exception": 0
+    },
+    "analytics": {
+      "linked_observations": 1,
+      "coded_unit_coverage_percent": 100
+    },
+    "cms_link": null,
+    "limitation": "Extracted-resource collection Bundle; scoped subset validation only. Separate synthetic SQLite storage. No full HL7/FHIR conformance or clinical interpretation."
+  },
+  "terminology": [
+    {
+      "system": "LOINC",
+      "code": "8310-5",
+      "display": "Body temperature",
+      "url": "https://loinc.org/8310-5/",
+      "license": "https://loinc.org/license/"
+    },
+    {
+      "system": "UCUM",
+      "code": "Cel",
+      "display": "degree Celsius",
+      "url": "https://ucum.org/ucum",
+      "license": "https://ucum.org/license"
+    }
+  ]
+}

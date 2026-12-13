@@ -1,5 +1,5 @@
 """Isolated synthetic R4 subset validator, not a clinical FHIR server."""
-import json
+import json, math
 from jsonschema import Draft202012Validator
 TYPES=['Patient','Encounter','Observation','Measure','MeasureReport']
 BASE={
@@ -35,6 +35,21 @@ def validate_bundle(bundle):
         for e in Draft202012Validator(schema).iter_errors(r):errors.append(f'entry {i}: {e.message}')
         for field in ['subject','encounter']:
             if field in r and (not isinstance(r[field],dict) or r[field].get('reference') not in refs):errors.append(f'entry {i}: unresolved {field} reference')
+            elif field in r and not r[field]['reference'].startswith('Patient/' if field=='subject' else 'Encounter/'):
+                errors.append(f'entry {i}: {field} reference has the wrong resource type')
+        if typ=='Encounter':
+            if r.get('status') not in ['planned','arrived','triaged','in-progress','onleave','finished','cancelled','entered-in-error','unknown']:errors.append(f'entry {i}: invalid Encounter status')
+            if not isinstance(r.get('class'),dict) or not isinstance(r['class'].get('code'),str):errors.append(f'entry {i}: Encounter class requires a coded object')
+        if typ=='Observation':
+            if r.get('status') not in ['registered','preliminary','final','amended','corrected','cancelled','entered-in-error','unknown']:errors.append(f'entry {i}: invalid Observation status')
+            code=r.get('code')
+            if not isinstance(code,dict) or not (isinstance(code.get('text'),str) or (isinstance(code.get('coding'),list) and code['coding'] and all(isinstance(c,dict) and isinstance(c.get('system'),str) and isinstance(c.get('code'),str) for c in code['coding']))):errors.append(f'entry {i}: Observation code must contain text or typed coding')
+            if 'valueBoolean' in r and not isinstance(r['valueBoolean'],bool):errors.append(f'entry {i}: valueBoolean must be boolean')
+            if 'valueQuantity' in r:
+                q=r['valueQuantity']
+                if not isinstance(q,dict) or isinstance(q.get('value'),bool) or not isinstance(q.get('value'),(int,float)) or not math.isfinite(q['value']) or not isinstance(q.get('system'),str) or not isinstance(q.get('code'),str):errors.append(f'entry {i}: valueQuantity requires finite numeric value and coded units')
+            values=[k for k in r if k.startswith('value')]
+            if len(values)>1 or (values and 'dataAbsentReason' in r):errors.append(f'entry {i}: mutually exclusive observation values/dataAbsentReason')
         if typ=='MeasureReport':
             if r.get('status') not in ['complete','pending','error']:errors.append(f'entry {i}: invalid MeasureReport status')
             if r.get('type') not in ['individual','subject-list','summary','data-collection']:errors.append(f'entry {i}: invalid MeasureReport type')

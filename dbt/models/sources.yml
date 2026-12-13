@@ -5,6 +5,7 @@ sources:
     tables:
       - name: current_performance
       - name: dim_hospital
+      - name: current_hospital
       - name: dim_measure
       - name: dim_reporting_period
       - name: fact_benchmark

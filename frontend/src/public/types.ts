@@ -1,0 +1,16 @@
+import type {OperationEvidence} from './Operations';
+import type {InteropEvidence} from './InteropLab';
+export type Source={snapshot_id:string;dataset_id:string;title:string;url:string;landing_page:string;retrieved_at:string;released:string;sha256:string;rows:number};
+export type ProfileReview={ccn:string;field:string;source_value:string;status:string;reviewed_on:string;note:string;references:{label:string;url:string}[]};
+export type Hospital={profile_reviews:ProfileReview[];ccn:string;name:string;state:string;city:string;hospital_type:string;ownership:string;emergency_services:string;county:string;birthing_friendly:string;system:string;system_evidence:string;profile_snapshot_id:string;profile_source_row:number};
+export type Measure={measure_id:string;name:string;category:string;unit:string;direction:'lower'|'higher';minimum:number|null;maximum:number|null;definition:string;calculation_type:string;adjustment:string;population:string;denominator_guidance:string;numerator_guidance:string;uncertainty:string;method_version:string;comparison_caution:string;source_references:{label:string;url:string}[]};
+export type Period={period_id:string;start_date:string|null;end_date:string|null;label:string};
+export type Fact={id:string;ccn:string;measure_id:string;period_id:string;snapshot_id:string;value:number|null;raw_value:string;value_status:string;footnote:string;footnote_text:string;comparison:string;denominator:string;lower_estimate:string;higher_estimate:string;source_row:number};
+export type Benchmark={measure_id:string;period_id:string;geography:string;value:number|null;raw_value:string;snapshot_id:string;source_row:number};
+export type Issue={id:string;snapshot_id:string;source_row:number;ccn:string;measure_id:string;rule:string;severity:string;message:string;payload:Record<string,string>};
+export type Catalog={schema_version:number;scope:string;snapshot_date:string;counts:Record<string,number>;hospitals:Hospital[];measures:Measure[];periods:Period[];sources:Source[];benchmarks:Benchmark[];quality_summary:{rule:string;severity:string;n:number}[]};
+export type Snapshot={operations:OperationEvidence|null;interop:InteropEvidence|null;catalog:Catalog;facts:Fact[];issues:{errors:Issue[];missingness_examples:Issue[];scope:string}};
+export type CohortFilters={hospital_type:string;ownership:string;emergency_services:string;county:string;minimum_coverage:number;exclude_selected:boolean};
+export type Proposal={title:string;target:string;hypothesis:string;plan:string;owner:string;due:string};
+export const format=(value:number|null|undefined,digits=1)=>value==null?'Not available':new Intl.NumberFormat('en-US',{maximumFractionDigits:digits}).format(value);
+export const gapLabel=(value:number|null|undefined,reference:number|null|undefined,unit:string)=>value==null||reference==null?'Not available':`${value-reference>0?'+':''}${format(value-reference,2)} ${unit==='%'?'pp':unit}`;

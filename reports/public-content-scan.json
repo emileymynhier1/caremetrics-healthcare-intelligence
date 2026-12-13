@@ -1,0 +1,5 @@
+{
+  "files_scanned": 214,
+  "findings": [],
+  "scope": "Current Git-eligible text, PDF text, XLSX/PPTX XML; excludes dependency locks and scanner rules. Images require visual review. Historical exposure is outside this current-tree check."
+}

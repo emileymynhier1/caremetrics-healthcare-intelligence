@@ -1,15 +1,32 @@
 {
-  "typescript_vite_build": "passed",
+  "date": "2026-12-13",
+  "typescript_builds": {
+    "local": "passed",
+    "public": "passed"
+  },
   "vite_version": "7.3.8",
-  "js_bytes_displayed_kb": 734.36,
-  "gzip_kb": 218.44,
   "vitest": {
-    "passed": 4,
-    "duration_seconds": 2.76
+    "passed": 12,
+    "files": 3
   },
-  "playwright": {
-    "passed": 8,
-    "duration_seconds": 11.4
+  "local_browser": {
+    "passed": 8
   },
-  "warning": "Vite bundle exceeds 500KB recommendation; no build failure."
+  "public_browser": {
+    "passed": 11,
+    "production_csp": "tested",
+    "repository_subpath": "passed all 11 scenarios"
+  },
+  "mobile_views": 9,
+  "mobile_viewport": 390,
+  "local_chunks_kb": {
+    "entry": 224.4,
+    "workbench": 76.58,
+    "lazy_comparison": 434.19
+  },
+  "public_chunks_kb": {
+    "entry": 224.17,
+    "workspace": 63.62
+  },
+  "scope": "Build output sizes, not measured end-user latency. No complete accessibility conformance claim."
 }

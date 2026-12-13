@@ -17,11 +17,13 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: pip install -r requirements.txt pip-audit
       - run: python scripts/scan_secrets.py
+      - run: python scripts/verify_public_snapshot.py && python scripts/verify_document_links.py
       - run: pip-audit -r requirements.txt
       - run: npm ci --legacy-peer-deps && npm audit --audit-level=high && npm run build && npm test -- --run
         working-directory: frontend
       - run: python -m etl.download && python -m etl.pipeline
       - run: python scripts/verify.py
+      - run: python scripts/verify_sql_library.py && python scripts/verify_artifacts.py
       - run: npx playwright install --with-deps chromium
         working-directory: frontend
       - name: Start local application
@@ -32,6 +34,16 @@ jobs:
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:5173/ && break; sleep 1; done
       - run: npm run e2e
         working-directory: frontend
+      - name: Build and serve public demonstration
+        working-directory: frontend
+        run: |
+          npm run build:public
+          npm run preview:public > /tmp/public.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4174/ && break; sleep 1; done
+      - run: npx playwright test --config playwright.public.config.ts
+        working-directory: frontend
+        env:
+          PUBLIC_DEMO_URL: http://127.0.0.1:4174
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -65,3 +77,36 @@ jobs:
       - run: pip install -r requirements.txt -r requirements-dbt-lock.txt
       - run: python -m etl.download && python -m etl.pipeline
       - run: dbt build --project-dir dbt --profiles-dir dbt
+      - name: Verify ingestion with dependent dbt views present
+        run: python -m etl.pipeline && dbt build --project-dir dbt --profiles-dir dbt
+  deploy-public-demo:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [verify, postgres-dbt]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --legacy-peer-deps && npm run build:public
+        working-directory: frontend
+        env:
+          GITHUB_PAGES: 'true'
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/dist
+      - uses: actions/deploy-pages@v4
+        id: deployment

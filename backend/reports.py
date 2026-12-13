@@ -20,7 +20,7 @@ def table(headers,data,widths,s):
     t=Table(grid,colWidths=widths,repeatRows=1,hAlign='LEFT');t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#e5f2f1')),('VALIGN',(0,0),(-1,-1),'TOP'),('BOTTOMPADDING',(0,0),(-1,-1),8),('TOPPADDING',(0,0),(-1,-1),7),('LINEBELOW',(0,0),(-1,-1),.4,colors.HexColor('#d9e3e8'))]));return t
 
 def footer(canvas,doc):
-    canvas.setStrokeColor(TEAL);canvas.line(42,42,570,42);canvas.setFont('Helvetica',8);canvas.setFillColor(GRAY);canvas.drawString(42,29,'CareMetrics | Emily Mynhier | Independent public-data portfolio');canvas.drawRightString(570,29,str(doc.page))
+    canvas.setStrokeColor(TEAL);canvas.line(42,42,570,42);canvas.setFont('Helvetica',8);canvas.setFillColor(GRAY);canvas.drawString(42,29,'CareMetrics | Emily Mynhier | Independent open-source project');canvas.drawRightString(570,29,str(doc.page))
 def chart(values,labels,title):
     d=Drawing(520,160);d.add(String(0,145,title,fontName='Helvetica-Bold',fontSize=10,fillColor=NAVY));finite=[v for v in values if v is not None];maximum=max(finite+[1])*1.1
     for i,(label,val) in enumerate(zip(labels,values)):
@@ -34,7 +34,7 @@ def pdf_report(kind,ccn):
     s=styles();buf=io.BytesIO();doc=SimpleDocTemplate(buf,pagesize=(612,792),rightMargin=42,leftMargin=42,topMargin=45,bottomMargin=56)
     hospitals=rows('SELECT * FROM dim_hospital WHERE ccn=:c',{'c':ccn});h=hospitals[0] if hospitals else {'name':'No matching facility','ccn':ccn}
     data=performance(ccn=ccn)['rows'];titles={'executive':'Executive quality review','benchmark':'Hospital benchmarking','experience':'Patient experience review','quality':'Data quality assessment','initiative':'Quality improvement review'}
-    scope='All ingested facilities | Portfolio-wide validation' if kind=='quality' else text(h['name'])+' | CCN '+text(ccn)
+    scope='All ingested facilities | Dataset-wide validation' if kind=='quality' else text(h['name'])+' | CCN '+text(ccn)
     story=[Paragraph('CAREMetrics / PERFORMANCE INTELLIGENCE',s['SmallCM']),Spacer(1,10),Paragraph(titles[kind],s['TitleCM']),Paragraph(scope,s['HeadingCM']),Paragraph('Generated '+datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC'),s['SmallCM'])]
     def heading(v):story.append(Paragraph(v,s['HeadingCM']))
     def para(v):story.append(Paragraph(v,s['BodyCM']))
@@ -91,13 +91,18 @@ def safe_csv(value):
     return value
 
 def export_data(format,ccn=None,state='CA',measure_id=None):
-    data=performance(ccn=ccn,state=state,measure_id=measure_id,limit=100000)['rows']
+    data=[]
+    while True:
+        page=performance(ccn=ccn,state=state,measure_id=measure_id,limit=10000,offset=len(data))
+        data.extend(page['rows'])
+        if len(data)>=page['total']:break
+        if not page['rows']:raise RuntimeError('Export pagination ended before all selected rows were read')
     keys=['ccn','hospital_name','state','system','measure_id','measure_name','category','period_id','start_date','end_date','value','raw_value','value_status','unit','direction','footnote','footnote_text','snapshot_id','source_row']
     if format=='csv':
         s=io.StringIO(newline='');w=csv.writer(s);w.writerow(keys)
         for r in data:w.writerow([safe_csv(r.get(k)) for k in keys])
         return s.getvalue().encode('utf-8-sig'),'text/csv'
-    # Runtime application export; the portfolio analytical workbook is separately authored and verified.
+    # Runtime application export; the analytical workbook is separately authored and verified.
     from openpyxl import Workbook
     from openpyxl.styles import Font,PatternFill
     wb=Workbook();ws=wb.active;ws.title='Hospital performance';ws.append(keys)

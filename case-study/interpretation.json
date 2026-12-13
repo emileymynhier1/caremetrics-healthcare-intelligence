@@ -1,0 +1,47 @@
+{
+  "READM_30_HF": {
+    "title": "Heart failure readmissions",
+    "matters": "Readmission reporting can motivate review of care transitions for the measure-specific population.",
+    "does_not_establish": "A statistically significant difference, preventability, a deficient transition process or an intervention effect.",
+    "additional": "CMS eligibility/risk-model detail; source bounds; authorized local transition and follow-up data; service-line and transfer context.",
+    "stakeholders": "Simulated roles: quality lead, cardiology, care management, clinical informatics and analytics.",
+    "monitor": "Prospectively track a locally defined follow-up process, an outcome and balancing workload measures. Later CMS rates require comparable specifications and non-overlapping periods.",
+    "hypothesis": "A local team could investigate whether follow-up coordination or documentation warrants a small prospective test. This is a hypothesis, not a diagnosed cause."
+  },
+  "H_COMP_1_A_P": {
+    "title": "Nurse communication",
+    "matters": "The adjusted top-box response reflects patients reporting that nurses always communicated well.",
+    "does_not_establish": "That every patient had poor communication, a specific staff behavior, or a causal link with another measure.",
+    "additional": "Survey mode/patient-mix model, response rates, item eligibility, authorized comments and unit-level process context.",
+    "stakeholders": "Simulated roles: patient experience lead, nursing leadership, education and quality analytics.",
+    "monitor": "If a local review supports it, pilot a communication process and measure completion, patient feedback and staff burden prospectively.",
+    "hypothesis": "Explore communication consistency, language access and handoff context; public percentages alone cannot choose among these explanations."
+  },
+  "H_HSP_RATING_9_10": {
+    "title": "Overall hospital rating: 9 or 10",
+    "matters": "This adjusted HCAHPS top-box measure summarizes eligible patients rating the hospital 9 or 10.",
+    "does_not_establish": "A hospital-wide clinical quality ranking, raw favorable-response counts, or the cause of a lower adjusted percentage.",
+    "additional": "Survey response context, instrument version, service-line mix, local feedback and representative qualitative review.",
+    "stakeholders": "Simulated roles: patient experience lead, nursing, operations, quality committee and informatics.",
+    "monitor": "Define a small process test after local baseline validation; track process adherence, feedback and balancing workload. Do not claim near-term CMS improvement.",
+    "hypothesis": "A local team might investigate communication, coordination and environment themes before selecting an intervention."
+  },
+  "H_RECMND_DY": {
+    "title": "Would definitely recommend",
+    "matters": "This adjusted top-box percentage captures the exact definitely-recommend response category.",
+    "does_not_establish": "Loyalty, future patient volumes, financial loss, or a direct causal explanation for the result.",
+    "additional": "Survey response patterns and eligibility, approved local comments, service-line context and reporting lag.",
+    "stakeholders": "Simulated roles: patient experience, service-line operations, quality analytics and communications.",
+    "monitor": "Use a prospectively defined process and balancing measures if a local investigation identifies a testable change. Reassess only comparable survey periods.",
+    "hypothesis": "Investigate whether care coordination themes recur in authorized local feedback; do not infer a specific process failure from the aggregate."
+  },
+  "SEP_1": {
+    "title": "Appropriate sepsis bundle care",
+    "matters": "A published process measure describes compliance with the specified eligible sepsis-care bundle.",
+    "does_not_establish": "Lower mortality, better care for every patient, or that the process causes favorable results in other domains.",
+    "additional": "Measure specification, eligible sample, exclusions, abstraction practices and local process reliability information.",
+    "stakeholders": "Simulated roles: sepsis quality lead, emergency/inpatient clinical teams, abstraction and clinical informatics.",
+    "monitor": "Review process reliability and balancing measures with clinical leads; preserve the favorable descriptive context without claiming an achieved intervention.",
+    "hypothesis": "A local review could examine process reliability and data abstraction before deciding whether additional improvement testing is appropriate."
+  }
+}

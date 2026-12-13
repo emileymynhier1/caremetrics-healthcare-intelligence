@@ -1,0 +1,26 @@
+[
+  {
+    "ccn": "050133",
+    "field": "ownership",
+    "source_value": "Government - Federal",
+    "status": "External-source discrepancy; unresolved",
+    "reviewed_on": "2026-12-13",
+    "note": "The loaded CMS directory reports Government - Federal. Adventist Health describes Rideout as not-for-profit. Preserve the CMS value; do not assign an ownership cohort until the discrepancy is reconciled.",
+    "references": [
+      {"label": "Adventist Health and Rideout: About us", "url": "https://www.adventisthealth.org/rideout/about-us/"},
+      {"label": "Adventist Health and Rideout: history", "url": "https://www.adventisthealth.org/rideout/about-us/history/"}
+    ]
+  },
+  {
+    "ccn": "050335",
+    "field": "emergency_services",
+    "source_value": "No",
+    "status": "External-source discrepancy; unresolved",
+    "reviewed_on": "2026-12-13",
+    "note": "The loaded CMS directory reports No. The hospital's official medical-center page lists 24-hour emergency care at the same address. Preserve the CMS value; do not use this field in an emergency-service cohort until reconciled.",
+    "references": [
+      {"label": "Adventist Health Sonora Medical Center", "url": "https://www.adventisthealth.org/sonora/locations/adventist-health-sonora-medical-center-4401/"},
+      {"label": "Adventist Health Sonora emergency care", "url": "https://www.adventisthealth.org/sonora/services/emergency-care/"}
+    ]
+  }
+]

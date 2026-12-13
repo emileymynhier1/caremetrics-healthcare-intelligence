@@ -56,9 +56,10 @@ def history(ccn,mid):
       JOIN dim_measure m ON m.measure_id=f.measure_id JOIN dim_reporting_period p ON p.period_id=f.period_id
       WHERE f.ccn=:c AND f.measure_id=:m)
       SELECT period_id,start_date,end_date,value,unit FROM ranked WHERE rn=1 ORDER BY end_date''',{'c':ccn,'m':mid})
-    comparable=len(data)>1 and all(a['end_date'] and b['start_date'] and a['end_date']<b['start_date'] for a,b in zip(data,data[1:]))
-    return {'rows':data,'period_change':(data[-1]['value']-data[-2]['value']) if comparable and all(x['value'] is not None for x in data[-2:]) else None,'message':'No comparable, non-overlapping historical observations are available in the loaded release.' if not comparable else 'Non-overlapping periods; review specification changes before interpreting.','spc':spc([r['value'] for r in data] if comparable else [])}
-def spc(values):
+    non_overlapping=len(data)>1 and all(a['end_date'] and b['start_date'] and a['end_date']<b['start_date'] for a,b in zip(data,data[1:]))
+    return {'rows':data,'period_change':None,'comparability_reviewed':False,'message':'No comparable, non-overlapping historical observations are available in the loaded release.' if not non_overlapping else 'Candidate periods only. Stable specifications, population, risk model and baseline have not been reviewed; change and SPC remain disabled.','spc':spc([])}
+def spc(values, *, analyst_reviewed=False, stable_definition=False, independent_observations=False):
+    if not all([analyst_reviewed, stable_definition, independent_observations]):return {'eligible':False,'reason':'Requires explicit analyst review of stable definitions and independent observations; count and date order alone are insufficient.'}
     if len(values)<20 or any(v is None for v in values):return {'eligible':False,'reason':'Requires at least 20 comparable, non-overlapping sequential observations with stable definitions and no missing values.'}
     center=statistics.mean(values);mr=statistics.mean(abs(b-a) for a,b in zip(values,values[1:]));sigma=mr/1.128
     return {'eligible':True,'method':'Exploratory individuals chart; moving-range estimate. Review independence and process stability.','center':center,'lower':center-3*sigma,'upper':center+3*sigma}

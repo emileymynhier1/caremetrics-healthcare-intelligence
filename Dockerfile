@@ -1,3 +1,4 @@
+# Local FastAPI image. Build the standalone browser demo separately with npm run build:public.
 FROM python:3.12-slim
 WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 MPLCONFIGDIR=/tmp/mpl

@@ -1,0 +1,1243 @@
+{
+  "shift_metrics": [
+    {
+      "label": "Night (00\u201305)",
+      "shift_id": "synthetic-night",
+      "arrivals": 435,
+      "left_before_seen": 21,
+      "mean_boarding_minutes": 221.00909090909093,
+      "boarding_n": 99,
+      "numeric_wait_n": 414,
+      "mean_wait_minutes": 29.3487922705314,
+      "median_wait_minutes": 26.9,
+      "p90_wait_minutes": 52.0,
+      "left_before_seen_percent": 4.827586206896552
+    },
+    {
+      "label": "Morning (06\u201311)",
+      "shift_id": "synthetic-morning",
+      "arrivals": 871,
+      "left_before_seen": 41,
+      "mean_boarding_minutes": 216.17368421052632,
+      "boarding_n": 190,
+      "numeric_wait_n": 830,
+      "mean_wait_minutes": 28.900963855421686,
+      "median_wait_minutes": 25.25,
+      "p90_wait_minutes": 52.0,
+      "left_before_seen_percent": 4.70723306544202
+    },
+    {
+      "label": "Afternoon (12\u201317)",
+      "shift_id": "synthetic-afternoon",
+      "arrivals": 1697,
+      "left_before_seen": 78,
+      "mean_boarding_minutes": 224.92247838616717,
+      "boarding_n": 347,
+      "numeric_wait_n": 1619,
+      "mean_wait_minutes": 69.63446571957999,
+      "median_wait_minutes": 65.2,
+      "p90_wait_minutes": 95.2,
+      "left_before_seen_percent": 4.596346493812611
+    },
+    {
+      "label": "Evening (18\u201323)",
+      "shift_id": "synthetic-evening",
+      "arrivals": 1300,
+      "left_before_seen": 51,
+      "mean_boarding_minutes": 228.6797385620915,
+      "boarding_n": 306,
+      "numeric_wait_n": 1249,
+      "mean_wait_minutes": 43.51897518014411,
+      "median_wait_minutes": 39.2,
+      "p90_wait_minutes": 71.0,
+      "left_before_seen_percent": 3.923076923076923
+    }
+  ],
+  "daily_volume": [
+    {
+      "day": "2026-01-01",
+      "arrivals": 31,
+      "numeric_wait_n": 27,
+      "mean_wait_minutes": 44.214814814814815,
+      "rolling_7_observed_day_mean": 31.0,
+      "observed_days_in_window": 1
+    },
+    {
+      "day": "2026-01-02",
+      "arrivals": 48,
+      "numeric_wait_n": 46,
+      "mean_wait_minutes": 42.97391304347826,
+      "rolling_7_observed_day_mean": 39.5,
+      "observed_days_in_window": 2
+    },
+    {
+      "day": "2026-01-03",
+      "arrivals": 48,
+      "numeric_wait_n": 47,
+      "mean_wait_minutes": 48.96808510638298,
+      "rolling_7_observed_day_mean": 42.333333333333336,
+      "observed_days_in_window": 3
+    },
+    {
+      "day": "2026-01-04",
+      "arrivals": 48,
+      "numeric_wait_n": 45,
+      "mean_wait_minutes": 46.83111111111111,
+      "rolling_7_observed_day_mean": 43.75,
+      "observed_days_in_window": 4
+    },
+    {
+      "day": "2026-01-05",
+      "arrivals": 48,
+      "numeric_wait_n": 44,
+      "mean_wait_minutes": 41.0,
+      "rolling_7_observed_day_mean": 44.6,
+      "observed_days_in_window": 5
+    },
+    {
+      "day": "2026-01-06",
+      "arrivals": 48,
+      "numeric_wait_n": 47,
+      "mean_wait_minutes": 45.97446808510639,
+      "rolling_7_observed_day_mean": 45.166666666666664,
+      "observed_days_in_window": 6
+    },
+    {
+      "day": "2026-01-07",
+      "arrivals": 48,
+      "numeric_wait_n": 44,
+      "mean_wait_minutes": 50.13636363636363,
+      "rolling_7_observed_day_mean": 45.57142857142857,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-01-08",
+      "arrivals": 48,
+      "numeric_wait_n": 46,
+      "mean_wait_minutes": 48.089130434782604,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-01-09",
+      "arrivals": 48,
+      "numeric_wait_n": 47,
+      "mean_wait_minutes": 47.0936170212766,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-01-10",
+      "arrivals": 48,
+      "numeric_wait_n": 47,
+      "mean_wait_minutes": 46.780851063829786,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-01-11",
+      "arrivals": 48,
+      "numeric_wait_n": 48,
+      "mean_wait_minutes": 53.456250000000004,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-01-12",
+      "arrivals": 48,
+      "numeric_wait_n": 45,
+      "mean_wait_minutes": 51.50888888888889,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-01-13",
+      "arrivals": 48,
+      "numeric_wait_n": 48,
+      "mean_wait_minutes": 46.28125,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-01-14",
+      "arrivals": 48,
+      "numeric_wait_n": 47,
+      "mean_wait_minutes": 49.03404255319149,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-01-15",
+      "arrivals": 48,
+      "numeric_wait_n": 44,
+      "mean_wait_minutes": 46.959090909090904,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-01-16",
+      "arrivals": 48,
+      "numeric_wait_n": 45,
+      "mean_wait_minutes": 47.26888888888889,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-01-17",
+      "arrivals": 48,
+      "numeric_wait_n": 46,
+      "mean_wait_minutes": 44.380434782608695,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-01-18",
+      "arrivals": 48,
+      "numeric_wait_n": 47,
+      "mean_wait_minutes": 52.84468085106383,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-01-19",
+      "arrivals": 48,
+      "numeric_wait_n": 43,
+      "mean_wait_minutes": 46.41860465116279,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-01-20",
+      "arrivals": 48,
+      "numeric_wait_n": 47,
+      "mean_wait_minutes": 49.88723404255319,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-01-21",
+      "arrivals": 48,
+      "numeric_wait_n": 47,
+      "mean_wait_minutes": 49.64468085106383,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-01-22",
+      "arrivals": 48,
+      "numeric_wait_n": 46,
+      "mean_wait_minutes": 43.44565217391305,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-01-23",
+      "arrivals": 48,
+      "numeric_wait_n": 45,
+      "mean_wait_minutes": 51.78666666666667,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-01-24",
+      "arrivals": 48,
+      "numeric_wait_n": 47,
+      "mean_wait_minutes": 48.43829787234042,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-01-25",
+      "arrivals": 48,
+      "numeric_wait_n": 47,
+      "mean_wait_minutes": 48.621276595744675,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-01-26",
+      "arrivals": 48,
+      "numeric_wait_n": 42,
+      "mean_wait_minutes": 50.2452380952381,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-01-27",
+      "arrivals": 48,
+      "numeric_wait_n": 47,
+      "mean_wait_minutes": 51.03829787234043,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-01-28",
+      "arrivals": 48,
+      "numeric_wait_n": 42,
+      "mean_wait_minutes": 51.5047619047619,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-01-29",
+      "arrivals": 48,
+      "numeric_wait_n": 46,
+      "mean_wait_minutes": 50.05652173913043,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-01-30",
+      "arrivals": 48,
+      "numeric_wait_n": 43,
+      "mean_wait_minutes": 54.58139534883721,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-01-31",
+      "arrivals": 48,
+      "numeric_wait_n": 44,
+      "mean_wait_minutes": 52.027272727272724,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-02-01",
+      "arrivals": 48,
+      "numeric_wait_n": 47,
+      "mean_wait_minutes": 46.97234042553191,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-02-02",
+      "arrivals": 48,
+      "numeric_wait_n": 46,
+      "mean_wait_minutes": 52.96304347826087,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-02-03",
+      "arrivals": 48,
+      "numeric_wait_n": 45,
+      "mean_wait_minutes": 45.90888888888889,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-02-04",
+      "arrivals": 48,
+      "numeric_wait_n": 45,
+      "mean_wait_minutes": 45.586666666666666,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-02-05",
+      "arrivals": 48,
+      "numeric_wait_n": 41,
+      "mean_wait_minutes": 47.93170731707317,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-02-06",
+      "arrivals": 48,
+      "numeric_wait_n": 47,
+      "mean_wait_minutes": 51.01063829787234,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-02-07",
+      "arrivals": 48,
+      "numeric_wait_n": 46,
+      "mean_wait_minutes": 42.99130434782609,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-02-08",
+      "arrivals": 48,
+      "numeric_wait_n": 48,
+      "mean_wait_minutes": 46.76666666666667,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-02-09",
+      "arrivals": 48,
+      "numeric_wait_n": 47,
+      "mean_wait_minutes": 53.357446808510645,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-02-10",
+      "arrivals": 48,
+      "numeric_wait_n": 45,
+      "mean_wait_minutes": 47.657777777777774,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-02-11",
+      "arrivals": 48,
+      "numeric_wait_n": 46,
+      "mean_wait_minutes": 52.23695652173913,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-02-12",
+      "arrivals": 48,
+      "numeric_wait_n": 48,
+      "mean_wait_minutes": 42.73333333333333,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-02-13",
+      "arrivals": 48,
+      "numeric_wait_n": 46,
+      "mean_wait_minutes": 49.415217391304346,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-02-14",
+      "arrivals": 48,
+      "numeric_wait_n": 45,
+      "mean_wait_minutes": 52.03333333333333,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-02-15",
+      "arrivals": 48,
+      "numeric_wait_n": 48,
+      "mean_wait_minutes": 54.53541666666666,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-02-16",
+      "arrivals": 48,
+      "numeric_wait_n": 43,
+      "mean_wait_minutes": 52.53720930232558,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-02-17",
+      "arrivals": 48,
+      "numeric_wait_n": 46,
+      "mean_wait_minutes": 51.13478260869565,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-02-18",
+      "arrivals": 48,
+      "numeric_wait_n": 44,
+      "mean_wait_minutes": 54.25909090909091,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-02-19",
+      "arrivals": 48,
+      "numeric_wait_n": 44,
+      "mean_wait_minutes": 52.05681818181818,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-02-20",
+      "arrivals": 48,
+      "numeric_wait_n": 46,
+      "mean_wait_minutes": 47.43260869565218,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-02-21",
+      "arrivals": 48,
+      "numeric_wait_n": 44,
+      "mean_wait_minutes": 46.722727272727276,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-02-22",
+      "arrivals": 48,
+      "numeric_wait_n": 46,
+      "mean_wait_minutes": 54.823913043478264,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-02-23",
+      "arrivals": 48,
+      "numeric_wait_n": 47,
+      "mean_wait_minutes": 51.51702127659575,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-02-24",
+      "arrivals": 48,
+      "numeric_wait_n": 45,
+      "mean_wait_minutes": 52.57333333333334,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-02-25",
+      "arrivals": 48,
+      "numeric_wait_n": 47,
+      "mean_wait_minutes": 51.638297872340424,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-02-26",
+      "arrivals": 48,
+      "numeric_wait_n": 47,
+      "mean_wait_minutes": 55.93191489361703,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-02-27",
+      "arrivals": 48,
+      "numeric_wait_n": 47,
+      "mean_wait_minutes": 58.672340425531914,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-02-28",
+      "arrivals": 48,
+      "numeric_wait_n": 47,
+      "mean_wait_minutes": 44.723404255319146,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-01",
+      "arrivals": 48,
+      "numeric_wait_n": 47,
+      "mean_wait_minutes": 50.214893617021275,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-02",
+      "arrivals": 48,
+      "numeric_wait_n": 46,
+      "mean_wait_minutes": 55.05217391304348,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-03",
+      "arrivals": 48,
+      "numeric_wait_n": 47,
+      "mean_wait_minutes": 51.753191489361704,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-04",
+      "arrivals": 48,
+      "numeric_wait_n": 43,
+      "mean_wait_minutes": 56.47441860465116,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-05",
+      "arrivals": 48,
+      "numeric_wait_n": 46,
+      "mean_wait_minutes": 60.54565217391304,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-06",
+      "arrivals": 48,
+      "numeric_wait_n": 46,
+      "mean_wait_minutes": 46.12173913043478,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-07",
+      "arrivals": 48,
+      "numeric_wait_n": 48,
+      "mean_wait_minutes": 43.177083333333336,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-08",
+      "arrivals": 48,
+      "numeric_wait_n": 46,
+      "mean_wait_minutes": 53.14565217391304,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-09",
+      "arrivals": 48,
+      "numeric_wait_n": 46,
+      "mean_wait_minutes": 49.03695652173913,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-10",
+      "arrivals": 48,
+      "numeric_wait_n": 45,
+      "mean_wait_minutes": 41.77333333333333,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-11",
+      "arrivals": 48,
+      "numeric_wait_n": 47,
+      "mean_wait_minutes": 43.251063829787235,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-12",
+      "arrivals": 48,
+      "numeric_wait_n": 47,
+      "mean_wait_minutes": 39.708510638297874,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-13",
+      "arrivals": 48,
+      "numeric_wait_n": 48,
+      "mean_wait_minutes": 52.543749999999996,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-14",
+      "arrivals": 48,
+      "numeric_wait_n": 45,
+      "mean_wait_minutes": 51.26222222222223,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-15",
+      "arrivals": 48,
+      "numeric_wait_n": 46,
+      "mean_wait_minutes": 46.404347826086955,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-16",
+      "arrivals": 48,
+      "numeric_wait_n": 47,
+      "mean_wait_minutes": 56.204255319148935,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-17",
+      "arrivals": 48,
+      "numeric_wait_n": 48,
+      "mean_wait_minutes": 46.737500000000004,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-18",
+      "arrivals": 48,
+      "numeric_wait_n": 45,
+      "mean_wait_minutes": 45.49333333333333,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-19",
+      "arrivals": 48,
+      "numeric_wait_n": 47,
+      "mean_wait_minutes": 46.06170212765958,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-20",
+      "arrivals": 48,
+      "numeric_wait_n": 45,
+      "mean_wait_minutes": 54.09777777777778,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-21",
+      "arrivals": 48,
+      "numeric_wait_n": 46,
+      "mean_wait_minutes": 53.595652173913045,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-22",
+      "arrivals": 48,
+      "numeric_wait_n": 48,
+      "mean_wait_minutes": 50.28333333333333,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-23",
+      "arrivals": 48,
+      "numeric_wait_n": 46,
+      "mean_wait_minutes": 54.123913043478254,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-24",
+      "arrivals": 48,
+      "numeric_wait_n": 46,
+      "mean_wait_minutes": 50.960869565217386,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-25",
+      "arrivals": 48,
+      "numeric_wait_n": 45,
+      "mean_wait_minutes": 49.36888888888889,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-26",
+      "arrivals": 48,
+      "numeric_wait_n": 47,
+      "mean_wait_minutes": 49.60851063829787,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-27",
+      "arrivals": 48,
+      "numeric_wait_n": 47,
+      "mean_wait_minutes": 55.98085106382978,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-28",
+      "arrivals": 48,
+      "numeric_wait_n": 46,
+      "mean_wait_minutes": 41.7304347826087,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-29",
+      "arrivals": 48,
+      "numeric_wait_n": 46,
+      "mean_wait_minutes": 46.839130434782604,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-30",
+      "arrivals": 48,
+      "numeric_wait_n": 46,
+      "mean_wait_minutes": 50.4,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    },
+    {
+      "day": "2026-03-31",
+      "arrivals": 48,
+      "numeric_wait_n": 45,
+      "mean_wait_minutes": 47.10666666666667,
+      "rolling_7_observed_day_mean": 48.0,
+      "observed_days_in_window": 7
+    }
+  ],
+  "boarding_cohorts": [
+    {
+      "label": "Night (00\u201305)",
+      "admitted_encounters": 99,
+      "recorded_intervals": 99,
+      "mean_boarding_minutes": 221.00909090909093,
+      "intervals_over_scenario_threshold": 39,
+      "percent_over_scenario_threshold": 39.39393939393939
+    },
+    {
+      "label": "Morning (06\u201311)",
+      "admitted_encounters": 190,
+      "recorded_intervals": 190,
+      "mean_boarding_minutes": 216.17368421052632,
+      "intervals_over_scenario_threshold": 76,
+      "percent_over_scenario_threshold": 40.0
+    },
+    {
+      "label": "Afternoon (12\u201317)",
+      "admitted_encounters": 347,
+      "recorded_intervals": 347,
+      "mean_boarding_minutes": 224.92247838616717,
+      "intervals_over_scenario_threshold": 151,
+      "percent_over_scenario_threshold": 43.51585014409222
+    },
+    {
+      "label": "Evening (18\u201323)",
+      "admitted_encounters": 306,
+      "recorded_intervals": 306,
+      "mean_boarding_minutes": 228.6797385620915,
+      "intervals_over_scenario_threshold": 143,
+      "percent_over_scenario_threshold": 46.73202614379085
+    }
+  ],
+  "query_plan": [
+    {
+      "id": 5,
+      "parent": 0,
+      "notused": 61,
+      "detail": "SEARCH encounter USING INDEX ix_operational_shift_wait (shift_id=?)"
+    }
+  ],
+  "source_rows": 4332,
+  "accepted_encounters": 4303,
+  "quarantined_rows": 29,
+  "exceptions": [
+    {
+      "source_row": 2,
+      "encounter_id": "synthetic-ed-00000",
+      "rule": "timestamp_order",
+      "source": {
+        "encounter_id": "synthetic-ed-00000",
+        "shift_id": "synthetic-morning",
+        "arrival_time": "2026-01-01T11:18:00",
+        "clinician_time": "2026-01-01T12:42:48",
+        "decision_time": "2026-01-01T15:06:06",
+        "departure_time": "2026-01-01T11:13:00",
+        "disposition": "discharged"
+      }
+    },
+    {
+      "source_row": 3,
+      "encounter_id": "synthetic-ed-00001",
+      "rule": "timestamp_order",
+      "source": {
+        "encounter_id": "synthetic-ed-00001",
+        "shift_id": "synthetic-evening",
+        "arrival_time": "2026-01-01T21:01:00",
+        "clinician_time": "2026-01-01T21:36:18",
+        "decision_time": "2026-01-01T22:57:00",
+        "departure_time": "2026-01-01T20:56:00",
+        "disposition": "admitted"
+      }
+    },
+    {
+      "source_row": 4,
+      "encounter_id": "synthetic-ed-00002",
+      "rule": "timestamp_order",
+      "source": {
+        "encounter_id": "synthetic-ed-00002",
+        "shift_id": "synthetic-night",
+        "arrival_time": "2026-01-01T03:06:00",
+        "clinician_time": "2026-01-01T03:58:30",
+        "decision_time": "2026-01-01T06:01:42",
+        "departure_time": "2026-01-01T03:01:00",
+        "disposition": "admitted"
+      }
+    },
+    {
+      "source_row": 5,
+      "encounter_id": "synthetic-ed-00003",
+      "rule": "timestamp_order",
+      "source": {
+        "encounter_id": "synthetic-ed-00003",
+        "shift_id": "synthetic-morning",
+        "arrival_time": "2026-01-01T11:39:00",
+        "clinician_time": "2026-01-01T12:46:18",
+        "decision_time": "2026-01-01T14:47:36",
+        "departure_time": "2026-01-01T11:34:00",
+        "disposition": "discharged"
+      }
+    },
+    {
+      "source_row": 6,
+      "encounter_id": "synthetic-ed-00004",
+      "rule": "timestamp_order",
+      "source": {
+        "encounter_id": "synthetic-ed-00004",
+        "shift_id": "synthetic-night",
+        "arrival_time": "2026-01-01T00:12:00",
+        "clinician_time": "2026-01-01T00:37:06",
+        "decision_time": "2026-01-01T03:08:36",
+        "departure_time": "2026-01-01T00:07:00",
+        "disposition": "discharged"
+      }
+    },
+    {
+      "source_row": 7,
+      "encounter_id": "synthetic-ed-00005",
+      "rule": "timestamp_order",
+      "source": {
+        "encounter_id": "synthetic-ed-00005",
+        "shift_id": "synthetic-afternoon",
+        "arrival_time": "2026-01-01T13:18:00",
+        "clinician_time": "2026-01-01T14:53:24",
+        "decision_time": "2026-01-01T17:40:00",
+        "departure_time": "2026-01-01T13:13:00",
+        "disposition": "discharged"
+      }
+    },
+    {
+      "source_row": 12,
+      "encounter_id": "synthetic-ed-00010",
+      "rule": "missing_required_timestamp",
+      "source": {
+        "encounter_id": "synthetic-ed-00010",
+        "shift_id": "synthetic-night",
+        "arrival_time": "2026-01-01T05:34:00",
+        "clinician_time": "",
+        "decision_time": "2026-01-01T07:38:24",
+        "departure_time": "2026-01-01T07:51:54",
+        "disposition": "discharged"
+      }
+    },
+    {
+      "source_row": 13,
+      "encounter_id": "synthetic-ed-00011",
+      "rule": "missing_required_timestamp",
+      "source": {
+        "encounter_id": "synthetic-ed-00011",
+        "shift_id": "synthetic-morning",
+        "arrival_time": "2026-01-01T08:21:00",
+        "clinician_time": "",
+        "decision_time": "2026-01-01T11:36:42",
+        "departure_time": "2026-01-01T12:17:54",
+        "disposition": "discharged"
+      }
+    },
+    {
+      "source_row": 14,
+      "encounter_id": "synthetic-ed-00012",
+      "rule": "missing_required_timestamp",
+      "source": {
+        "encounter_id": "synthetic-ed-00012",
+        "shift_id": "synthetic-afternoon",
+        "arrival_time": "2026-01-01T13:58:00",
+        "clinician_time": "",
+        "decision_time": "2026-01-01T19:36:06",
+        "departure_time": "2026-01-01T23:57:24",
+        "disposition": "discharged"
+      }
+    },
+    {
+      "source_row": 15,
+      "encounter_id": "synthetic-ed-00013",
+      "rule": "missing_required_timestamp",
+      "source": {
+        "encounter_id": "synthetic-ed-00013",
+        "shift_id": "synthetic-evening",
+        "arrival_time": "2026-01-01T20:55:00",
+        "clinician_time": "",
+        "decision_time": "2026-01-01T23:20:12",
+        "departure_time": "2026-01-01T23:38:12",
+        "disposition": "discharged"
+      }
+    },
+    {
+      "source_row": 16,
+      "encounter_id": "synthetic-ed-00014",
+      "rule": "missing_required_timestamp",
+      "source": {
+        "encounter_id": "synthetic-ed-00014",
+        "shift_id": "synthetic-evening",
+        "arrival_time": "2026-01-01T18:14:00",
+        "clinician_time": "",
+        "decision_time": "2026-01-01T21:26:42",
+        "departure_time": "2026-01-01T22:09:54",
+        "disposition": "discharged"
+      }
+    },
+    {
+      "source_row": 17,
+      "encounter_id": "synthetic-ed-00015",
+      "rule": "missing_required_timestamp",
+      "source": {
+        "encounter_id": "synthetic-ed-00015",
+        "shift_id": "synthetic-afternoon",
+        "arrival_time": "2026-01-01T17:46:00",
+        "clinician_time": "",
+        "decision_time": "2026-01-01T22:09:54",
+        "departure_time": "2026-01-01T23:03:36",
+        "disposition": "discharged"
+      }
+    },
+    {
+      "source_row": 18,
+      "encounter_id": "synthetic-ed-00016",
+      "rule": "missing_required_timestamp",
+      "source": {
+        "encounter_id": "synthetic-ed-00016",
+        "shift_id": "synthetic-afternoon",
+        "arrival_time": "2026-01-01T13:56:00",
+        "clinician_time": "",
+        "decision_time": "2026-01-01T17:16:36",
+        "departure_time": "2026-01-01T22:03:06",
+        "disposition": "discharged"
+      }
+    },
+    {
+      "source_row": 22,
+      "encounter_id": "synthetic-ed-00020",
+      "rule": "synthetic_identity_or_shift",
+      "source": {
+        "encounter_id": "synthetic-ed-00020",
+        "shift_id": "synthetic-unknown",
+        "arrival_time": "2026-01-01T09:59:00",
+        "clinician_time": "2026-01-01T10:06:54",
+        "decision_time": "2026-01-01T11:37:24",
+        "departure_time": "2026-01-01T11:59:18",
+        "disposition": "discharged"
+      }
+    },
+    {
+      "source_row": 23,
+      "encounter_id": "synthetic-ed-00021",
+      "rule": "synthetic_identity_or_shift",
+      "source": {
+        "encounter_id": "synthetic-ed-00021",
+        "shift_id": "synthetic-unknown",
+        "arrival_time": "2026-01-01T15:40:00",
+        "clinician_time": "2026-01-01T16:40:48",
+        "decision_time": "2026-01-01T20:25:06",
+        "departure_time": "2026-01-01T20:42:18",
+        "disposition": "discharged"
+      }
+    },
+    {
+      "source_row": 24,
+      "encounter_id": "synthetic-ed-00022",
+      "rule": "synthetic_identity_or_shift",
+      "source": {
+        "encounter_id": "synthetic-ed-00022",
+        "shift_id": "synthetic-unknown",
+        "arrival_time": "2026-01-01T16:59:00",
+        "clinician_time": "2026-01-01T19:24:36",
+        "decision_time": "2026-01-01T21:49:00",
+        "departure_time": "2026-01-02T02:54:36",
+        "disposition": "admitted"
+      }
+    },
+    {
+      "source_row": 25,
+      "encounter_id": "synthetic-ed-00023",
+      "rule": "synthetic_identity_or_shift",
+      "source": {
+        "encounter_id": "synthetic-ed-00023",
+        "shift_id": "synthetic-unknown",
+        "arrival_time": "2026-01-01T06:05:00",
+        "clinician_time": "2026-01-01T06:22:54",
+        "decision_time": "2026-01-01T09:33:06",
+        "departure_time": "2026-01-01T09:45:06",
+        "disposition": "discharged"
+      }
+    },
+    {
+      "source_row": 4322,
+      "encounter_id": "synthetic-ed-04308",
+      "rule": "duplicate_encounter",
+      "source": {
+        "encounter_id": "synthetic-ed-04308",
+        "shift_id": "synthetic-afternoon",
+        "arrival_time": "2026-03-31T17:45:00",
+        "clinician_time": "2026-03-31T19:11:30",
+        "decision_time": "2026-03-31T20:34:36",
+        "departure_time": "2026-03-31T21:23:48",
+        "disposition": "discharged"
+      }
+    },
+    {
+      "source_row": 4323,
+      "encounter_id": "synthetic-ed-04309",
+      "rule": "duplicate_encounter",
+      "source": {
+        "encounter_id": "synthetic-ed-04309",
+        "shift_id": "synthetic-evening",
+        "arrival_time": "2026-03-31T19:02:00",
+        "clinician_time": "2026-03-31T20:17:48",
+        "decision_time": "2026-03-31T22:39:24",
+        "departure_time": "2026-03-31T23:07:36",
+        "disposition": "discharged"
+      }
+    },
+    {
+      "source_row": 4324,
+      "encounter_id": "synthetic-ed-04310",
+      "rule": "duplicate_encounter",
+      "source": {
+        "encounter_id": "synthetic-ed-04310",
+        "shift_id": "synthetic-morning",
+        "arrival_time": "2026-03-31T08:02:00",
+        "clinician_time": "2026-03-31T09:00:42",
+        "decision_time": "2026-03-31T12:16:18",
+        "departure_time": "2026-03-31T16:23:48",
+        "disposition": "admitted"
+      }
+    },
+    {
+      "source_row": 4325,
+      "encounter_id": "synthetic-ed-04311",
+      "rule": "duplicate_encounter",
+      "source": {
+        "encounter_id": "synthetic-ed-04311",
+        "shift_id": "synthetic-afternoon",
+        "arrival_time": "2026-03-31T16:07:00",
+        "clinician_time": "2026-03-31T16:59:00",
+        "decision_time": "2026-03-31T20:31:24",
+        "departure_time": "2026-04-01T00:58:06",
+        "disposition": "admitted"
+      }
+    },
+    {
+      "source_row": 4326,
+      "encounter_id": "synthetic-ed-04312",
+      "rule": "duplicate_encounter",
+      "source": {
+        "encounter_id": "synthetic-ed-04312",
+        "shift_id": "synthetic-morning",
+        "arrival_time": "2026-03-31T11:50:00",
+        "clinician_time": "2026-03-31T12:21:30",
+        "decision_time": "2026-03-31T15:15:00",
+        "departure_time": "2026-03-31T15:57:42",
+        "disposition": "discharged"
+      }
+    },
+    {
+      "source_row": 4327,
+      "encounter_id": "synthetic-ed-04313",
+      "rule": "duplicate_encounter",
+      "source": {
+        "encounter_id": "synthetic-ed-04313",
+        "shift_id": "synthetic-evening",
+        "arrival_time": "2026-03-31T20:25:00",
+        "clinician_time": "2026-03-31T20:48:30",
+        "decision_time": "2026-04-01T00:28:00",
+        "departure_time": "2026-04-01T02:57:24",
+        "disposition": "admitted"
+      }
+    },
+    {
+      "source_row": 4328,
+      "encounter_id": "synthetic-ed-04314",
+      "rule": "duplicate_encounter",
+      "source": {
+        "encounter_id": "synthetic-ed-04314",
+        "shift_id": "synthetic-afternoon",
+        "arrival_time": "2026-03-31T14:58:00",
+        "clinician_time": "2026-03-31T16:25:36",
+        "decision_time": "2026-03-31T20:05:06",
+        "departure_time": "2026-04-01T00:49:18",
+        "disposition": "admitted"
+      }
+    },
+    {
+      "source_row": 4329,
+      "encounter_id": "synthetic-ed-04315",
+      "rule": "duplicate_encounter",
+      "source": {
+        "encounter_id": "synthetic-ed-04315",
+        "shift_id": "synthetic-evening",
+        "arrival_time": "2026-03-31T21:30:00",
+        "clinician_time": "2026-03-31T22:38:54",
+        "decision_time": "2026-04-01T00:23:36",
+        "departure_time": "2026-04-01T05:28:48",
+        "disposition": "admitted"
+      }
+    },
+    {
+      "source_row": 4330,
+      "encounter_id": "synthetic-ed-04316",
+      "rule": "duplicate_encounter",
+      "source": {
+        "encounter_id": "synthetic-ed-04316",
+        "shift_id": "synthetic-morning",
+        "arrival_time": "2026-03-31T11:13:00",
+        "clinician_time": "",
+        "decision_time": "",
+        "departure_time": "2026-03-31T12:32:03.617865",
+        "disposition": "left_before_seen"
+      }
+    },
+    {
+      "source_row": 4331,
+      "encounter_id": "synthetic-ed-04317",
+      "rule": "duplicate_encounter",
+      "source": {
+        "encounter_id": "synthetic-ed-04317",
+        "shift_id": "synthetic-night",
+        "arrival_time": "2026-03-31T03:12:00",
+        "clinician_time": "2026-03-31T03:18:00",
+        "decision_time": "2026-03-31T07:04:42",
+        "departure_time": "2026-03-31T07:58:48",
+        "disposition": "discharged"
+      }
+    },
+    {
+      "source_row": 4332,
+      "encounter_id": "synthetic-ed-04318",
+      "rule": "duplicate_encounter",
+      "source": {
+        "encounter_id": "synthetic-ed-04318",
+        "shift_id": "synthetic-afternoon",
+        "arrival_time": "2026-03-31T12:13:00",
+        "clinician_time": "2026-03-31T13:18:54",
+        "decision_time": "2026-03-31T15:09:54",
+        "departure_time": "2026-03-31T17:32:00",
+        "disposition": "admitted"
+      }
+    },
+    {
+      "source_row": 4333,
+      "encounter_id": "synthetic-ed-04319",
+      "rule": "duplicate_encounter",
+      "source": {
+        "encounter_id": "synthetic-ed-04319",
+        "shift_id": "synthetic-night",
+        "arrival_time": "2026-03-31T05:50:00",
+        "clinician_time": "",
+        "decision_time": "",
+        "departure_time": "2026-03-31T06:42:29.491037",
+        "disposition": "left_before_seen"
+      }
+    }
+  ],
+  "scope": "Entirely synthetic ED encounter scenario. No actual hospital, patient or operational improvement is represented.",
+  "seed": 20261213,
+  "days": 90,
+  "source_sha256": "6def023bdcf51ddf88355732fcecd93b8915c79ef1d57ef3f57e048d2054f0c5",
+  "definitions": {
+    "wait": "Clinician first-contact timestamp minus arrival; excludes left-before-seen encounters, which remain in arrival counts.",
+    "length_of_stay": "Departure minus arrival for each accepted encounter.",
+    "boarding": "Departure minus admission decision for admitted encounters only; this is a scenario definition, not an asserted CMS metric.",
+    "left_before_seen": "Count of accepted left_before_seen encounters / all accepted arrivals \u00d7 100.",
+    "threshold": "240 minutes is a scenario investigation threshold, not a regulatory standard or clinical recommendation.",
+    "rolling_volume": "Mean over up to seven observed daily rows. Window count is disclosed; this generator includes every calendar day."
+  }
+}

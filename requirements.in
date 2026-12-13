@@ -1,3 +1,4 @@
+# Direct dependencies for local analysis, reporting and verification. Install the tested pins from requirements.txt.
 fastapi>=0.135
 uvicorn>=0.30,<0.43
 sqlalchemy>=2.0.36,<2.1

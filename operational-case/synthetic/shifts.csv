@@ -1,0 +1,5 @@
+shift_id,label,start_hour
+synthetic-night,Night (00–05),0
+synthetic-morning,Morning (06–11),6
+synthetic-afternoon,Afternoon (12–17),12
+synthetic-evening,Evening (18–23),18

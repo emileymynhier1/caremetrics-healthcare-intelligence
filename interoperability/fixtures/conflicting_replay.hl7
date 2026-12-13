@@ -1,0 +1,5 @@
+MSH|^~\&|CAREMetrics|SYNTHETIC|DEMO|SYNTHETIC|20260101120000+0000||ORU^R01|synthetic-message-001|T|2.5.1
+PID|||synthetic-person-001^^^CAREMetrics-SYNTHETIC^MR
+PV1||I|||||||||||||||||synthetic-visit-001
+OBR|1|||SYNTHETIC^Synthetic observation request^L
+OBX|1|NM|8310-5^Body temperature^LN||38.0|Cel^degree Celsius^UCUM|||||F|||20260101120000+0000

@@ -2,11 +2,11 @@
   "config": {
     "argv": [
       "/usr/local/bin/node",
-      "/Users/emilymynhier/Documents/Codex/2026-12-12/files-pasted-by-the-user-master/outputs/caremetrics-healthcare-intelligence/frontend/node_modules/.bin/playwright",
+      "/workspace/caremetrics/frontend/node_modules/.bin/playwright",
       "test"
     ],
-    "configFile": "/Users/emilymynhier/Documents/Codex/2026-12-12/files-pasted-by-the-user-master/outputs/caremetrics-healthcare-intelligence/frontend/playwright.config.ts",
-    "rootDir": "/Users/emilymynhier/Documents/Codex/2026-12-12/files-pasted-by-the-user-master/outputs/caremetrics-healthcare-intelligence/frontend/e2e",
+    "configFile": "/workspace/caremetrics/frontend/playwright.config.ts",
+    "rootDir": "/workspace/caremetrics/frontend/e2e",
     "failOnFlakyTests": false,
     "forbidOnly": false,
     "fullyParallel": false,
@@ -22,7 +22,7 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "/Users/emilymynhier/Documents/Codex/2026-12-12/files-pasted-by-the-user-master/outputs/caremetrics-healthcare-intelligence/frontend/test-results",
+        "outputDir": "/workspace/caremetrics/frontend/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -30,7 +30,7 @@
         },
         "id": "chromium",
         "name": "chromium",
-        "testDir": "/Users/emilymynhier/Documents/Codex/2026-12-12/files-pasted-by-the-user-master/outputs/caremetrics-healthcare-intelligence/frontend/e2e",
+        "testDir": "/workspace/caremetrics/frontend/e2e",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -42,15 +42,15 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "/Users/emilymynhier/Documents/Codex/2026-12-12/files-pasted-by-the-user-master/outputs/caremetrics-healthcare-intelligence/frontend/test-results",
+        "outputDir": "/workspace/caremetrics/frontend/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
         },
         "name": "chromium",
-        "testDir": "/Users/emilymynhier/Documents/Codex/2026-12-12/files-pasted-by-the-user-master/outputs/caremetrics-healthcare-intelligence/frontend/e2e",
-        "snapshotDir": "/Users/emilymynhier/Documents/Codex/2026-12-12/files-pasted-by-the-user-master/outputs/caremetrics-healthcare-intelligence/frontend/e2e",
+        "testDir": "/workspace/caremetrics/frontend/e2e",
+        "snapshotDir": "/workspace/caremetrics/frontend/e2e",
         "testIgnore": [],
         "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
         "timeout": 30000,
@@ -125,12 +125,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1294,
+                  "duration": 1398,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T07:20:47.866Z",
+                  "startTime": "2026-12-13T11:04:27.427Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -159,12 +159,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1026,
+                  "duration": 1543,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T07:20:52.077Z",
+                  "startTime": "2026-12-13T11:04:29.600Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -193,12 +193,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1613,
+                  "duration": 2099,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T07:20:53.105Z",
+                  "startTime": "2026-12-13T11:04:31.146Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -227,12 +227,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 687,
+                  "duration": 1207,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T07:20:54.719Z",
+                  "startTime": "2026-12-13T11:04:33.246Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -261,12 +261,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 792,
+                  "duration": 1410,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T07:20:55.409Z",
+                  "startTime": "2026-12-13T11:04:34.455Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -295,12 +295,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 550,
+                  "duration": 601,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T07:20:56.203Z",
+                  "startTime": "2026-12-13T11:04:35.868Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -329,12 +329,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1236,
+                  "duration": 2239,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T07:20:56.756Z",
+                  "startTime": "2026-12-13T11:04:36.472Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -363,12 +363,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 703,
+                  "duration": 1016,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T07:20:57.993Z",
+                  "startTime": "2026-12-13T11:04:38.713Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -386,8 +386,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-13T07:20:47.389Z",
-    "duration": 11384.972,
+    "startTime": "2026-12-13T11:04:27.127Z",
+    "duration": 12653.056,
     "expected": 8,
     "skipped": 0,
     "unexpected": 0,

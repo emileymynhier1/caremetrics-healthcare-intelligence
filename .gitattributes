@@ -12,3 +12,8 @@ case-study/*.json linguist-generated=true
 provenance/** linguist-generated=true
 reports/** linguist-generated=true
 etl/sources.json linguist-generated=true
+
+# Preserve exact checksummed synthetic source bytes.
+operational-case/synthetic/*.csv -text
+interoperability/fixtures/*.hl7 -text
+*.mp4 binary

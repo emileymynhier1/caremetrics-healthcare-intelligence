@@ -9,3 +9,17 @@ bi
 screenshots
 reports
 **/__pycache__
+# Keep development, static-site and authoring files out of the API build context.
+work
+frontend
+scripts/artifacts/node_modules
+dbt/target
+dbt/logs
+.pytest_cache
+**/*.db
+**/*.db-*
+**/.env*
+**/.DS_Store
+operational-case
+interoperability
+media

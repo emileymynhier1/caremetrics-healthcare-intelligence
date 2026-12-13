@@ -15,4 +15,5 @@ def test_midrank_ties_and_direction():
 
 def test_insufficient_spc():assert not spc([10]*19)['eligible']
 def test_spc_constant_series():
-    r=spc([10]*20);assert r['eligible'] and r['lower']==r['upper']==r['center']==10
+    assert not spc([10]*20)['eligible']
+    r=spc([10]*20,analyst_reviewed=True,stable_definition=True,independent_observations=True);assert r['eligible'] and r['lower']==r['upper']==r['center']==10

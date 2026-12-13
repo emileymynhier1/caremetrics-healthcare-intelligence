@@ -3,8 +3,9 @@ import csv, hashlib, json, math, re, time, uuid
 from datetime import datetime, timezone
 from pathlib import Path
 from sqlalchemy import select, insert, text
-from backend.db import ROOT,engine,metadata,hospital,measure,period,snapshot,fact,benchmark,quality,run
+from backend.db import ROOT,engine,metadata,hospital,profile,measure,period,snapshot,fact,benchmark,quality,run
 from etl.registry import semantics,DOC
+from etl.contracts import preflight
 
 def digest(*items):return hashlib.sha256('|'.join(str(x) for x in items).encode()).hexdigest()
 def utc():return datetime.now(timezone.utc).isoformat()
@@ -36,6 +37,7 @@ def validate(value,status,sem,start,end,ccn,known):
 def main():
     start=time.perf_counter();metadata.create_all(engine)
     manifests=json.loads((ROOT/'data/processed/manifest.json').read_text());sources={m['id']:m for m in manifests}
+    preflight(ROOT, manifests)
     footnotes={}
     with (ROOT/sources['y9us-9xdf']['path']).open(encoding='utf-8-sig') as f:
         footnotes={r['Footnote']:r['Footnote Text'] for r in csv.DictReader(f)}
@@ -110,9 +112,25 @@ def main():
             if issues:conn.execute(insert(quality),issues)
             stats['loaded_facts']+=len(facts);stats['loaded_benchmarks']+=len(benchmarks)
             print(m['id'],len(facts),len(benchmarks),len(issues),flush=True)
+        # Additive, source-versioned profile backfill also works for a v1 database.
+        directory=sources['xubh-q36u'];directory_id=digest(directory['id'],directory['sha256'])
+        profiled=set(conn.execute(select(profile.c.ccn).where(profile.c.snapshot_id==directory_id)).scalars())
+        with (ROOT/directory['path']).open(encoding='utf-8-sig',newline='') as stream:
+            profiles=[]
+            for line,r in enumerate(csv.DictReader(stream),2):
+                if r['Facility ID'] not in profiled:
+                    profiles.append({'ccn':r['Facility ID'],'snapshot_id':directory_id,'name':r['Facility Name'],'state':r['State'],'city':r['City/Town'],'hospital_type':r['Hospital Type'],'ownership':r['Hospital Ownership'],'emergency_services':r['Emergency Services'],'county':r['County/Parish'],'birthing_friendly':r['Meets criteria for birthing friendly designation'],'source_row':line})
+            if profiles:conn.execute(insert(profile),profiles)
         sql=(ROOT/'sql/analytics.sql').read_text()
         for statement in sql.split(';'):
-            if statement.strip():conn.execute(text(statement))
+            statement=statement.strip()
+            if not statement:continue
+            if conn.dialect.name=='postgresql':
+                # Preserve dependent dbt/user views. Existing column order is stable;
+                # new profile attributes are appended by this additive migration.
+                if statement.startswith('DROP VIEW'):continue
+                statement=statement.replace('CREATE VIEW','CREATE OR REPLACE VIEW',1)
+            conn.execute(text(statement))
         for label,table in [('total_facts','fact_hospital_performance'),('facilities','dim_hospital'),('measures','dim_measure'),('quality_findings','fact_data_quality')]:stats[label]=conn.execute(text('SELECT COUNT(*) FROM '+table)).scalar()
         stats['duration_seconds']=round(time.perf_counter()-start,3)
         conn.execute(insert(run),{'id':str(uuid.uuid4()),'timestamp':utc(),'duration_seconds':stats['duration_seconds'],'summary_json':json.dumps(stats)})

@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+HOSPITAL DATA. CLEARER QUESTIONS.
+Public quality measures need context: population, reporting period and source.
+
+00:00:10.000 --> 00:00:24.000
+VERIFIED PUBLIC-DATA EXPLORATION
+336 California facilities in the demo. The nationwide pipeline validates 213,857 records.
+
+00:00:24.000 --> 00:00:38.000
+COMPARE THE SAME MEASURE AND PERIOD
+22.0% versus the official CMS 21.3%. A 0.7-point descriptive gap, not a causal finding.
+
+00:00:38.000 --> 00:00:49.000
+KEEP THE SOURCE WITH THE RESULT
+Inspect the original CSV row, reporting context, missing-value meaning and checksum.
+
+00:00:49.000 --> 00:00:59.000
+INVESTIGATE EXCEPTIONS
+Quarantined identifiers remain separate. Review a finding without rewriting its source.
+
+00:00:59.000 --> 00:01:09.000
+PROPOSE A TESTABLE NEXT STEP
+Record the evidence needed and a proposed PDSA test. Public drafts stay in this session.
+
+00:01:09.000 --> 00:01:19.000
+REPORT THE FINDING AND ITS LIMITS
+Static, read-only public demo. React and FastAPI support the separate local application.

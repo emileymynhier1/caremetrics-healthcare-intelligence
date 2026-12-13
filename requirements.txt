@@ -1,3 +1,4 @@
+# The static demo has a separate Node lockfile. Add requirements-dbt-lock.txt only for PostgreSQL modeling.
 # Tested Python 3.12 application and verification dependency lock.
 Pygments==2.21.0
 SQLAlchemy==2.0.59

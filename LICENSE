@@ -20,7 +20,8 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-CMS source data are U.S. government public reporting works, attributed in
-RESEARCH.md and provenance/manifest.json, and are not relicensed under this
-software license. Third-party dependencies retain their own licenses.
+This license applies to original project software and documentation.
+CMS source data are attributed in RESEARCH.md and provenance/manifest.json.
+Data, standards, terminology and third-party dependencies remain subject
+to their respective terms. See THIRD_PARTY_NOTICES.md for attribution.
 No healthcare organization or government agency endorses this initiative.

@@ -1,3 +1,4 @@
-Business rule reviewed for Benchmark calculations!E7:M26: CMS suppressed and unavailable measurements must remain blank; guard numeric inputs and the zero-reference relative gap
+Business rule reviewed for Benchmark calculations!E7:M26: Missing or suppressed result or reference must remain unavailable; genuine zero is preserved.
+Business rule reviewed for Review register!G7:G11: Reviewed status requires a reviewer role and follow-up note.
 Formula checks passed (0 declared Active Selection ranges).
-Direct links passed (1 declared ranges).
+Direct links passed (2 declared ranges).

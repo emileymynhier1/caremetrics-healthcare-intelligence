@@ -1,0 +1,37 @@
+{
+  "fixture_results": [
+    {
+      "fixture": "valid",
+      "valid": true,
+      "errors": [],
+      "stored_observations": 1
+    },
+    {
+      "fixture": "invalid_unit",
+      "valid": false,
+      "errors": [
+        "Unsupported LOINC/UCUM pairing; no unit conversion or terminology guessing"
+      ],
+      "stored_observations": 0
+    },
+    {
+      "fixture": "invalid_timestamp",
+      "valid": false,
+      "errors": [
+        "day is out of range for month"
+      ],
+      "stored_observations": 0
+    },
+    {
+      "fixture": "conflicting_replay",
+      "valid": false,
+      "errors": [
+        "Conflicting replay: message control identifier already has different content"
+      ],
+      "stored_observations": 1
+    }
+  ],
+  "replayed": true,
+  "replay_observations": 1,
+  "separate_database": true
+}

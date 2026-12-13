@@ -1,92 +1,76 @@
 # CareMetrics
 
-### Hospital Quality & Performance Intelligence
+**Open-source hospital quality and performance intelligence**
 
-**Turn public hospital measures into traceable comparisons, investigated data exceptions, and decision-ready reports.**
+[![Verify CareMetrics](https://github.com/emileymynhier1/caremetrics-healthcare-intelligence/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/emileymynhier1/caremetrics-healthcare-intelligence/actions/workflows/verify.yml)
 
-An independent healthcare analytics portfolio by **Emily Mynhier**, built around the work of clinical performance analysts, quality improvement teams, and healthcare BI professionals.
+An open-source healthcare intelligence platform exploring hospital quality, patient experience, clinical performance benchmarking, and data governance through publicly available CMS datasets.
 
-[![Verify CareMetrics](https://github.com/emileymynhier1/caremetrics-healthcare-intelligence/actions/workflows/verify.yml/badge.svg)](https://github.com/emileymynhier1/caremetrics-healthcare-intelligence/actions/workflows/verify.yml)
+[Launch the interactive demo](https://emileymynhier1.github.io/caremetrics-healthcare-intelligence/) · [Five-minute walkthrough](DEMO_GUIDE.md) · [Clinical brief](case-study/executive-brief.pdf) · [Source and methods](METHODOLOGY.md)
 
-**[Executive brief](case-study/executive-brief.pdf) · [Case study](case-study/analytical-report.pdf) · [Excel workbook](bi/caremetrics-analysis.xlsx) · [Presentation](case-study/caremetrics-case-study.pptx) · [Run locally](#run-locally)**
+[Watch the 79-second product tour](https://emileymynhier1.github.io/caremetrics-healthcare-intelligence/media/caremetrics-product-tour.mp4) · [Recording and captions](media/README.md)
 
-![CareMetrics executive dashboard showing hospital quality measures, published benchmarks and reporting coverage](screenshots/executive-overview.png)
+Created and maintained by **Emily Mynhier** as an independent healthcare informatics initiative. AI-assisted research, engineering and artifact production are disclosed. No healthcare organization, CMS or standards body endorses this project.
 
-| Public data processed | Validated performance records | Facilities analyzed | Supported measures |
-| :--- | :--- | :--- | :--- |
-| **1,048,302 rows / 21 distributions** | **213,857** | **4,787** | **48** |
+![CareMetrics analytical workspace](screenshots/public-overview.png)
 
-Counts describe the verified CMS snapshot. The directory contains 5,435 facilities; 4,787 have supported performance facts. All clinical data are public facility aggregates. The FHIR lab uses separately labeled synthetic examples.
+## Explore at your own depth
 
-## The business problem
+- **Two minutes:** open the demo, select a hospital and inspect the source behind a result.
+- **Five minutes:** follow the nine-step guided review from quality overview to an exported report.
+- **Technical review:** read the [architecture](ARCHITECTURE.md), [SQL library](sql/library/README.md), [engineering evidence](ENGINEERING_VERIFICATION.md) and [systems analysis](docs/systems/README.md).
 
-Hospital quality measures arrive across different files, reporting periods and units. A useful committee report needs more than a chart: analysts must verify facility identities, preserve suppressed values, explain the benchmark, investigate discrepancies and trace every result back to its source.
+## What the platform does
 
-CareMetrics connects that workflow from immutable CMS downloads through validated SQL models to an interactive application, quality investigations, proposed PDSA initiatives and reproducible reports.
+| Capability | Public browser demo | Full local application |
+|---|---|---|
+| Quality and patient experience | 336 California facilities, 48 supported measures, 15,534 rows | Nationwide validated data through FastAPI and SQL |
+| Benchmarking | Exact-period CMS references, configurable directory-based cohorts and coverage | State, selected-CCN and verified-system subset comparisons |
+| Evidence inspection | CMS URL, source row, snapshot hash, footnotes and interpretation | Original stored payload and relational lineage |
+| Data governance | Read-only exception investigation and directory conflict disclosures | Persisted dispositions with role checks and an audit register |
+| Improvement workflow | Ephemeral session proposal and printable review | Stored initiatives, actions, milestones and PDSA cycles |
+| Reporting | CSV, browser PDF and downloadable analytical artifacts | Generated PDF/CSV/XLSX and locally invoked due-report schedules |
+| Interoperability | Actual precomputed synthetic HL7/FHIR fixture results | Named synthetic fixtures, scoped validation and separate SQLite storage |
+| Operational analysis | Interactive synthetic ED shift scenario | Reproducible generated encounters, SQL metrics and exception tables |
 
-## A two-minute portfolio review
+The public demo requires no account, backend credentials or installation. It is a static, read-only snapshot; session drafts disappear on reload. Its directory filters describe facility characteristics, not clinical case-mix matching.
 
-| Start with | What it demonstrates |
-| :--- | :--- |
-| [Two-page executive brief](case-study/executive-brief.pdf) | Clear, neutral communication of findings and follow-up questions |
-| [Detailed case study](case-study/analytical-report.pdf) and [10-slide presentation](case-study/caremetrics-case-study.pptx) | Evidence-backed comparison of two verified Adventist facilities with selected California peers |
-| [Excel workbook](bi/caremetrics-analysis.xlsx) and [Power BI model](bi/README.md) | Formula-driven comparisons, charts, source links and a documented star schema |
-| [Data governance screen](screenshots/governance-investigation.png) | Investigating an exception through its original fields, failed rule, lineage and disposition |
-| [Architecture](ARCHITECTURE.md), [methods](METHODOLOGY.md) and [verification](PROJECT_STATUS.md) | Engineering decisions, analytical judgment and actual test evidence |
+## Two analytical cases
 
-**Example finding:** Rideout's published heart-failure readmission value is **22.0%**, compared with the official CMS national reference of **21.3%** for the same July 2023–June 2025 period: a **+0.7 percentage-point descriptive gap**. The application separately labels California's unweighted facility mean. This is a prompt for investigation, not a causal finding or a claim of clinical significance. [Reproduce the comparison](case-study/reproduce.sql).
+**California clinical quality.** A focused, independently reproduced comparison of Adventist Health and Rideout, Adventist Health Sonora, Enloe Health and Kaiser Roseville. Rideout's heart-failure readmission rate is 22.0% versus the same-period CMS national reference of 21.3%. Its adjusted HCAHPS overall rating is 57% versus 72%. These descriptive gaps motivate questions; they establish neither causes nor statistical superiority.
 
-## Explore the application
+[One-page brief](case-study/executive-brief.pdf) · [Detailed report](case-study/analytical-report.pdf) · [Editable presentation](case-study/caremetrics-case-study.pptx) · [Evidence and SQL](case-study/reproduce.sql)
 
-| Workspace | Analyst task |
-| :--- | :--- |
-| Executive overview | Filter facilities, inspect coverage and drill into a published source row |
-| Clinical quality | Review definitions, units, reporting periods and official reference values |
-| Patient experience | Compare reported HCAHPS favorable responses |
-| Hospital benchmarking | Explore distributions, selected CCNs, verified system subsets and descriptive gaps |
-| Data governance | Investigate validation failures, quarantine, source lineage and dispositions |
-| Improvement workbench | Record proposed targets, actions, milestones and PDSA cycles against published baselines |
-| Reporting center | Download five PDF report types and measure-level CSV/XLSX |
-| Interoperability lab | Validate and map five isolated synthetic FHIR R4 resource types |
-| Administration | Demonstrate role permissions, audit activity and a local report schedule register |
+**Synthetic emergency department flow.** A deterministic 90-day scenario yields 4,303 accepted encounters and 29 quarantined source rows. The afternoon wait pattern is deliberately generated, with explicit wait, arrival and admitted-boarding denominators. It demonstrates workflow analysis and validation without representing any real hospital or patient.
 
-<details>
-<summary><strong>View benchmarking, governance and improvement workflows</strong></summary>
+[Operational report](operational-case/operational-report.pdf) · [Case methods and queries](operational-case/README.md) · [Reproducible evidence](operational-case/evidence.json)
 
-### Clinical benchmarking
-![Measure-level comparison with official CMS references and independently calculated peers](screenshots/clinical-benchmarking.png)
+## Data and analytical safeguards
 
-### Data quality investigation
-![Governance workspace showing validation findings and source-level investigation](screenshots/governance-investigation.png)
+The nationwide pipeline processes **1,048,302 source rows** from **21 CMS distributions**, producing **213,857 accepted measure records**, **4,787 analyzed facilities**, **48 measures** and **1,496 official reference rows**. Supported measures cover clinical outcomes, infections, patient experience, timely care and CMS payment-program reporting. Unsupported raw measures are not counted as analyzed.
 
-### Proposed improvement work
-![Quality improvement workbench with proposed targets, action items and PDSA documentation](screenshots/improvement-workbench.png)
+Every source is checksummed before ingestion. Facts retain their original value, period, source row and footnotes. Expected unavailable/suppressed results remain null; genuine zeros remain numeric. The 275 quarantined rows reference 38 CCNs absent from the loaded directory. Two separately researched directory conflicts remain visible and affect attribute-filter eligibility. See [directory reconciliation](docs/methods/directory-reconciliation.md).
 
-</details>
+HCAHPS results preserve CMS survey-mode and patient-mix adjustment. Official reference values and calculated unweighted facility means remain distinct. The current snapshot does not support reviewed longitudinal change or SPC claims. See [measure methods](METHODOLOGY.md), [data dictionary](DATA_DICTIONARY.md) and [source catalog](RESEARCH.md).
 
-## Evidence over claims
+## Run the public demo locally
 
-| Verification | Recorded result |
-| :--- | :--- |
-| Source reconciliation | All **213,857** fact values/original rows and **1,496** official reference values matched |
-| Repeat ingestion | No added facts, benchmarks, snapshots or findings |
-| Python / frontend / browser tests | **52 / 4 / 8 passed** |
-| PostgreSQL and dbt | Actual PostgreSQL 16.2 load; **2 views built and 10 data tests passed** |
-| Missingness and quarantine | **79,215** expected nulls preserved; **275** unmatched-directory rows excluded for review |
-| Excel | Six sheets, two native charts, 90 source links; formula and zero/null checks passed |
-| Security checks | No known dependency advisories or credential-pattern findings at the recorded scan time |
+Node 22 and npm are sufficient because the reviewed public snapshot is included.
 
-These are observed local results, not performance guarantees or coverage percentages. [Full evidence and limitations](PROJECT_STATUS.md) · [Verification reports](reports/) · [Release review](RELEASE_REVIEW.md).
-
-**Stack:** React · TypeScript · Vite · Tailwind CSS · Recharts · FastAPI · Python · PostgreSQL · SQLAlchemy · Pandas · SQL/dbt · Pytest · Vitest · Playwright.
-
-## Run locally
-
-Prerequisites: Python 3.12, Node 22 and npm. Acquisition needs internet access and approximately 1 GB free space including the database. The inspected CMS snapshot is pinned in `etl/sources.json`; CMS may retire distribution URLs. Use `--refresh` only when intentionally adopting a new release and reviewing resulting changes.
-
-```bash
+```sh
 git clone https://github.com/emileymynhier1/caremetrics-healthcare-intelligence.git
-cd caremetrics-healthcare-intelligence
+cd caremetrics-healthcare-intelligence/frontend
+npm ci --legacy-peer-deps
+npm run dev:public
+```
+
+Open http://127.0.0.1:5174. `npm run build:public` produces the static site. Set `GITHUB_PAGES=true` when building for the repository Pages path.
+
+## Run the full local application
+
+Start in the repository root with Python 3.12 and Node 22. Acquisition requires internet access and approximately 1 GB of free space including the database. Raw files, databases, dependencies and secrets are excluded from Git. CMS can retire source URLs; `--refresh` intentionally adopts a new source release and requires review.
+
+```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -95,86 +79,30 @@ python -m etl.pipeline
 uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
-In a second terminal:
+In another terminal, run `cd frontend && npm ci --legacy-peer-deps && npm run dev`. Open http://127.0.0.1:5173; API documentation is at http://127.0.0.1:8000/docs. SQLite is the local fallback. PostgreSQL/dbt and Compose instructions are in [the architecture runbook](ARCHITECTURE.md).
 
-```bash
-cd frontend
-npm ci --legacy-peer-deps
-npm run dev
-```
+## Verify and reproduce
 
-Open http://127.0.0.1:5173. API reference: http://127.0.0.1:8000/docs. SQLite is the zero-service local fallback. Raw source files and the working database are excluded from Git. The acquisition and ingestion commands above create them from the pinned CMS sources.
-
-### PostgreSQL and Docker Compose
-
-PostgreSQL 16.2 ingestion and dbt were executed successfully. Compose configuration is supplied but **Docker was unavailable here, so container execution is unverified**.
-
-```bash
-cp .env.example .env
-# Set a new URL-safe POSTGRES_PASSWORD in .env before proceeding.
-docker compose up --build -d
-docker compose exec api python -m etl.download
-docker compose exec api python -m etl.pipeline
-```
-
-Open http://127.0.0.1:8080. Services bind to loopback. For an existing native PostgreSQL database, export `DATABASE_URL` before ingestion and API startup. The SQLAlchemy model creates the initial schema; the equivalent initial PostgreSQL migration is `sql/migrations/001_initial.sql`. Do not apply both to a populated schema.
-
-```bash
-pip install -r requirements-dbt-lock.txt
-# Set PGHOST, PGPORT, PGUSER, PGPASSWORD and PGDATABASE for your database.
-dbt build --project-dir dbt --profiles-dir dbt
-```
-
-No hosted service or paid infrastructure was provisioned.
-
-## Reproduce verification and reports
-
-```bash
+```sh
 python scripts/verify.py
+python -m scripts.verify_sql_library
+python -m scripts.build_operational_case
+python -m scripts.build_interop_evidence
+python -m scripts.verify_artifacts
 cd frontend
 npm run build
+npm run build:public
 npm test -- --run
 npx playwright install chromium
-npm run e2e
+npx playwright test -c playwright.public.config.ts
 ```
 
-The browser tests require both local servers. [GitHub Actions](https://github.com/emileymynhier1/caremetrics-healthcare-intelligence/actions/workflows/verify.yml) shows current remote verification; the recorded test counts were verified locally on December 12, 2026. Python tests validate source reconciliation, null handling, calculations, permissions, database constraints and reports. The verification script fails if acquisition is missing, checks every stored fact against its retained source payload and compares a second ingestion’s counts.
+Public browser tests require `npm run dev:public`. Full local browser tests use `npm run e2e` with the API and normal Vite server running. [Engineering verification](ENGINEERING_VERIFICATION.md) records executed checks and remaining environment limitations; [GitHub Actions](https://github.com/emileymynhier1/caremetrics-healthcare-intelligence/actions) records remote runs.
 
-From the repository root:
+The [Excel workbook](bi/caremetrics-analysis.xlsx) contains seven sheets, native formulas/tables/charts, source links and a validated review register. [Power BI materials](bi/README.md) provide a star schema, DAX, Power Query, filter-context rules and SQL reconciliation. No Power BI Desktop execution or PBIX artifact is claimed. Rebuilding office files uses the separately supplied [artifact-authoring runtime](scripts/artifacts/README.md).
 
-```bash
-python -m scripts.build_case_study
-python -m scripts.run_due_reports
-```
+## Project boundaries and contribution
 
-The scheduler produces due files locally for the documented Rideout demonstration. It must be invoked by cron/Task Scheduler to run unattended. Recipient roles are metadata only; no email is sent. Workbook and slide builders require the authoring runtime described in `scripts/artifacts/README.md`; the delivered files can be opened without that runtime.
+This is an independent open-source exploration, not a deployed clinical service. No private patient data, internal EHR access, organizational adoption, patient outcome improvement, regulatory certification or HIPAA compliance is claimed. Synthetic modules are isolated. Local demo roles demonstrate permissions rather than personal identity.
 
-## Architecture and provenance
-
-```mermaid
-flowchart LR
-  CMS[CMS public CSV distributions] --> RAW[Immutable raw + SHA-256]
-  RAW --> ST[Typed staging]
-  ST --> VAL[Validation and quarantine]
-  VAL --> DB[PostgreSQL facts and dimensions]
-  DB --> SQL[SQL and dbt views]
-  SQL --> API[FastAPI / OpenAPI]
-  API --> UI[React / Recharts]
-  API --> REP[PDF / CSV / XLSX]
-  SQL --> BI[Power BI star extracts]
-```
-
-See [ARCHITECTURE.md](ARCHITECTURE.md), [RESEARCH.md](RESEARCH.md) and [provenance/manifest.json](provenance/manifest.json). Supported families are Hospital General Information, Unplanned Visits, Complications and Deaths, HAI, HCAHPS, Timely and Effective Care, HRRP, HACRP and HVBP. Official state/national files, footnotes and measure dates supplement the hospital files.
-
-## Analytical judgment and boundaries
-
-- **Source traceability:** CCNs establish facility identity; every accepted fact retains its source row, reporting period, footnotes and snapshot hash.
-- **Comparable benchmarks:** Official CMS references and independently calculated unweighted means are distinct. Suppression remains null; genuine zero remains zero.
-- **No invented history:** Trends and SPC require sufficient comparable observations. This snapshot does not support them.
-- **A local portfolio application:** Demo roles do not establish identity. Hosting, production identity, operational controls and clinical deployment are outside the demonstrated scope.
-- **Scoped interoperability:** Synthetic FHIR structure/mapping checks are not full conformance validation, Epic integration or EHR certification.
-- **Transparent validation:** Docker Compose, Microsoft Office UI and Power BI Desktop execution were not performed. Current remote CI results are available in Actions.
-
-The case study is independent and is **not affiliated with or endorsed by Adventist Health or CMS**. No patient-level data, private clinical records, HIPAA certification or actual patient outcome improvement is claimed. CMS attribution is documented in [RESEARCH.md](RESEARCH.md); the application code is [MIT licensed](LICENSE).
-
-AI assisted research, engineering, analysis and document production. The repository documents methods, evidence and limitations to support independent review and explanation. [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Demo and interview walkthroughs](DEMO_GUIDE.md) · [Professional experience materials](RESUME_ACCOMPLISHMENTS.md).
+[Contributing](CONTRIBUTING.md) · [Security and privacy](SECURITY.md) · [Threat model](docs/security/README.md) · [MIT license](LICENSE) · [Data and third-party notices](THIRD_PARTY_NOTICES.md) · [Release notes](RELEASE_REVIEW.md)

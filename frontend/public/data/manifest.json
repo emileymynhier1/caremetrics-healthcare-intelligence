@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "files": {
+    "catalog.json": {
+      "sha256": "14268e55a0c215553663806b5dddef48b3c6ba3cd9ceb326e239b2b51be4e647",
+      "bytes": 272817
+    },
+    "performance.json": {
+      "sha256": "35959dde201e9157e5d3b4ce307c65b1e68ab65aa5ab4ef6c2415b031184e5d7",
+      "bytes": 4270771
+    },
+    "issues.json": {
+      "sha256": "171dbdcb6a48c379834ce50147e1980bf845ee436e91c3f406f8ae9110f8a270",
+      "bytes": 229052
+    },
+    "interoperability.json": {
+      "sha256": "72fd53ec79195a8a901191151d38819863d9d20a54b99c275d80dee224f14e12",
+      "bytes": 5899
+    },
+    "operations.json": {
+      "sha256": "0cda0dcc989ed8c0f3b6efae32ee1291d704098f7095714f647c072f2ddeda77",
+      "bytes": 27145
+    }
+  }
+}

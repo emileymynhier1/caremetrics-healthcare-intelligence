@@ -6,7 +6,9 @@ Identifiers are strings. Numeric nulls preserve source unavailability/suppressio
 
 | Table | Grain / fields | Use |
 |---|---|---|
-|dim_hospital|ccn PK; name, city, state, address, hospital_type, system, system_evidence, overall_rating|Current loaded directory and reviewed system subset|
+|dim_hospital|ccn PK; name, city, state, address, hospital_type, system, system_evidence, overall_rating|Facility identity and reviewed system subset|
+|dim_hospital_profile|ccn + snapshot_id PK, name, state, city, hospital_type, ownership, emergency_services, county, birthing_friendly, source_row|Versioned source attributes before review exclusions|
+|current_hospital|One row per CCN from the current directory view|Read directory fields from this view when filtering peers. Review disputed fields before comparing groups.|
 |dim_measure|measure_id PK; name, category, unit, direction, definition, methodology_url, minimum, maximum|Explicit semantics and range validation|
 |dim_reporting_period|period_id PK; start_date/end_date ISO strings, label|Exact observation window or labeled fiscal program|
 |source_snapshot|SHA-derived snapshot_id PK; dataset_id, URL, retrieval/release timestamps, SHA-256, rows, columns_json, relative raw path|Immutable provenance|
@@ -19,6 +21,12 @@ Identifiers are strings. Numeric nulls preserve source unavailability/suppressio
 |pipeline_run|id,timestamp,duration_seconds,summary_json|Successful ingestion evidence|
 
 Dates use ISO text for SQLite/PostgreSQL portability. Statistical bounds/sample fields stay as source text because unavailable strings occur. No local confidence interval is invented. `source_row` is the CSV line number including its header at line 1. `payload` preserves the complete original row. Source snapshot IDs are deterministic hashes of dataset ID and CSV checksum, not the raw CSV hash itself.
+
+## Scope and interpretation
+
+Keep each CCN as a six-character string, including leading zeros. The nationwide directory contains 5,435 facilities. A facility enters the analyzed population only when it has a supported fact. The browser snapshot contains 15,534 such rows for 336 California facilities. The [directory review](docs/methods/directory-reconciliation.md) identifies disagreements that affect specific filters.
+
+The [public manifest](frontend/public/data/manifest.json) records the SHA-256 digest and byte count of each browser dataset. Its performance file pairs a column-name array with ordered row arrays. Match fields by column name and keep null distinct from numeric zero. The synthetic operations and interface fixtures never join to facility facts.
 
 ## Supported measure registry
 

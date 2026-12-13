@@ -28,6 +28,24 @@ def test_api_fact_reconciles_to_source(client):
     r=client.get('/api/performance?ccn=050133&measure_id=READM_30_HF').json()['rows'][0]
     source=client.get('/api/record/'+r['id']).json();payload=json.loads(source['payload']);assert r['value']==float(payload['Score']);assert source['source_row']>1
 
+def test_record_catalog_uses_the_same_adjustment_guidance(client):
+    r=client.get('/api/performance?ccn=050133&measure_id=H_HSP_RATING_9_10').json()['rows'][0]
+    source=client.get('/api/record/'+r['id']).json()
+    catalog=next(m for m in client.get('/api/measures').json() if m['measure_id']==r['measure_id'])
+    assert source['definition']==catalog['definition']
+    assert 'not raw response proportions' in source['adjustment']
+
+def test_opportunities_uses_bounded_queries_and_correct_references(client):
+    from sqlalchemy import event
+    statements=[]
+    def observed(conn,cursor,statement,parameters,context,executemany):statements.append(statement)
+    event.listen(main.engine,'before_cursor_execute',observed)
+    try:result=client.get('/api/opportunities?ccn=050133').json()
+    finally:event.remove(main.engine,'before_cursor_execute',observed)
+    assert len(result)==48 and len(statements)<=5
+    hf=next(r for r in result if r['measure_id']=='READM_30_HF')
+    assert hf['national']==21.3 and hf['gap']['absolute']==pytest.approx(.7)
+
 def test_official_vs_independent_benchmark(client):
     r=client.get('/api/benchmark?measure_id=READM_30_HF').json();v=[x['value'] for x in r['rows'] if x['value'] is not None]
     assert r['statistics']['mean']==pytest.approx(sum(v)/len(v));assert all(x['period_id']==r['period_id'] for x in r['official']);assert 'Not a CMS benchmark' in r['method']
@@ -75,3 +93,25 @@ def test_non_demo_requires_bearer(client,monkeypatch):
     monkeypatch.setenv('DEMO_MODE','false');monkeypatch.setenv('ROLE_TOKENS_JSON',json.dumps({'analyst':'x'*32}))
     assert client.get('/api/measures').status_code==401
     assert client.get('/api/measures',headers={'Authorization':'Bearer '+'x'*32}).status_code==200
+
+def test_invalid_auth_configuration_fails_closed(client,monkeypatch):
+    monkeypatch.setenv('DEMO_MODE','false');monkeypatch.setenv('ROLE_TOKENS_JSON','[]')
+    assert client.get('/api/measures').status_code==503
+
+def test_report_identity_is_validated(client):
+    assert client.get('/api/reports/executive?ccn=bad').status_code==422
+    assert client.get('/api/reports/executive?ccn=ZZZZZZ').status_code==404
+
+def test_action_calendar_date_is_validated():
+    from pydantic import ValidationError
+    with pytest.raises(ValidationError):main.Action(text='Review source',due_date='2026-02-30')
+
+def test_export_reads_every_page(monkeypatch):
+    import backend.reports as reports
+    calls=[]
+    def paged(**kwargs):
+        calls.append(kwargs['offset'])
+        return {'total':2,'rows':[{'ccn':'050133' if kwargs['offset']==0 else '050335'}]}
+    monkeypatch.setattr(reports,'performance',paged)
+    content,_=reports.export_data('csv')
+    assert calls==[0,1] and b'050133' in content and b'050335' in content

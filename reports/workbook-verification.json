@@ -5,13 +5,15 @@
     "Benchmark calculations",
     "Data quality",
     "Data dictionary",
-    "Sources"
+    "Sources",
+    "Review register"
   ],
   "hyperlinks": 90,
   "formula_errors": 0,
   "rideout_hf": 22,
   "gap_pp": 0.7,
   "zero_null_perturbation": "passed and restored",
+  "review_status_perturbation": "passed and restored; no completed reviews delivered",
   "native_charts": 2,
   "Office_UI_tested": false
 }

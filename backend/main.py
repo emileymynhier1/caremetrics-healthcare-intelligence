@@ -1,16 +1,16 @@
 import csv, io, json, os, uuid
-from datetime import datetime, timezone
+from datetime import datetime, timezone, date
 from typing import Optional, Literal
 from fastapi import FastAPI, HTTPException, Header, Depends, Query
 from fastapi.responses import Response, StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, Field, ConfigDict, field_validator
 from sqlalchemy import insert, update, select, text
 from backend.db import engine, init_db, initiative, quality, audit, report_schedule
 from backend.analytics import rows, one, performance, comparison, history
 from backend.fhir_demo import SAMPLE,validate_bundle
 
-app=FastAPI(title='CareMetrics',version='1.0.0',description='Independent CMS aggregate-data analytics and isolated synthetic interoperability demonstration. No clinical deployment claims.')
+app=FastAPI(title='CareMetrics',version='2.0.0',description='Independent CMS aggregate-data analytics and isolated synthetic interoperability demonstration. No clinical deployment claims.')
 app.add_middleware(CORSMiddleware,allow_origins=['http://127.0.0.1:5173','http://localhost:5173'],allow_methods=['GET','POST','PATCH'],allow_headers=['Content-Type','X-Demo-Role','Authorization'])
 ROLES=['executive','analyst','quality_manager','administrator']
 def now():return datetime.now(timezone.utc).isoformat()
@@ -18,7 +18,10 @@ def role(x_demo_role: str=Header('analyst'),authorization: Optional[str]=Header(
     if os.getenv('DEMO_MODE','true').lower()=='true':
         if x_demo_role not in ROLES:raise HTTPException(401,'Unknown demonstration role')
         return x_demo_role
-    tokens=json.loads(os.getenv('ROLE_TOKENS_JSON') or '{}')
+    try:
+        tokens=json.loads(os.getenv('ROLE_TOKENS_JSON') or '{}')
+        if not isinstance(tokens,dict):raise ValueError('Invalid token configuration')
+    except (ValueError,TypeError):raise HTTPException(503,'Authentication configuration unavailable')
     if not authorization or not authorization.startswith('Bearer '):raise HTTPException(401,'Authentication required')
     import hmac
     for name,token in tokens.items():
@@ -33,9 +36,11 @@ init_db()
 def health():return {'status':'ok','database':engine.dialect.name,'demo_mode':os.getenv('DEMO_MODE','true').lower()=='true'}
 @app.get('/api/hospitals')
 def hospitals(state:Optional[str]='CA',who=Depends(role)):
-    return rows('SELECT * FROM dim_hospital'+(' WHERE state=:s' if state else '')+' ORDER BY name',{'s':state})
+    return rows('SELECT * FROM current_hospital'+(' WHERE state=:s' if state else '')+' ORDER BY name',{'s':state})
 @app.get('/api/measures')
-def measures(who=Depends(role)):return rows('SELECT * FROM dim_measure ORDER BY category,name')
+def measures(who=Depends(role)):
+    from etl.measure_catalog import catalog_entry
+    return [catalog_entry(m) for m in rows('SELECT * FROM dim_measure ORDER BY category,name')]
 @app.get('/api/periods')
 def periods(who=Depends(role)):return rows('SELECT * FROM dim_reporting_period ORDER BY end_date DESC,period_id DESC')
 @app.get('/api/performance')
@@ -57,7 +62,9 @@ def get_history(ccn:str,measure_id:str,who=Depends(role)):return history(ccn,mea
 def record(record_id:str,who=Depends(role)):
     found=rows('SELECT f.*,s.url,s.landing_page,s.sha256,s.retrieved_at,m.definition,m.methodology_url FROM fact_hospital_performance f JOIN source_snapshot s ON s.snapshot_id=f.snapshot_id JOIN dim_measure m ON m.measure_id=f.measure_id WHERE f.id=:id',{'id':record_id})
     if not found:raise HTTPException(404,'Record not found')
-    return found[0]
+    from etl.measure_catalog import catalog_entry
+    metadata=catalog_entry(one('SELECT * FROM dim_measure WHERE measure_id=:m',{'m':found[0]['measure_id']}))
+    return {**found[0],**metadata}
 @app.get('/api/quality')
 def quality_list(severity:Optional[str]=None,rule:Optional[str]=None,status:Optional[str]=None,ccn:Optional[str]=None,limit:int=Query(100,ge=1,le=1000),offset:int=Query(0,ge=0),who=Depends(role)):
     clauses=[];p={'limit':limit,'offset':offset}
@@ -85,6 +92,11 @@ class Action(BaseModel):
     text:str=Field(min_length=3,max_length=500)
     due_date:Optional[str]=Field(None,pattern=r'^\d{4}-\d{2}-\d{2}$')
     done:bool=False
+    @field_validator('due_date')
+    @classmethod
+    def valid_date(cls,value):
+        if value is not None:date.fromisoformat(value)
+        return value
 class Cycle(BaseModel):
     plan:str=Field(min_length=3,max_length=2000)
     do:str=Field(default='',max_length=2000)
@@ -138,13 +150,23 @@ def fhir_validate(body:dict,who=Depends(role)):
 def audit_log(who=Depends(role)):
     if who!='administrator':raise HTTPException(403,'Administrator role required')
     return rows('SELECT * FROM audit_log ORDER BY timestamp DESC LIMIT 200')
+
+class InteropFixture(BaseModel):
+    fixture:Literal['valid','invalid_unit','invalid_timestamp','conflicting_replay']='valid'
+
+@app.post('/api/interop/run')
+def run_interop(body:InteropFixture,who=Depends(role)):
+    require_write(who)
+    from backend.interop_demo import FIXTURES,process_message
+    return process_message(FIXTURES[body.fixture])
 @app.get('/api/lineage')
 def lineage(who=Depends(role)):return rows('SELECT * FROM source_snapshot ORDER BY title,retrieved_at')
 @app.get('/api/runs')
 def runs(who=Depends(role)):return rows('SELECT * FROM pipeline_run ORDER BY timestamp DESC LIMIT 20')
 @app.get('/api/reports/{kind}')
-def report(kind:Literal['executive','benchmark','experience','quality','initiative'],ccn:str='050133',who=Depends(role)):
+def report(kind:Literal['executive','benchmark','experience','quality','initiative'],ccn:str=Query('050133',pattern=r'^[A-Z0-9]{6}$'),who=Depends(role)):
     from backend.reports import pdf_report
+    if not rows('SELECT ccn FROM dim_hospital WHERE ccn=:c',{'c':ccn}):raise HTTPException(404,'Hospital not found')
     data=pdf_report(kind,ccn)
     with engine.begin() as c:log(c,who,'report.generated',kind,ccn)
     return Response(data,media_type='application/pdf',headers={'Content-Disposition':f'attachment; filename="caremetrics-{kind}-{ccn}.pdf"'})
@@ -171,8 +193,18 @@ def create_schedule(body:Schedule,who=Depends(role)):
 @app.get('/api/opportunities')
 def opportunities(ccn:str='050133',who=Depends(role)):
     from backend.analytics import gap
-    data=performance(ccn=ccn)['rows'];out=[]
+    data=performance(ccn=ccn)['rows']
+    # Fetch the reference catalog once, rather than issuing one query per measure.
+    refs=rows("""WITH ranked AS (
+      SELECT b.measure_id,b.period_id,b.value,
+        ROW_NUMBER() OVER (PARTITION BY b.measure_id,b.period_id
+          ORDER BY s.retrieved_at DESC,s.snapshot_id DESC,b.id) AS rn
+      FROM fact_benchmark b JOIN source_snapshot s ON b.snapshot_id=s.snapshot_id
+      WHERE b.geography='US')
+      SELECT measure_id,period_id,value FROM ranked WHERE rn=1""")
+    reference={(r['measure_id'],r['period_id']):r['value'] for r in refs}
     for r in data:
-        refs=rows('SELECT b.value FROM fact_benchmark b JOIN source_snapshot s ON b.snapshot_id=s.snapshot_id WHERE measure_id=:m AND period_id=:p AND geography=\'US\' AND s.retrieved_at=(SELECT MAX(s2.retrieved_at) FROM source_snapshot s2 WHERE s2.dataset_id=s.dataset_id)',{'m':r['measure_id'],'p':r['period_id']})
-        ref=refs[0]['value'] if refs else None;r['national']=ref;r['gap']=gap(r['value'],ref,r['direction']);out.append(r)
-    return out
+        ref=reference.get((r['measure_id'],r['period_id']))
+        r['national']=ref
+        r['gap']=gap(r['value'],ref,r['direction'])
+    return data
