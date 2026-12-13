@@ -135,9 +135,7 @@
     "performed": true,
     "passed": true,
     "slideCount": 10,
-    "sha256": "7cc58f019c235c4917ae352915f0c23e682688e98c38766103356eb1cdb2d457",
-    "runtimeNodeModules": "/Users/emilymynhier/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules",
-    "nodeExecutable": "/Users/emilymynhier/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"
+    "sha256": "7cc58f019c235c4917ae352915f0c23e682688e98c38766103356eb1cdb2d457"
   },
   "nativeTableArithmetic": {
     "performed": true,

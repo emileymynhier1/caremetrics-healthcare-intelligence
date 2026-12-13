@@ -4,7 +4,22 @@ test('clinical benchmarking uses comparable periods',async({page})=>{await page.
 test('governance record exposes failed rule and original fields',async({page})=>{await page.goto('/');await page.getByRole('button',{name:'Data governance',exact:true}).click();await page.getByLabel('Severity').selectOption('error');await page.getByRole('button',{name:'foreign_key',exact:true}).first().click();await expect(page.getByRole('dialog')).toContainText('Facility CCN not found');await page.getByText('Original source fields',{exact:true}).click();await expect(page.getByRole('dialog')).toContainText('Facility ID');await page.screenshot({path:'../screenshots/governance-investigation.png'})});
 test('synthetic interoperability success and failure paths',async({page})=>{await page.goto('/');await page.getByRole('button',{name:'Interoperability lab',exact:true}).click();await expect(page.locator('#fhir')).toContainText('');await expect(page.locator('#fhir')).toHaveValue(/synthetic-patient/);await page.getByRole('button',{name:'Validate and map'}).click();await expect(page.getByText('Scoped checks passed',{exact:true})).toBeVisible();await page.locator('#fhir').fill('{"resourceType":"Patient"}');await page.getByRole('button',{name:'Validate and map'}).click();await expect(page.getByText('Validation failed',{exact:true})).toBeVisible()});
 test('report downloads and executive role restriction',async({page})=>{await page.goto('/');await page.getByRole('button',{name:'Reporting center',exact:true}).click();const download=page.waitForEvent('download');await page.getByRole('button',{name:'Download PDF',exact:true}).first().click();expect((await download).suggestedFilename()).toContain('.pdf');await page.getByLabel('Demonstration role').selectOption('executive');await page.getByRole('button',{name:'Improvement workbench',exact:true}).click();await expect(page.getByRole('button',{name:'Save initiative'})).toBeDisabled()});
-test('mobile navigation and page width remain usable',async({page})=>{await page.setViewportSize({width:390,height:844});await page.goto('/');await expect(page.getByRole('heading',{name:'Executive overview',exact:true})).toBeVisible();await page.getByRole('button',{name:'Patient experience',exact:true}).click();await expect(page.getByRole('heading',{name:'Patient experience',exact:true})).toBeVisible();expect(await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:window.innerWidth,offenders:[...document.querySelectorAll('main *')].filter(e=>e.getBoundingClientRect().right>window.innerWidth+1&&!e.closest('.table-wrap')).map(e=>e.className).slice(0,12)}))).toMatchObject({width:390,viewport:390});await page.screenshot({path:'../screenshots/mobile.png'})});
+test('mobile navigation and page width remain usable', async ({page}) => {
+  await page.setViewportSize({width: 390, height: 844});
+  await page.goto('/');
+  await expect(page.getByRole('heading', {name: 'Executive overview', exact: true})).toBeVisible();
+  await page.getByRole('button', {name: 'Patient experience', exact: true}).click();
+  await expect(page.getByRole('heading', {name: 'Patient experience', exact: true})).toBeVisible();
+  // Measure the populated comparison, including the chart loaded on demand.
+  const metrics = page.locator('.compare-metrics');
+  await expect(metrics.locator('strong')).toHaveText(['57 %', '67.462', '72']);
+  await expect(metrics).toContainText('299 numeric facilities');
+  await expect(page.getByRole('heading', {name: 'Facility distribution'})).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  await page.locator('.panel').filter({has: metrics}).screenshot({
+    path: '../screenshots/mobile.png', animations: 'disabled'
+  });
+});
 test('quality improvement persists a proposed PDSA workflow',async({page})=>{
  await page.goto('/');await page.getByRole('button',{name:'Improvement workbench',exact:true}).click();
  await expect(page.getByText('Published baseline',{exact:false}).first()).toContainText('22');

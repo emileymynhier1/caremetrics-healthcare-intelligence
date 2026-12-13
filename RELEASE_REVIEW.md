@@ -1,6 +1,6 @@
 # CareMetrics 2.0 · Release review
 
-[Open the demonstration](https://emileymynhier1.github.io/caremetrics-healthcare-intelligence/) · [View release notes and downloads](https://github.com/emileymynhier1/caremetrics-healthcare-intelligence/releases/tag/v2.0.0) · [Check the release workflow](https://github.com/emileymynhier1/caremetrics-healthcare-intelligence/actions/workflows/verify.yml)
+[Open the demonstration](https://emileymynhier1.github.io/caremetrics-healthcare-intelligence/) · [View release notes and downloads](https://github.com/emileymynhier1/caremetrics-healthcare-intelligence/releases/latest) · [Check the release workflow](https://github.com/emileymynhier1/caremetrics-healthcare-intelligence/actions/workflows/verify.yml)
 
 ## What changed
 
@@ -14,4 +14,4 @@ The pipeline reconciled 213,857 accepted facts and 1,496 official reference valu
 
 The static site serves an explicit set of public aggregates, synthetic examples, documents and media. Local role selection is for demonstration only. See the [security model](docs/security/README.md) and [license notices](THIRD_PARTY_NOTICES.md). Docker Compose and native Microsoft Office and Power BI Desktop were outside local runtime verification. The comparison gaps are descriptive. No clinical deployment, certification or measured improvement is claimed.
 
-The release page records hosted verification. For changes, follow the [contribution guide](CONTRIBUTING.md) and include a reproducible check for any revised measure, period or denominator.
+[The initial 2.0 workflow](https://github.com/emileymynhier1/caremetrics-healthcare-intelligence/actions/runs/49173521193) passed the application, PostgreSQL/dbt and deployment jobs. Eleven browser scenarios subsequently passed against the hosted site. All 13 static data, report and media files matched the published source. The 2.0.1 maintenance update removes machine-specific paths from the presentation receipt and waits for the populated mobile comparison before checking width and capturing evidence. The demo dataset and analytical downloads are unchanged. For changes, follow the [contribution guide](CONTRIBUTING.md) and include a reproducible check for any revised measure, period or denominator.

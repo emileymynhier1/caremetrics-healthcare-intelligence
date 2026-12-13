@@ -27,3 +27,11 @@ const final=await PresentationFile.importPptx(await FileBlob.load(root+'case-stu
 for(const [i,slide] of final.slides.items.entries()){const png=await final.export({slide,format:'png',scale:1});await fs.writeFile(dir+`slide-${i+1}.png`,new Uint8Array(await png.arrayBuffer()));}
 
 await fs.rename(root+'case-study/caremetrics-case-study-v2.pptx',root+'case-study/caremetrics-case-study.pptx');
+
+// Keep the full build receipt in the local workspace. Only publish portable evidence.
+const receipt = JSON.parse(await fs.readFile(dir + 'validation.json', 'utf8'));
+if (receipt.firstPartyImport) {
+  delete receipt.firstPartyImport.runtimeNodeModules;
+  delete receipt.firstPartyImport.nodeExecutable;
+}
+await fs.writeFile(root + 'reports/presentation-validation.json', JSON.stringify(receipt, null, 2) + '\n');

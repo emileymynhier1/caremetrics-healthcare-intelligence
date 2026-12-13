@@ -13,5 +13,7 @@ for name in files:
     count+=1
     for i,pattern in enumerate(patterns):
         if re.search(pattern,s):findings.append({'file':name,'rule':i+1})
-result={'files_scanned':count,'findings':findings,'scope':'Known private-key and credential patterns in Git-eligible text; no entropy, infrastructure or penetration testing.'}
+    if name.startswith('reports/') and re.search(r'(?i)(?:/(?:Users|home)/[^/\s]+/|[A-Z]:[\\/]+Users[\\/]+[^\\/\s]+[\\/]+|/private/var/folders/)',s):
+        findings.append({'file':name,'rule':'local account path in report'})
+result={'files_scanned':count,'findings':findings,'scope':'Known private-key and credential patterns in Git-eligible text, plus local account paths in text reports; no entropy, infrastructure or penetration testing.'}
 (ROOT/'reports/secret-scan.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2));raise SystemExit(bool(findings))
