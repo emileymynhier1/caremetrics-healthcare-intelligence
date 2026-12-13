@@ -2,6 +2,8 @@
 
 The requested local portfolio platform is implemented, tested and packaged. The owner authorized public GitHub publication on December 13, 2026. No paid hosting or external clinical access was provisioned.
 
+Published repository: [emileymynhier1/caremetrics-healthcare-intelligence](https://github.com/emileymynhier1/caremetrics-healthcare-intelligence). The first [GitHub Actions run](https://github.com/emileymynhier1/caremetrics-healthcare-intelligence/actions/runs/49087495161) passed both application verification and PostgreSQL/dbt jobs on December 13, 2026. It executed acquisition, source reconciliation, Python and browser tests, frontend build/unit tests, credential/dependency scans and dbt against a PostgreSQL service.
+
 ## Completed scope
 
 Research and job-competency traceability; all nine application modules; real CMS acquisition and validation; PostgreSQL and SQL/dbt; responsive frontend; governance investigation; persisted proposed PDSA workflows; five PDF report types and CSV/XLSX exports; local due-report generation; isolated synthetic FHIR; demo-role enforcement and audit logging; six-tab analytical workbook; Power BI CSV/DAX/Power Query package; two-page brief, seven-page analytical report, ten-slide editable deck, charts and SQL; Docker/CI configuration; setup/security/methodology/dictionary documentation; screenshots and interview/resume materials.

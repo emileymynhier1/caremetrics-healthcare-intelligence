@@ -138,7 +138,7 @@ npx playwright install chromium
 npm run e2e
 ```
 
-The browser tests require both local servers. [GitHub Actions](https://github.com/emileymynhier1/caremetrics-healthcare-intelligence/actions/workflows/verify.yml) shows current remote verification; the results below were recorded locally on December 12, 2026. Python tests validate source reconciliation, null handling, calculations, permissions, database constraints and reports. The verification script fails if acquisition is missing, checks every stored fact against its retained source payload and compares a second ingestion’s counts.
+The browser tests require both local servers. [GitHub Actions](https://github.com/emileymynhier1/caremetrics-healthcare-intelligence/actions/workflows/verify.yml) shows current remote verification; the recorded test counts were verified locally on December 12, 2026. Python tests validate source reconciliation, null handling, calculations, permissions, database constraints and reports. The verification script fails if acquisition is missing, checks every stored fact against its retained source payload and compares a second ingestion’s counts.
 
 From the repository root:
 
@@ -173,7 +173,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md), [RESEARCH.md](RESEARCH.md) and [provenan
 - **No invented history:** Trends and SPC require sufficient comparable observations. This snapshot does not support them.
 - **A local portfolio application:** Demo roles do not establish identity. Hosting, production identity, operational controls and clinical deployment are outside the demonstrated scope.
 - **Scoped interoperability:** Synthetic FHIR structure/mapping checks are not full conformance validation, Epic integration or EHR certification.
-- **Transparent validation:** Docker, Microsoft Office UI and Power BI Desktop execution were not performed. Current remote CI results are available in Actions.
+- **Transparent validation:** Docker Compose, Microsoft Office UI and Power BI Desktop execution were not performed. Current remote CI results are available in Actions.
 
 The case study is independent and is **not affiliated with or endorsed by Adventist Health or CMS**. No patient-level data, private clinical records, HIPAA certification or actual patient outcome improvement is claimed. CMS attribution is documented in [RESEARCH.md](RESEARCH.md); the application code is [MIT licensed](LICENSE).
 
