@@ -52,3 +52,22 @@ test('browser history keeps clinical and experience selections valid',async({pag
  await page.goBack();await expect(page.getByLabel('Measure',{exact:true})).toHaveValue('READM_30_HF');
  await page.goForward();await expect(page.getByLabel('Measure',{exact:true})).toHaveValue('H_HSP_RATING_9_10');
 });
+
+test('keyboard hospital selection and empty results retain an explicit period',async({page})=>{
+ await page.goto('./#/overview');
+ const hospital=page.getByLabel('Hospital',{exact:true});
+ await hospital.focus();
+ await page.keyboard.type('ENLOE');
+ await expect(hospital).toHaveValue('050039');
+ await hospital.selectOption('050133');
+ const period=page.getByLabel('Reporting period',{exact:true});
+ await period.selectOption('FY2026');
+ await page.locator('.cm-metric').first().click();
+ await expect(period).toHaveValue('FY2026');
+ await expect(page.locator('.cm-empty')).toBeVisible();
+ await page.getByLabel('Measure',{exact:true}).selectOption('MORT_30_HF');
+ await expect(period).toHaveValue('FY2026');
+ await expect(page.locator('.cm-bar-chart')).toHaveCount(0);
+ await period.selectOption('');
+ await expect(page.locator('.cm-bar-chart')).toBeVisible();
+});

@@ -1,0 +1,45 @@
+{
+  "csv_rows": {
+    "dim_hospital": 378,
+    "dim_measure": 48,
+    "dim_reporting_period": 9,
+    "source_snapshot": 21,
+    "fact_hospital_performance": 15534,
+    "fact_benchmark": 66,
+    "fact_data_quality": 2,
+    "ed_shift": 4,
+    "ed_encounter": 4303,
+    "ed_exception": 29
+  },
+  "relationships": 8,
+  "measures": 26,
+  "clinical": [
+    {
+      "measure": "READM_30_HF",
+      "period": "2023-07-01_2025-06-30",
+      "ccn": "050133",
+      "value": 22.0,
+      "official": {
+        "US": 21.3
+      },
+      "numeric": 273,
+      "supported": 336,
+      "mean": 21.41025641025641
+    },
+    {
+      "measure": "H_HSP_RATING_9_10",
+      "period": "2025-01-01_2025-12-31",
+      "ccn": "050133",
+      "value": 57.0,
+      "official": {
+        "US": 72.0,
+        "CA": 67.0
+      },
+      "numeric": 299,
+      "supported": 336,
+      "mean": 67.46153846153847
+    }
+  ],
+  "ed_numeric": 4112,
+  "boundary": "SQL and extract checks plus generated file parity. Native Desktop refresh, DAX and report visuals require Windows acceptance."
+}

@@ -1,5 +1,7 @@
 # Engineering verification — 2.0
 
+For the current candidate see [the hardening results](HARDENING.md) and [maintenance guide](MAINTAINER.md). The original release record follows.
+
 Local verification completed on 13 December 2026 using Python 3.12, Node and Chromium. Results below describe executed checks, not test coverage percentages or production certification. Machine-specific runner paths are normalized in public logs; outcomes and assertions are retained.
 
 | Check | Actual result | Evidence |

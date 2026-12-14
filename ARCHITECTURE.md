@@ -86,7 +86,7 @@ dbt build --project-dir dbt --profiles-dir dbt
 ## Release refresh and rollback
 
 1. Preserve the current manifest and take a consistent database backup before a refresh.
-2. Run `python -m etl.download --refresh` and inspect release/schema differences.
+2. Stage an isolated candidate with `python -m etl.download --refresh`. Review changes and follow [the disposable rehearsal](MAINTAINER.md) before ingestion.
 3. Ingest, inspect quarantine and profile conflicts, then run `python scripts/verify.py` and dbt.
 4. Review period/method comparability and regenerate analytical artifacts.
 5. Build the allowlisted public snapshot, verify artifact hashes, run browser tests and build the Pages site.

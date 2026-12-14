@@ -10,7 +10,7 @@ from backend.db import engine, init_db, initiative, quality, audit, report_sched
 from backend.analytics import rows, one, performance, comparison, history
 from backend.fhir_demo import SAMPLE,validate_bundle
 
-app=FastAPI(title='CareMetrics',version='2.0.2',description='Independent CMS aggregate-data analytics and isolated synthetic interoperability demonstration. No clinical deployment claims.')
+app=FastAPI(title='CareMetrics',version='2.0.3',description='Independent CMS aggregate-data analytics and isolated synthetic interoperability demonstration. No clinical deployment claims.')
 app.add_middleware(CORSMiddleware,allow_origins=['http://127.0.0.1:5173','http://localhost:5173'],allow_methods=['GET','POST','PATCH'],allow_headers=['Content-Type','X-Demo-Role','Authorization'])
 ROLES=['executive','analyst','quality_manager','administrator']
 def now():return datetime.now(timezone.utc).isoformat()
@@ -25,7 +25,7 @@ def role(x_demo_role: str=Header('analyst'),authorization: Optional[str]=Header(
     if not authorization or not authorization.startswith('Bearer '):raise HTTPException(401,'Authentication required')
     import hmac
     for name,token in tokens.items():
-        if name in ROLES and isinstance(token,str) and len(token)>=32 and hmac.compare_digest(authorization[7:],token):return name
+        if name in ROLES and isinstance(token,str) and len(token)>=32 and hmac.compare_digest(authorization[7:].encode(),token.encode()):return name
     raise HTTPException(401,'Invalid credentials')
 def require_write(who):
     if who not in ['analyst','quality_manager','administrator']:raise HTTPException(403,'Read-only demonstration role')
@@ -158,6 +158,10 @@ class InteropFixture(BaseModel):
 def run_interop(body:InteropFixture,who=Depends(role)):
     require_write(who)
     from backend.interop_demo import FIXTURES,process_message
+    if body.fixture=='conflicting_replay':
+        # This fixture models two deliveries even when it is the first run.
+        baseline=process_message(FIXTURES['valid'])
+        if not baseline['valid']:return baseline
     return process_message(FIXTURES[body.fixture])
 @app.get('/api/lineage')
 def lineage(who=Depends(role)):return rows('SELECT * FROM source_snapshot ORDER BY title,retrieved_at')

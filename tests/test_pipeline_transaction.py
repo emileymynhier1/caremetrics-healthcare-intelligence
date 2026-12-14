@@ -69,3 +69,47 @@ def test_missing_adapter_fields_fail_before_load(staged,column):
     (root/'data/processed/manifest.json').write_text(json.dumps(manifest))
     with pytest.raises(ValueError,match='Required schema fields'):pipe.main()
     with eng.connect() as c:assert c.execute(text('SELECT COUNT(*) FROM dim_hospital')).scalar()==0
+
+def test_blank_facility_never_becomes_national_reference(staged):
+    root,eng,manifest=staged
+    path=root/'ynj2-r877.csv'
+    path.write_text(path.read_text().replace('050133,',','))
+    manifest[-1]['sha256']=hashlib.sha256(path.read_bytes()).hexdigest()
+    (root/'data/processed/manifest.json').write_text(json.dumps(manifest))
+    pipe.main()
+    with eng.connect() as c:
+        assert c.scalar(text('SELECT COUNT(*) FROM fact_benchmark'))==0
+        assert c.scalar(text("SELECT COUNT(*) FROM fact_data_quality WHERE rule='identifier'"))>0
+
+
+def test_row_count_and_configured_set_fail_closed(staged):
+    root,_,manifest=staged
+    manifest[-1]['rows']+=1
+    with pytest.raises(ValueError,match='row count'):pipe.preflight(root,manifest)
+    manifest[-1]['rows']-=1
+    (root/'etl/sources.json').write_text(json.dumps([{'identifier':m['id']} for m in manifest]))
+    with pytest.raises(ValueError,match='Incomplete'):pipe.preflight(root,manifest[:-1])
+
+
+def test_refresh_stages_changed_period_without_touching_active_inputs(staged,monkeypatch):
+    from etl import download
+    root,_,manifest=staged
+    monkeypatch.setattr(download,'ROOT',root)
+    catalog=[]
+    files={}
+    for m in manifest:
+        key=m['id']
+        url=f'https://data.cms.gov/{key}.csv'
+        files[url]=(root/m['path']).read_bytes().replace(b'12/31/2025',b'12/31/2026')
+        catalog.append({'identifier':key,'title':m['title'],'landingPage':m['landing_page'],
+                        'distribution':[{'mediaType':'text/csv','downloadURL':url}]})
+    (root/'provenance').mkdir()
+    (root/'provenance/manifest.json').write_text(json.dumps(manifest))
+    (root/'etl/sources.json').write_text(json.dumps(catalog))
+    files[download.CATALOG]=json.dumps(catalog).encode()
+    monkeypatch.setattr(download,'get',files.__getitem__)
+    before={p:p.read_bytes() for p in root.rglob('*.json')}
+    candidate=download.main(refresh=True)
+    assert '12/31/2026' in (candidate/'changes.json').read_text()
+    assert (candidate/'data/processed/manifest.json').exists()
+    assert all(p.read_bytes()==data for p,data in before.items())

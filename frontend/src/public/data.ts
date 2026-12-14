@@ -16,12 +16,15 @@ export async function loadSnapshot(signal:AbortSignal):Promise<Snapshot>{
   if(!response.ok)throw new Error('The public snapshot is unavailable. Please try again.');
   const manifest=await response.json() as {schema_version:number;files:Record<string,{sha256:string}>};
   if(manifest.schema_version!==2)throw new Error('Unsupported snapshot version.');
+  for(const name of ['catalog','performance','issues','interoperability','operations']){
+    if(!/^[a-f0-9]{64}$/.test(manifest.files?.[name+'.json']?.sha256??''))throw new Error('Incomplete snapshot manifest.');
+  }
   const [catalog,packed,issues,interop,operations]=await Promise.all([
     readVerified<Catalog>('catalog.json',manifest.files['catalog.json'].sha256,signal),
     readVerified<{columns:(keyof Fact)[];rows:(string|number|null)[][]}>('performance.json',manifest.files['performance.json'].sha256,signal),
     readVerified<Snapshot['issues']>('issues.json',manifest.files['issues.json'].sha256,signal),
-    manifest.files['interoperability.json']?readVerified<Snapshot['interop']>('interoperability.json',manifest.files['interoperability.json'].sha256,signal):Promise.resolve(null),
-    manifest.files['operations.json']?readVerified<Snapshot['operations']>('operations.json',manifest.files['operations.json'].sha256,signal):Promise.resolve(null),
+    readVerified<Snapshot['interop']>('interoperability.json',manifest.files['interoperability.json'].sha256,signal),
+    readVerified<Snapshot['operations']>('operations.json',manifest.files['operations.json'].sha256,signal),
   ]);
   const facts=packed.rows.map(values=>Object.fromEntries(packed.columns.map((key,i)=>[key,values[i]])) as Fact);
   return {catalog,facts,issues,interop,operations};
@@ -40,11 +43,18 @@ export function cohort(hospitals:Hospital[],facts:Fact[],filters:CohortFilters,s
   const n=values.length,mean=n?values.reduce((a,b)=>a+b,0)/n:null;
   return {hospitals:eligible,records,values,n,mean,median:n?(values[Math.floor((n-1)/2)]+values[Math.floor(n/2)])/2:null,missing:records.length-n,unreported:eligible.length-records.length};
 }
+export function externalUrl(value:string):string|undefined {
+  try {
+    const url=new URL(value);
+    if(url.protocol==='https:'&&!url.username&&!url.password)return url.href;
+  } catch { /* Untrusted or malformed links stay inert. */ }
+  return undefined;
+}
 export function download(name:string,content:string,type='application/json'){
   const url=URL.createObjectURL(new Blob([content],{type}));const link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 export function exportCsv(facts:Fact[],catalog:Catalog){
-  const quote=(value:unknown)=>{let s=value==null?'':String(value);if(/^[=+@\-\t\r]/.test(s)&&typeof value==='string')s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+  const quote=(value:unknown)=>{let s=value==null?'':String(value);if(/^[\t\r\n]|^\s*[=+@＝＋＠－-]/.test(s)&&typeof value==='string')s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
   const keys:['ccn','measure_id','period_id','value','value_status','raw_value','snapshot_id','source_row']=['ccn','measure_id','period_id','value','value_status','raw_value','snapshot_id','source_row'];
   return '\uFEFF'+[keys.join(',')+',unit,source_url',...facts.map(f=>[...keys.map(k=>quote(f[k])),quote(catalog.measures.find(m=>m.measure_id===f.measure_id)?.unit),quote(catalog.sources.find(s=>s.snapshot_id===f.snapshot_id)?.url)].join(','))].join('\r\n');
 }

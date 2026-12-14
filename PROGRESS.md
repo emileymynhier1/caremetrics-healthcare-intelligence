@@ -1,5 +1,7 @@
 # Engineering progress
 
+For the current candidate see [the hardening results](HARDENING.md) and [maintenance guide](MAINTAINER.md). The original release record follows.
+
 ## 2026-12-13 — source integrity and analytical safeguards
 
 Re-audited the v1 snapshot: 21 distributions, 1,048,302 source rows, 213,857 accepted fact rows, 4,787 analyzed facilities, 48 measures and 1,496 official references. All original fact payloads and benchmark identities/periods/values reconciled. The directory includes 5,435 facilities; these are distinct from analyzed facilities.
@@ -22,4 +24,4 @@ Added the isolated synthetic ED case and transactional HL7/FHIR example, with ex
 
 Completed systems requirements, acceptance traceability, training/change/rollback documentation, threat model and implemented-versus-recommended control matrix. Refactored local transport and focused views, cancelled superseded reads, removed repeated reference queries and preserved PostgreSQL/dbt view dependencies during refresh. Recorded a 79-second actual product walkthrough and reviewed desktop/mobile screens.
 
-Current local gates: 79 Python checks, 12 frontend checks, eight local browser workflows and eleven production public browser workflows passed. PostgreSQL ingestion plus two dbt builds passed with existing dependencies. Nine public mobile views fit 390px. Dependency advisory checks returned no known vulnerabilities in the locked versions. These results supersede the earlier milestone counts above. Remote publication verification follows separately.
+Initial release checks included 79 Python checks, 12 frontend checks, eight local browser workflows and eleven production public browser workflows passed. PostgreSQL ingestion plus two dbt builds passed with existing dependencies. Nine public mobile views fit 390px. Dependency advisory checks returned no known vulnerabilities in the locked versions. These results supersede the earlier milestone counts above. Remote publication verification follows separately.

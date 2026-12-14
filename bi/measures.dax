@@ -1,41 +1,27 @@
-// Add separately as measures; preserve exact measure + period context.
-Comparable Selection =
-    HASONEVALUE(dim_measure[measure_id]) && HASONEVALUE(dim_reporting_period[period_id])
-
-Hospital Value =
-    IF([Comparable Selection] && HASONEVALUE(dim_hospital[ccn]),
-       SELECTEDVALUE(fact_hospital_performance[value]))
-
-Numeric Results = COUNT(fact_hospital_performance[value])
-Supported Rows = COUNTROWS(fact_hospital_performance)
-Reporting Coverage = DIVIDE([Numeric Results], [Supported Rows])
-
-CA Facility Mean =
-    IF([Comparable Selection],
-       CALCULATE(AVERAGE(fact_hospital_performance[value]),
-                 REMOVEFILTERS(dim_hospital), dim_hospital[state] = "CA"))
-
-CA Numeric N =
-    IF([Comparable Selection],
-       CALCULATE(COUNT(fact_hospital_performance[value]),
-                 REMOVEFILTERS(dim_hospital), dim_hospital[state] = "CA"))
-
-CMS National =
-    IF([Comparable Selection],
-       CALCULATE(SELECTEDVALUE(fact_benchmark[value]),
-                 REMOVEFILTERS(dim_hospital), fact_benchmark[geography] = "US"))
-
-CMS California =
-    IF([Comparable Selection],
-       CALCULATE(SELECTEDVALUE(fact_benchmark[value]),
-                 REMOVEFILTERS(dim_hospital), fact_benchmark[geography] = "CA"))
-
-Gap to US =
-    IF(NOT ISBLANK([Hospital Value]) && NOT ISBLANK([CMS National]),
-       [Hospital Value] - [CMS National])
-
-Relative Gap = DIVIDE([Gap to US], ABS([CMS National]))
-
-Unfavorable Gap =
-    IF(ISBLANK([Gap to US]), BLANK(),
-       IF(SELECTEDVALUE(dim_measure[direction]) = "lower", [Gap to US] > 0, [Gap to US] < 0))
+// One definition per line. Use the dimension fields for slicers and row context.
+Supported rows = COALESCE(COUNTROWS(fact_hospital_performance), 0)
+Numeric rows = COALESCE(COUNT(fact_hospital_performance[value]), 0)
+Missing rows = [Supported rows] - [Numeric rows]
+Numeric coverage = DIVIDE([Numeric rows], [Supported rows])
+Comparable selection = HASONEVALUE(dim_measure[measure_id]) && HASONEVALUE(dim_reporting_period[period_id])
+Hospital value = IF([Comparable selection] && HASONEVALUE(dim_hospital[ccn]) && [Supported rows] = 1, SELECTEDVALUE(fact_hospital_performance[value]))
+US published = IF([Comparable selection], CALCULATE(IF(COUNTROWS(fact_benchmark) = 1, MAX(fact_benchmark[value])), fact_benchmark[geography] = "US"))
+CA published = IF([Comparable selection], CALCULATE(IF(COUNTROWS(fact_benchmark) = 1, MAX(fact_benchmark[value])), fact_benchmark[geography] = "CA"))
+Gap to US = IF(NOT ISBLANK([Hospital value]) && NOT ISBLANK([US published]), [Hospital value] - [US published])
+Gap in points = IF(SELECTEDVALUE(dim_measure[unit]) = "%", [Gap to US])
+CA numeric facilities = IF([Comparable selection], CALCULATE([Numeric rows], REMOVEFILTERS(dim_hospital)))
+CA facility mean = IF([Comparable selection], CALCULATE(AVERAGE(fact_hospital_performance[value]), REMOVEFILTERS(dim_hospital)))
+HF readmissions = CALCULATE([Hospital value], dim_measure[measure_id] = "READM_30_HF", dim_reporting_period[period_id] = "2023-07-01_2025-06-30")
+HF US gap pp = CALCULATE([Gap in points], dim_measure[measure_id] = "READM_30_HF", dim_reporting_period[period_id] = "2023-07-01_2025-06-30")
+Rating nine or ten = CALCULATE([Hospital value], dim_measure[measure_id] = "H_HSP_RATING_9_10", dim_reporting_period[period_id] = "2025-01-01_2025-12-31")
+Rating US gap pp = CALCULATE([Gap in points], dim_measure[measure_id] = "H_HSP_RATING_9_10", dim_reporting_period[period_id] = "2025-01-01_2025-12-31")
+National errors = CALCULATE(SUM(fact_data_quality[count]), fact_data_quality[severity] = "error")
+National nulls = CALCULATE(SUM(fact_data_quality[count]), fact_data_quality[rule] = "unavailable_value")
+Source rows = SUM(source_snapshot[rows])
+Release age at snapshot = IF(HASONEVALUE(source_snapshot[snapshot_id]) && NOT ISBLANK(MAX(source_snapshot[released])), DATEDIFF(MAX(source_snapshot[released]), DATE(2026,12,13), DAY))
+ED arrivals = COALESCE(COUNTROWS(ed_encounter), 0)
+ED numeric waits = COALESCE(COUNT(ed_encounter[wait_minutes]), 0)
+ED missing waits = [ED arrivals] - [ED numeric waits]
+ED missing share = DIVIDE([ED missing waits], [ED arrivals])
+ED median minutes = MEDIAN(ed_encounter[wait_minutes])
+ED rejected total = COALESCE(COUNTROWS(ed_exception), 0)

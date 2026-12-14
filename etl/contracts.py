@@ -1,6 +1,7 @@
 """Fail-closed contracts for the 21 explicitly supported CMS distributions."""
 import csv
 import hashlib
+import json
 from pathlib import Path
 
 DATES = {'Start Date', 'End Date'}
@@ -49,11 +50,26 @@ def preflight(root: Path, manifests: list[dict]) -> None:
         if checksum != source['sha256']:
             raise ValueError(f'Checksum mismatch: {dataset}')
         with path.open(encoding='utf-8-sig', newline='') as stream:
-            columns = next(csv.reader(stream), [])
+            reader = csv.reader(stream)
+            columns = next(reader, [])
+            rows = sum(1 for _ in reader)
         missing = REQUIRED[dataset] - set(columns)
         if missing:
             raise ValueError(f'Required schema fields absent: {dataset}: {sorted(missing)}')
         if columns != source['columns'] or len(columns) != len(set(columns)):
             raise ValueError(f'Manifest/header schema mismatch: {dataset}')
+        if rows != source['rows']:
+            raise ValueError(f'Manifest row count mismatch: {dataset}')
+    catalog = root / 'etl/sources.json'
+    if catalog.exists():
+        configured = [d['identifier'] for d in json.loads(catalog.read_text())]
+        if set(configured) != seen or len(configured) != len(seen):
+            raise ValueError('Incomplete or duplicate configured distribution set')
+        pinned = json.loads((root / 'provenance/manifest.json').read_text())
+        fields = ('id','sha256','rows','columns','url','landing_page','released','path')
+        def signature(items):
+            return sorted([[item[k] for k in fields] for item in items])
+        if signature(pinned) != signature(manifests):
+            raise ValueError('Active sources differ from reviewed provenance')
     if not {'xubh-q36u', 'y9us-9xdf'}.issubset(seen):
         raise ValueError('Directory and footnote sources are required')

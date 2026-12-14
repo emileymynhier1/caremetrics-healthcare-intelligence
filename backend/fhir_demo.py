@@ -1,11 +1,12 @@
 """Isolated synthetic R4 subset validator, not a clinical FHIR server."""
-import json, math
+import json, math, re
+from datetime import datetime
 from jsonschema import Draft202012Validator
 TYPES=['Patient','Encounter','Observation','Measure','MeasureReport']
 BASE={
  'type':'object','required':['resourceType','id','meta'],
  'properties':{
-  'id':{'type':'string','pattern':'^synthetic-[A-Za-z0-9.-]+$'},
+  'id':{'type':'string','maxLength':64,'pattern':r'^synthetic-[A-Za-z0-9.-]+\Z'},
   'meta':{'type':'object','required':['tag'],'properties':{
    'tag':{'type':'array','contains':{'type':'object','properties':{'code':{'const':'SYNTHETIC'}},'required':['code']}}
   }}
@@ -26,7 +27,7 @@ def validate_bundle(bundle):
     if len(resources)!=len(entries):errors.append('Each entry must contain a resource object')
     if any(not isinstance(r.get('resourceType'),str) or not isinstance(r.get('id'),str) for r in resources):
         return {'valid':False,'errors':['Resource type and id must be strings'],'mapped':[]}
-    refs={r.get('resourceType','')+'/'+r.get('id','') for r in resources}
+    refs={r['resourceType']+'/'+r['id']:r for r in resources}
     if len(refs)!=len(resources):errors.append('Duplicate resource identity')
     for i,r in enumerate(resources):
         typ=r.get('resourceType');schema=json.loads(json.dumps(BASE))
@@ -34,7 +35,7 @@ def validate_bundle(bundle):
         schema['required']+=REQUIRED[typ]
         for e in Draft202012Validator(schema).iter_errors(r):errors.append(f'entry {i}: {e.message}')
         for field in ['subject','encounter']:
-            if field in r and (not isinstance(r[field],dict) or r[field].get('reference') not in refs):errors.append(f'entry {i}: unresolved {field} reference')
+            if field in r and (not isinstance(r[field],dict) or not isinstance(r[field].get('reference'),str) or r[field]['reference'] not in refs):errors.append(f'entry {i}: unresolved {field} reference')
             elif field in r and not r[field]['reference'].startswith('Patient/' if field=='subject' else 'Encounter/'):
                 errors.append(f'entry {i}: {field} reference has the wrong resource type')
         if typ=='Encounter':
@@ -42,12 +43,30 @@ def validate_bundle(bundle):
             if not isinstance(r.get('class'),dict) or not isinstance(r['class'].get('code'),str):errors.append(f'entry {i}: Encounter class requires a coded object')
         if typ=='Observation':
             if r.get('status') not in ['registered','preliminary','final','amended','corrected','cancelled','entered-in-error','unknown']:errors.append(f'entry {i}: invalid Observation status')
+            link=r.get('encounter')
+            if isinstance(link,dict) and isinstance(link.get('reference'),str):
+                visit=refs.get(link['reference'],{})
+                subject,person=r.get('subject'),visit.get('subject')
+                if isinstance(subject,dict) and isinstance(person,dict) and subject.get('reference')!=person.get('reference'):
+                    errors.append(f'entry {i}: Observation and Encounter subjects differ')
+            if 'effectiveDateTime' in r:
+                ts=r['effectiveDateTime']
+                try:
+                    if not isinstance(ts,str) or not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))',ts):
+                        raise ValueError
+                    datetime.fromisoformat(ts)
+                except ValueError:
+                    errors.append(f'entry {i}: expected a complete timestamp with offset')
             code=r.get('code')
             if not isinstance(code,dict) or not (isinstance(code.get('text'),str) or (isinstance(code.get('coding'),list) and code['coding'] and all(isinstance(c,dict) and isinstance(c.get('system'),str) and isinstance(c.get('code'),str) for c in code['coding']))):errors.append(f'entry {i}: Observation code must contain text or typed coding')
             if 'valueBoolean' in r and not isinstance(r['valueBoolean'],bool):errors.append(f'entry {i}: valueBoolean must be boolean')
             if 'valueQuantity' in r:
                 q=r['valueQuantity']
-                if not isinstance(q,dict) or isinstance(q.get('value'),bool) or not isinstance(q.get('value'),(int,float)) or not math.isfinite(q['value']) or not isinstance(q.get('system'),str) or not isinstance(q.get('code'),str):errors.append(f'entry {i}: valueQuantity requires finite numeric value and coded units')
+                if not isinstance(q,dict) or isinstance(q.get('value'),bool) or not isinstance(q.get('value'),(int,float)) or (isinstance(q['value'],float) and not math.isfinite(q['value'])) or not isinstance(q.get('system'),str) or not isinstance(q.get('code'),str):errors.append(f'entry {i}: valueQuantity requires finite numeric value and coded units')
+                elif (q['system'],q['code'])!=('http://unitsofmeasure.org','Cel') or not isinstance(code,dict) or not isinstance(code.get('coding'),list) or not any(
+                    isinstance(c,dict) and (c.get('system'),c.get('code'))==('http://loinc.org','8310-5') for c in code['coding']
+                ):
+                    errors.append(f'entry {i}: unsupported quantity coding or units')
             values=[k for k in r if k.startswith('value')]
             if len(values)>1 or (values and 'dataAbsentReason' in r):errors.append(f'entry {i}: mutually exclusive observation values/dataAbsentReason')
         if typ=='MeasureReport':

@@ -4,7 +4,7 @@
 
 [![Verify CareMetrics](https://github.com/emileymynhier1/caremetrics-healthcare-intelligence/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/emileymynhier1/caremetrics-healthcare-intelligence/actions/workflows/verify.yml)
 
-An open-source healthcare intelligence platform exploring hospital quality, patient experience, clinical performance benchmarking, and data governance through publicly available CMS datasets.
+CareMetrics is an independent open-source exploration of healthcare data, clinical quality measurement, healthcare information systems and responsible software engineering. Follow a hospital result from the dashboard back to its original CMS record, then inspect what the comparison can support.
 
 [Launch the interactive demo](https://emileymynhier1.github.io/caremetrics-healthcare-intelligence/) · [Five-minute walkthrough](DEMO_GUIDE.md) · [Clinical brief](case-study/executive-brief.pdf) · [Source and methods](METHODOLOGY.md)
 
@@ -66,9 +66,13 @@ npm run dev:public
 
 Open http://127.0.0.1:5174. `npm run build:public` produces the static site. Set `GITHUB_PAGES=true` when building for the repository Pages path.
 
+## Reproduce the analysis
+
+[Maintainer handbook](MAINTAINER.md) · [Verification and limitations](HARDENING.md) · [SQL questions and results](sql/library/README.md) · [Power BI report kit](bi/README.md)
+
 ## Run the full local application
 
-Start in the repository root with Python 3.12 and Node 22. Acquisition requires internet access and approximately 1 GB of free space including the database. Raw files, databases, dependencies and secrets are excluded from Git. CMS can retire source URLs; `--refresh` intentionally adopts a new source release and requires review.
+Start in the repository root with Python 3.12 and Node 22. Acquisition requires internet access and approximately 1 GB of free space including the database. Raw files, databases, dependencies and secrets are excluded from Git. CMS can retire source URLs; `--refresh` stages a separate candidate for review without replacing the pinned inputs.
 
 ```sh
 python3.12 -m venv .venv
@@ -89,6 +93,8 @@ python -m scripts.verify_sql_library
 python -m scripts.build_operational_case
 python -m scripts.build_interop_evidence
 python -m scripts.verify_artifacts
+python scripts/verify_release_data.py
+python bi/build_import.py --check
 cd frontend
 npm run build
 npm run build:public
@@ -99,7 +105,7 @@ npx playwright test -c playwright.public.config.ts
 
 Public browser tests require `npm run dev:public`. Full local browser tests use `npm run e2e` with the API and normal Vite server running. [Engineering verification](ENGINEERING_VERIFICATION.md) records executed checks and remaining environment limitations; [GitHub Actions](https://github.com/emileymynhier1/caremetrics-healthcare-intelligence/actions) records remote runs.
 
-The [Excel workbook](bi/caremetrics-analysis.xlsx) contains seven sheets, native formulas/tables/charts, source links and a validated review register. [Power BI materials](bi/README.md) provide a star schema, DAX, Power Query, filter-context rules and SQL reconciliation. No Power BI Desktop execution or PBIX artifact is claimed. Rebuilding office files uses the separately supplied [artifact-authoring runtime](scripts/artifacts/README.md).
+The [Excel workbook](bi/caremetrics-analysis.xlsx) contains seven sheets, native formulas/tables/charts, source links and a validated review register. [The Power BI kit](bi/README.md) includes a model script, ten typed imports, 26 measures, a five-page design and Windows acceptance checks. Native Desktop execution remains unverified.
 
 ## Project boundaries and contribution
 

@@ -1,5 +1,6 @@
 """Transparent descriptive analytics. No clinical risk adjustment or causal inference."""
 import math, statistics
+from collections import Counter
 from sqlalchemy import text
 from backend.db import engine
 
@@ -21,32 +22,44 @@ def percentile(value,values,direction):
     p=100*(below+.5*ties)/len(v)
     return 100-p if direction=='lower' else p
 
+def midranks(values):
+    """Calculate the higher-is-favorable rank once per distinct numeric value."""
+    counts = Counter(x for x in values if x is not None)
+    total, below, ranks = sum(counts.values()), 0, {}
+    for value, ties in sorted(counts.items()):
+        ranks[value] = 100 * (below + .5 * ties) / total
+        below += ties
+    return ranks
+
 def performance(ccn=None,state=None,category=None,measure_id=None,period_id=None,system=None,limit=1000,offset=0):
     filters=[];params={'limit':limit,'offset':offset}
     for key,value in [('ccn',ccn),('state',state),('category',category),('measure_id',measure_id),('period_id',period_id),('system',system)]:
         if value:filters.append(key+'=:'+key);params[key]=value
     where=' WHERE '+' AND '.join(filters) if filters else ''
     total=one('SELECT COUNT(*) AS n FROM analytics_performance'+where,params)['n']
-    data=rows('SELECT * FROM analytics_performance'+where+' ORDER BY hospital_name,category,measure_id,period_id LIMIT :limit OFFSET :offset',params)
+    data=rows('SELECT * FROM analytics_performance'+where+' ORDER BY hospital_name,category,measure_id,period_id,ccn,id LIMIT :limit OFFSET :offset',params)
     for r in data:r.pop('payload',None)
     return {'total':total,'rows':data}
 
 def comparison(mid,pid=None,state='CA',system=None,ccns=None):
     if pid is None:
-        found=rows('SELECT period_id FROM analytics_performance WHERE measure_id=:m ORDER BY end_date DESC,period_id DESC LIMIT 1',{'m':mid})
+        found=rows('SELECT period_id FROM analytics_performance WHERE measure_id=:m ORDER BY end_date DESC NULLS LAST,period_id DESC LIMIT 1',{'m':mid})
         if not found:return {'rows':[],'statistics':describe([]),'official':[],'period_id':None}
         pid=found[0]['period_id']
     p={'m':mid,'p':pid};where=' WHERE measure_id=:m AND period_id=:p'
     if state:where+=' AND state=:s';p['s']=state
     if system:where+=' AND system=:system';p['system']=system
-    data=rows('SELECT ccn,hospital_name,state,system,value,value_status,footnote,comparison,unit,direction,hospital_type FROM analytics_performance'+where+' ORDER BY hospital_name',p)
+    data=rows('SELECT ccn,hospital_name,state,system,value,value_status,footnote,comparison,unit,direction,hospital_type FROM analytics_performance'+where+' ORDER BY hospital_name,ccn',p)
     if ccns:data=[r for r in data if r['ccn'] in ccns]
     values=[r['value'] for r in data];stats=describe(values)
+    ranks=midranks(values)
     for r in data:
-        r['gap']=gap(r['value'],stats['mean'],r['direction']);r['percentile']=percentile(r['value'],values,r['direction'])
+        r['gap']=gap(r['value'],stats['mean'],r['direction'])
+        rank=ranks.get(r['value'])
+        r['percentile']=100-rank if rank is not None and r['direction']=='lower' else rank
         r['outlier']=bool(r['value'] is not None and stats['n']>=20 and stats['stddev'] and abs(r['value']-stats['mean'])>3*stats['stddev'])
     official=rows('SELECT b.*,s.landing_page FROM fact_benchmark b JOIN source_snapshot s ON s.snapshot_id=b.snapshot_id WHERE measure_id=:m AND period_id=:p AND geography IN (:s,\'US\') AND s.retrieved_at=(SELECT MAX(s2.retrieved_at) FROM source_snapshot s2 WHERE s2.dataset_id=s.dataset_id)',{**p,'s':state or 'US'})
-    return {'measure_id':mid,'period_id':pid,'rows':data,'statistics':stats,'official':official,'method':'Unweighted mean of numeric facility values in selected cohort, including the selected facility. Exact measure and reporting period. Not a CMS benchmark.','percentile_method':'Midrank empirical percentile; 100 is favorable. Descriptive, not a clinical ranking or significance test.'}
+    return {'measure_id':mid,'period_id':pid,'rows':data,'statistics':stats,'official':official,'method':'Unweighted mean of numeric facility values in selected cohort, including the selected facility only if eligible and numeric. Exact measure and reporting period. Not a CMS benchmark.','percentile_method':'Midrank empirical percentile; 100 is favorable. Descriptive, not a clinical ranking or significance test.'}
 
 def history(ccn,mid):
     data=rows('''WITH ranked AS (

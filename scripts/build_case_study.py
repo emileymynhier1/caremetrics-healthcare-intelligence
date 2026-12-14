@@ -32,7 +32,7 @@ def main():
     payload={'counts':counts,'evidence':evidence,'coverage':coverage,'facts':facts,'sources':manifests,'measures':rows('SELECT * FROM dim_measure ORDER BY category,measure_id'),'quality':rows('SELECT rule,severity,COUNT(*) count FROM fact_data_quality GROUP BY rule,severity')}
     payload['measures']=[catalog_entry(m) for m in payload['measures']]
     (out/'evidence.json').write_text(json.dumps(payload,indent=2));csvfile(out/'benchmark-evidence.csv',evidence);csvfile(out/'facility-performance.csv',facts)
-    for name,q in {'dim_hospital':"SELECT * FROM current_hospital WHERE state='CA'",'dim_measure':'SELECT * FROM dim_measure','dim_reporting_period':'SELECT * FROM dim_reporting_period','fact_hospital_performance':"SELECT f.* FROM current_performance f JOIN dim_hospital h ON f.ccn=h.ccn WHERE h.state='CA'",'fact_benchmark':"SELECT * FROM fact_benchmark WHERE geography IN ('CA','US')",'source_snapshot':'SELECT * FROM source_snapshot'}.items():
+    for name,q in {'dim_hospital':"SELECT * FROM current_hospital WHERE state='CA'",'dim_measure':'SELECT * FROM dim_measure','dim_reporting_period':'SELECT * FROM dim_reporting_period','fact_hospital_performance':"SELECT f.* FROM current_performance f JOIN current_hospital h ON f.ccn=h.ccn WHERE h.state='CA'",'fact_benchmark':"SELECT * FROM fact_benchmark WHERE geography IN ('CA','US')",'source_snapshot':'SELECT * FROM source_snapshot'}.items():
         data=rows(q)
         for r in data:r.pop('payload',None)
         csvfile(bi/'data'/(name+'.csv'),data)
@@ -44,6 +44,6 @@ def main():
         ax.legend(loc='lower right',bbox_to_anchor=(1,1.01),borderaxespad=0,frameon=False,fontsize=9);fig.tight_layout();fig.savefig(out/(m+'.png'),dpi=180,bbox_inches='tight');plt.close(fig)
     from scripts.build_clinical_reports import main as build_reports
     build_reports()
-    for k in ['executive','benchmark','experience','quality','initiative']:(ROOT/'reports'/(k+'-sample.pdf')).write_bytes(pdf_report(k,'050133'))
+    for k in ['executive','benchmark','experience','quality','initiative']:(ROOT/'reports'/(k+'-sample.pdf')).write_bytes(pdf_report(k,'050133',public_sample=True))
     print(json.dumps(counts,indent=2));print('Case study and star extracts written')
 if __name__=='__main__':main()

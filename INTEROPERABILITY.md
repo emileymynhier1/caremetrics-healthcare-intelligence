@@ -70,3 +70,9 @@ To demonstrate the failure path, remove the Observation subject or replace its r
 ## Standards and terminology
 
 The tiny fixture references [LOINC 8310-5](https://loinc.org/8310-5/) and [UCUM](https://ucum.org/ucum). It does not redistribute a full terminology database. LOINC and UCUM are licensed works, not public-domain datasets. See the [LOINC license](https://loinc.org/license/), [UCUM license](https://ucum.org/license), and [third-party notices](THIRD_PARTY_NOTICES.md). SNOMED CT and CPT content is not bundled. Review the relevant version, rights and implementation rules before adding or distributing terminology.
+
+## Validation boundary in the hardening pass
+
+The local fixture runner checks field positions, the synthetic namespace, receiver, test processing ID, order and single-result identifiers. Both timestamps require seconds and a numeric offset. The generated Observation ID must fit the resource ID limit including its suffix. Quantity mapping supports the supplied LOINC temperature and Celsius pair only. The structural checker rejects malformed local links and conflicting subjects. An identical message is idempotent. A different payload with the same control ID records a separate exception. The conflicting example first processes the valid fixture to establish a baseline, even on a fresh store.
+
+This demonstration only accepts a subset of [R4 data types](https://hl7.org/fhir/R4/datatypes.html) and [Observation](https://hl7.org/fhir/R4/observation.html). It has no message transport, clinical acknowledgment, terminology server, patient matching service or production interface engine. The public version displays recorded fixture results.

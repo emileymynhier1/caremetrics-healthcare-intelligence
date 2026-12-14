@@ -1,5 +1,7 @@
 # CareMetrics 2.0 · Release review
 
+For the current candidate see [the hardening results](HARDENING.md) and [maintenance guide](MAINTAINER.md). The original release record follows.
+
 [Open the demonstration](https://emileymynhier1.github.io/caremetrics-healthcare-intelligence/) · [View release notes and downloads](https://github.com/emileymynhier1/caremetrics-healthcare-intelligence/releases/latest) · [Check the release workflow](https://github.com/emileymynhier1/caremetrics-healthcare-intelligence/actions/workflows/verify.yml)
 
 ## What changed

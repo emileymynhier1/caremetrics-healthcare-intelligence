@@ -36,7 +36,7 @@ FIXTURES={'valid':VALID,'invalid_unit':VALID.replace('Cel^degree Celsius^UCUM','
 
 
 def _synthetic(value):
-    if not re.fullmatch(r'synthetic-[A-Za-z0-9.-]+',value):raise ValueError('Only explicit synthetic identifiers are supported')
+    if len(value)>64 or not re.fullmatch(r'synthetic-[A-Za-z0-9.-]+',value):raise ValueError('Only explicit synthetic identifiers are supported')
     return value
 
 
@@ -48,15 +48,23 @@ def transform(raw):
     def get(s,n):return s[n] if len(s)>n else ''
     if get(msh,1)!='^~\\&' or get(msh,8)!='ORU^R01' or get(msh,11)!='2.5.1':raise ValueError('Only the documented ORU^R01 v2.5.1 delimiters/version are supported')
     if get(msh,2)!='CAREMetrics' or get(msh,3)!='SYNTHETIC' or get(msh,10)!='T':raise ValueError('Synthetic test sender and processing ID required')
+    if msh[4:6]!=['DEMO','SYNTHETIC'] or get(obr,4)!='SYNTHETIC^Synthetic observation request^L':
+        raise ValueError('Synthetic receiver and order required')
+    if get(obr,1)!='1' or get(obx,1)!='1':raise ValueError('Only the first order and result are supported')
     control=_synthetic(get(msh,9))
     ident=get(pid,3).split('^')
-    if len(ident)!=5 or ident[3:]!=['CAREMetrics-SYNTHETIC','MR']:raise ValueError('Synthetic identifier namespace required')
+    if len(ident)!=5 or any(ident[1:3]) or ident[3:]!=['CAREMetrics-SYNTHETIC','MR']:raise ValueError('Synthetic identifier namespace required')
     patient=_synthetic(ident[0]);encounter=_synthetic(get(pv1,19))
-    for seg,allowed in [(pid,{3}),(pv1,{2,19}),(obr,{1,4}),(obx,{1,2,3,5,6,11,14})]:
+    for seg,allowed in [(msh,{1,2,3,4,5,6,8,9,10,11}),(pid,{3}),(pv1,{2,19}),(obr,{1,4}),(obx,{1,2,3,5,6,11,14})]:
         if any(value and i not in allowed for i,value in enumerate(seg) if i):raise ValueError(f'Unsupported populated field in {seg[0]}; use the supplied synthetic subset')
     if get(pv1,2)!='I':raise ValueError('Only synthetic inpatient encounter class I is mapped')
     if get(obx,2)!='NM' or get(obx,11)!='F':raise ValueError('Only numeric final observations are supported')
     if get(obx,3)!='8310-5^Body temperature^LN' or get(obx,6)!='Cel^degree Celsius^UCUM':raise ValueError('Unsupported LOINC/UCUM pairing; no unit conversion or terminology guessing')
+    if not re.fullmatch(r'[+-]?[0-9]+(?:\.[0-9]+)?',get(obx,5)):
+        raise ValueError('Expected a decimal observation')
+    for ts in (get(msh,6), get(obx,14)):
+        if not re.fullmatch(r'[0-9]{14}[+-](?:(?:0[0-9]|1[0-3])[0-5][0-9]|1400)',ts):
+            raise ValueError('Expected a timestamp with seconds and a numeric time zone')
     value=float(get(obx,5))
     if not math.isfinite(value):raise ValueError('Observation value must be finite')
     stamp=datetime.strptime(get(obx,14),'%Y%m%d%H%M%S%z').isoformat()
@@ -91,6 +99,7 @@ def process_message(raw, db_path=DATABASE):
         connection.execute('PRAGMA foreign_keys=ON');connection.executescript(SCHEMA)
         try:
             control,bundle=transform(raw)
+            connection.execute('BEGIN IMMEDIATE')
             existing=connection.execute('SELECT sha256 FROM demo_message WHERE control_id=?',(control,)).fetchone()
             if existing and existing[0]!=digest:raise ValueError('Conflicting replay: message control identifier already has different content')
             replay=bool(existing)

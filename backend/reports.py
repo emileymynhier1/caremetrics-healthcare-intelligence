@@ -1,5 +1,5 @@
 """Reproducible PDF and tabular reporting from the same analytics layer as the API."""
-import csv,io,json
+import csv,io,json,re
 from datetime import datetime,timezone
 from xml.sax.saxutils import escape
 from reportlab.lib import colors
@@ -30,16 +30,15 @@ def chart(values,labels,title):
         else:d.add(String(145,y,'Not available',fontSize=9,fillColor=GRAY))
     return d
 
-def pdf_report(kind,ccn):
+def pdf_report(kind,ccn,*,public_sample=False):
     s=styles();buf=io.BytesIO();doc=SimpleDocTemplate(buf,pagesize=(612,792),rightMargin=42,leftMargin=42,topMargin=45,bottomMargin=56)
-    hospitals=rows('SELECT * FROM dim_hospital WHERE ccn=:c',{'c':ccn});h=hospitals[0] if hospitals else {'name':'No matching facility','ccn':ccn}
+    hospitals=rows('SELECT * FROM current_hospital WHERE ccn=:c',{'c':ccn});h=hospitals[0] if hospitals else {'name':'No matching facility','ccn':ccn}
     data=performance(ccn=ccn)['rows'];titles={'executive':'Executive quality review','benchmark':'Hospital benchmarking','experience':'Patient experience review','quality':'Data quality assessment','initiative':'Quality improvement review'}
     scope='All ingested facilities | Dataset-wide validation' if kind=='quality' else text(h['name'])+' | CCN '+text(ccn)
-    story=[Paragraph('CAREMetrics / PERFORMANCE INTELLIGENCE',s['SmallCM']),Spacer(1,10),Paragraph(titles[kind],s['TitleCM']),Paragraph(scope,s['HeadingCM']),Paragraph('Generated '+datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC'),s['SmallCM'])]
+    story=[Paragraph('CareMetrics / PERFORMANCE INTELLIGENCE',s['SmallCM']),Spacer(1,10),Paragraph(titles[kind],s['TitleCM']),Paragraph(scope,s['HeadingCM']),Paragraph('Generated '+datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC'),s['SmallCM'])]
     def heading(v):story.append(Paragraph(v,s['HeadingCM']))
     def para(v):story.append(Paragraph(v,s['BodyCM']))
     heading('Executive summary')
-    numeric=sum(r['value'] is not None for r in data)
     if kind=='quality':
         counts=rows('SELECT rule,severity,COUNT(*) n FROM fact_data_quality GROUP BY rule,severity ORDER BY severity,rule')
         para('This review separates expected CMS non-reporting from validation failures. Suppression and unavailable values remain null. Error-level rows are quarantined and excluded from analytics; acknowledging an issue does not alter source data.')
@@ -49,7 +48,7 @@ def pdf_report(kind,ccn):
         story.append(table(['CCN','Measure','Rule','CSV row'],[[r[k] for k in ['ccn','measure_id','rule','source_row']] for r in q],[70,180,180,98],s))
         para('Use the governance record viewer to inspect the original payload, source hash and resolution status. Facility reference mismatches require identity reconciliation before inclusion; do not infer that the hospital reported incorrect clinical data.')
     elif kind=='initiative':
-        ini=rows('SELECT * FROM quality_initiative WHERE ccn=:c ORDER BY created_at',{'c':ccn})
+        ini=[] if public_sample else rows('SELECT * FROM quality_initiative WHERE ccn=:c ORDER BY created_at',{'c':ccn})
         para(f'{len(ini)} locally recorded demonstration initiatives for this facility. Targets are proposed; no patient outcome improvement or intervention effect is established.')
         for x in ini:
             heading(text(x['title']));para(f"Measure {text(x['measure_id'])}; baseline {fmt(x['baseline'])}; target {fmt(x['target'])}; role {text(x['owner_role'])}; status {text(x['status'])}.");para(text(x['hypothesis']))
@@ -59,17 +58,25 @@ def pdf_report(kind,ccn):
         if not ini:para('Create an initiative from a numeric published baseline in the workbench. Record a hypothesis, demonstration owner, actions and a PDSA cycle before using this report for a committee discussion.')
     else:
         selected=[r for r in data if kind!='experience' or r['category']=='Patient experience']
-        para(f'{numeric} of {len(data)} supported facility measure rows have numeric results. Coverage describes the configured analytic measure set, not CMS reporting compliance. Each comparison below uses the same measure and exact reporting period.')
+        numeric=sum(r['value'] is not None for r in selected)
+        para(f'{numeric} of {len(selected)} supported facility measure rows have numeric results. Coverage describes the configured analytic measure set, not CMS reporting compliance. Each comparison below uses the same measure and exact reporting period.')
         featured=next((r for r in selected if r['measure_id']==('H_HSP_RATING_9_10' if kind=='experience' else 'READM_30_HF')),selected[0] if selected else None)
         if featured:
             cmp=comparison(featured['measure_id'],featured['period_id']);nat=next((r['value'] for r in cmp['official'] if r['geography']=='US'),None)
             heading(text(featured['measure_name']));story.append(chart([featured['value'],cmp['statistics']['mean'],nat],['Selected hospital','CA facility mean','Official CMS national'],f"{featured['unit']} | {featured['period_label']}"));para(f"CA mean includes {cmp['statistics']['n']} numeric facilities and is independently calculated without volume weights. It is not an official state rate. Lower is favorable." if featured['direction']=='lower' else f"CA mean includes {cmp['statistics']['n']} numeric facilities and is independently calculated without volume weights. Higher is favorable.")
         heading('Measure findings')
+        references=rows("""
+            SELECT b.measure_id,b.period_id,b.value
+            FROM fact_benchmark b JOIN source_snapshot s ON b.snapshot_id=s.snapshot_id
+            WHERE b.geography='US' AND s.retrieved_at=(
+                SELECT MAX(v.retrieved_at) FROM source_snapshot v WHERE v.dataset_id=s.dataset_id
+            )""")
+        national={(r['measure_id'],r['period_id']):r['value'] for r in references}
         report_rows=[]
         for r in selected:
-            nat=rows('SELECT b.value FROM fact_benchmark b JOIN source_snapshot s ON b.snapshot_id=s.snapshot_id WHERE measure_id=:m AND period_id=:p AND geography=\'US\' ORDER BY s.retrieved_at DESC LIMIT 1',{'m':r['measure_id'],'p':r['period_id']})
-            ref=nat[0]['value'] if nat else None
-            report_rows.append([r['measure_name'],fmt(r['value'])+' '+r['unit'],fmt(ref),r['period_label']])
+            ref=national.get((r['measure_id'],r['period_id']))
+            hospital_value=fmt(r['value'])+(' '+r['unit'] if r['value'] is not None else '')
+            report_rows.append([r['measure_name']+' ('+r['measure_id']+')',hospital_value,fmt(ref),r['period_label']])
         story.append(table(['CMS measure','Hospital','CMS US','Reporting period'],report_rows,[208,75,65,180],s))
         heading('Definitions and source qualifications')
         para('Measure titles use CMS published names. Percentages are source-reported rates or response percentages. SIR and ERR are ratios, not percentages. Program scores apply to fiscal years with differing component observation periods. No patient-level rates or risk adjustments are recomputed.')
@@ -87,7 +94,7 @@ def pdf_report(kind,ccn):
     para(DISCLAIMER);doc.build(story,onFirstPage=footer,onLaterPages=footer);return buf.getvalue()
 
 def safe_csv(value):
-    if isinstance(value,str) and value.startswith(('=','+','-','@','\t','\r')):return "'"+value
+    if isinstance(value,str) and re.match(r'^[\t\r\n]|^[\s\ufeff]*[=+@＝＋＠－-]',value):return "'"+value
     return value
 
 def export_data(format,ccn=None,state='CA',measure_id=None):

@@ -1,0 +1,7 @@
+{
+  "name": "CareMetrics",
+  "dataColors": ["#096E72", "#315B78", "#A45223", "#5A6478", "#6B558C", "#47674F"],
+  "background": "#FFFFFF",
+  "foreground": "#153649",
+  "tableAccent": "#096E72"
+}

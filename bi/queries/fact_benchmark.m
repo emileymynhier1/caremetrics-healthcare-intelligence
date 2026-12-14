@@ -1,0 +1,1 @@
+LoadCsv("fact_benchmark.csv", {{"id", type text}, {"measure_id", type text}, {"period_id", type text}, {"geography", type text}, {"value", type number}, {"raw_value", type text}, {"method", type text}, {"snapshot_id", type text}, {"footnote", type text}, {"source_row", Int64.Type}}, 66)

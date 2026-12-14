@@ -1,0 +1,1 @@
+LoadCsv("source_snapshot.csv", {{"snapshot_id", type text}, {"dataset_id", type text}, {"title", type text}, {"url", type text}, {"landing_page", type text}, {"retrieved_at", type text}, {"released", type date}, {"sha256", type text}, {"rows", Int64.Type}, {"columns_json", type text}, {"path", type text}}, 21)

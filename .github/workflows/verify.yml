@@ -23,6 +23,7 @@ jobs:
         working-directory: frontend
       - run: python -m etl.download && python -m etl.pipeline
       - run: python scripts/verify.py
+      - run: python bi/build_import.py --check && python scripts/verify_release_data.py
       - run: python scripts/verify_sql_library.py && python scripts/verify_artifacts.py
       - run: npx playwright install --with-deps chromium
         working-directory: frontend
@@ -49,7 +50,12 @@ jobs:
         with:
           name: verification-evidence
           path: |
-            reports
+            reports/reconciliation.json
+            reports/sql-library-verification.json
+            reports/artifact-verification.json
+            reports/document-links.json
+            reports/secret-scan.json
+            work/checks
             screenshots
   postgres-dbt:
     runs-on: ubuntu-latest

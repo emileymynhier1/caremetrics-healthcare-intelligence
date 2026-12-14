@@ -1,0 +1,318 @@
+{
+  "hosted": {
+    "browser": "160.0.8195.19",
+    "cold": [
+      {
+        "width": 1440,
+        "ready_ms": 1357,
+        "fcp": 516,
+        "bytes": 1041402,
+        "local": 0,
+        "session": 0,
+        "enter_ms": 121,
+        "requests": 11,
+        "repeats": []
+      },
+      {
+        "width": 1024,
+        "ready_ms": 910,
+        "fcp": 128,
+        "bytes": 1041402,
+        "local": 0,
+        "session": 0,
+        "enter_ms": 74,
+        "requests": 11,
+        "repeats": []
+      },
+      {
+        "width": 768,
+        "ready_ms": 905,
+        "fcp": 120,
+        "bytes": 1041402,
+        "local": 0,
+        "session": 0,
+        "enter_ms": 77,
+        "requests": 11,
+        "repeats": []
+      },
+      {
+        "width": 390,
+        "ready_ms": 907,
+        "fcp": 124,
+        "bytes": 1041402,
+        "local": 0,
+        "session": 0,
+        "enter_ms": 83,
+        "requests": 11,
+        "repeats": []
+      },
+      {
+        "width": 320,
+        "ready_ms": 917,
+        "fcp": 128,
+        "bytes": 1041402,
+        "local": 0,
+        "session": 0,
+        "enter_ms": 80,
+        "requests": 11,
+        "repeats": []
+      }
+    ],
+    "checks": {
+      "nativeTypeahead": "050039",
+      "searchFields": 1,
+      "switch_ms": 18,
+      "periodAfterEmptyCardClick": "",
+      "refresh": "050133",
+      "loading": true,
+      "retry": true
+    },
+    "errors": [],
+    "failed": [],
+    "writes": [],
+    "views": 50,
+    "overflows": 0,
+    "route_names": [
+      "landing",
+      "overview",
+      "clinical",
+      "experience",
+      "benchmark",
+      "governance",
+      "improvement",
+      "reports",
+      "operations",
+      "interoperability"
+    ]
+  },
+  "candidate": {
+    "browser": "160.0.8195.19",
+    "cold": [
+      {
+        "width": 1440,
+        "ready_ms": 867,
+        "fcp": 72,
+        "bytes": 968543,
+        "local": 0,
+        "session": 0,
+        "enter_ms": 120,
+        "requests": 11,
+        "repeats": []
+      },
+      {
+        "width": 1024,
+        "ready_ms": 827,
+        "fcp": 40,
+        "bytes": 968543,
+        "local": 0,
+        "session": 0,
+        "enter_ms": 71,
+        "requests": 11,
+        "repeats": []
+      },
+      {
+        "width": 768,
+        "ready_ms": 851,
+        "fcp": 60,
+        "bytes": 968543,
+        "local": 0,
+        "session": 0,
+        "enter_ms": 100,
+        "requests": 11,
+        "repeats": []
+      },
+      {
+        "width": 390,
+        "ready_ms": 822,
+        "fcp": 36,
+        "bytes": 968543,
+        "local": 0,
+        "session": 0,
+        "enter_ms": 65,
+        "requests": 11,
+        "repeats": []
+      },
+      {
+        "width": 320,
+        "ready_ms": 826,
+        "fcp": 40,
+        "bytes": 968543,
+        "local": 0,
+        "session": 0,
+        "enter_ms": 62,
+        "requests": 11,
+        "repeats": []
+      }
+    ],
+    "checks": {
+      "nativeTypeahead": "050039",
+      "searchFields": 1,
+      "switch_ms": 20,
+      "periodAfterEmptyCardClick": "FY2026",
+      "refresh": "050133",
+      "loading": true,
+      "retry": true
+    },
+    "errors": [],
+    "failed": [],
+    "writes": [],
+    "views": 50,
+    "overflows": 0,
+    "route_names": [
+      "landing",
+      "overview",
+      "clinical",
+      "experience",
+      "benchmark",
+      "governance",
+      "improvement",
+      "reports",
+      "operations",
+      "interoperability"
+    ]
+  },
+  "playwright-results": {
+    "stats": {
+      "startTime": "2026-12-14T01:52:23.364Z",
+      "duration": 14562.382000000001,
+      "expected": 8,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "specs": [
+      {
+        "name": "executive metrics trace to a source record and filters work",
+        "passed": true
+      },
+      {
+        "name": "clinical benchmarking uses comparable periods",
+        "passed": true
+      },
+      {
+        "name": "governance record exposes failed rule and original fields",
+        "passed": true
+      },
+      {
+        "name": "synthetic interoperability success and failure paths",
+        "passed": true
+      },
+      {
+        "name": "report downloads and executive role restriction",
+        "passed": true
+      },
+      {
+        "name": "mobile navigation and page width remain usable",
+        "passed": true
+      },
+      {
+        "name": "quality improvement persists a proposed PDSA workflow",
+        "passed": true
+      },
+      {
+        "name": "administration and hospital benchmarking navigation work",
+        "passed": true
+      }
+    ]
+  },
+  "public-playwright-results": {
+    "stats": {
+      "startTime": "2026-12-14T01:52:38.792Z",
+      "duration": 14549.614,
+      "expected": 12,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "specs": [
+      {
+        "name": "landing shows verified scope and opens a read-only workspace",
+        "passed": true
+      },
+      {
+        "name": "clinical comparisons reconcile and disputed profile filters are disclosed",
+        "passed": true
+      },
+      {
+        "name": "patient experience exposes adjustment and a missing period never becomes zero",
+        "passed": true
+      },
+      {
+        "name": "governance investigates original source fields and directory discrepancies",
+        "passed": true
+      },
+      {
+        "name": "all nine guide steps are directly accessible and proposal remains session-only",
+        "passed": true
+      },
+      {
+        "name": "report links and hospital CSV download work",
+        "passed": true
+      },
+      {
+        "name": "mobile layout and keyboard controls remain usable",
+        "passed": true
+      },
+      {
+        "name": "corrupted snapshot fails closed with a retry state",
+        "passed": true
+      },
+      {
+        "name": "synthetic operational scenario preserves denominators and rejects invalid rows",
+        "passed": true
+      },
+      {
+        "name": "interoperability fixture selection exposes successful and rejected recorded runs",
+        "passed": true
+      },
+      {
+        "name": "browser history keeps clinical and experience selections valid",
+        "passed": true
+      },
+      {
+        "name": "keyboard hospital selection and empty results retain an explicit period",
+        "passed": true
+      }
+    ]
+  },
+  "pytest": {
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "100",
+    "time": "2.671"
+  },
+  "vitest": "Tests  15 passed (15)",
+  "advisories": {
+    "npm": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "requirements.txt": {
+      "pins": 48,
+      "skipped": 0,
+      "advisories": 0
+    },
+    "requirements-dbt-lock.txt": {
+      "pins": 44,
+      "skipped": 0,
+      "advisories": 0
+    }
+  },
+  "dbt": [
+    "PASS=12 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=12",
+    "PASS=12 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=12"
+  ],
+  "public_json_equal": {
+    "interoperability.json": true,
+    "performance.json": true,
+    "issues.json": true,
+    "manifest.json": true,
+    "catalog.json": true,
+    "operations.json": true
+  }
+}

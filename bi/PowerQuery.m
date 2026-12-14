@@ -1,20 +1,14 @@
-// Create a text parameter DataFolder, with a trailing slash/backslash.
-// Function query named LoadCsv. All columns stay text until explicitly typed.
-(filename as text) as table =>
+// LoadCsv. DataFolder is a text parameter ending in a directory separator.
+(file as text, schema as list, expectedRows as number) as table =>
 let
-    Bytes = File.Contents(DataFolder & filename),
-    Csv = Csv.Document(Bytes, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
-    AsText = Table.TransformColumnTypes(Headers, List.Transform(Table.ColumnNames(Headers), each {_, type text}))
-in AsText
-
-// Separate query named fact_hospital_performance:
-// let
-//   Raw = LoadCsv("fact_hospital_performance.csv"),
-//   Typed = Table.TransformColumns(Raw, {
-//      {"value", each if _ = null or Text.Trim(_) = "" then null else Number.FromText(_, "en-US"), type nullable number},
-//      {"source_row", each Number.FromText(_, "en-US"), Int64.Type}
-//   })
-// in Typed
-// Apply the same nullable-number conversion to fact_benchmark[value].
-// Keep ccn, all IDs and raw_value as text. Never replace null/error with zero.
+    Input = Csv.Document(File.Contents(DataFolder & file), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    Headers = Table.PromoteHeaders(Input, [PromoteAllScalars=true]),
+    Names = List.Transform(schema, each _{0}),
+    Checked = if Table.ColumnNames(Headers) <> Names then error "Header drift" else Headers,
+    Nullable = Table.ReplaceValue(Checked, "", null, Replacer.ReplaceValue, Names),
+    Typed = Table.TransformColumnTypes(Nullable, schema, "en-US"),
+    Verified = if Table.RowCount(Typed) <> expectedRows then error "Unexpected row count"
+               else if not Table.IsEmpty(Table.SelectRowsWithErrors(Typed)) then error "Check source types"
+               else Typed
+in
+    Verified

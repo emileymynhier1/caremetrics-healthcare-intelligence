@@ -21,6 +21,11 @@ def main():
     assert sum(r['supported_rows'] for r in results['02_missingness.sql']['result'])==15534
     assert all(r['numeric_rows']+r['missing_rows']==r['supported_rows'] for r in results['02_missingness.sql']['result'])
     assert next(r['value'] for r in results['07_official_reference.sql']['result'] if r['geography']=='US')==21.3
+    lineage,=results['05_lineage.sql']['result']
+    assert (lineage['dataset_id'],lineage['source_row'],lineage['value'])==('632h-zaca',4885,22)
+    inventory=results['06_observation_inventory.sql']['result']
+    assert len(inventory)==48 and all(row['prior_period'] is None for row in inventory)
+    assert any('INDEX' in r['detail'] for r in results['08_sqlite_query_plan.sql']['result'])
     (ROOT/'reports/sql-library-verification.json').write_text(json.dumps({'parameters':params,'results':results,'boundary':'SQLite execution on the bundled source snapshot. Query plans are not production performance benchmarks.'},indent=2))
     print('Executed and reconciled',len(results),'SQL examples')
 

@@ -1,0 +1,1 @@
+LoadCsv("dim_measure.csv", {{"measure_id", type text}, {"name", type text}, {"category", type text}, {"unit", type text}, {"direction", type text}, {"definition", type text}, {"methodology_url", type text}, {"minimum", type number}, {"maximum", type number}}, 48)

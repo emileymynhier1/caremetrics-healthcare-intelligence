@@ -1,0 +1,617 @@
+createOrReplace
+
+	expression DataFolder = "C:\CareMetrics\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+	expression LoadCsv =
+		(file as text, schema as list, expectedRows as number) as table =>
+		let
+		    Input = Csv.Document(File.Contents(DataFolder & file), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+		    Headers = Table.PromoteHeaders(Input, [PromoteAllScalars=true]),
+		    Names = List.Transform(schema, each _{0}),
+		    Checked = if Table.ColumnNames(Headers) <> Names then error "Header drift" else Headers,
+		    Nullable = Table.ReplaceValue(Checked, "", null, Replacer.ReplaceValue, Names),
+		    Typed = Table.TransformColumnTypes(Nullable, schema, "en-US"),
+		    Verified = if Table.RowCount(Typed) <> expectedRows then error "Unexpected row count"
+		               else if not Table.IsEmpty(Table.SelectRowsWithErrors(Typed)) then error "Check source types"
+		               else Typed
+		in
+		    Verified
+
+	table dim_hospital
+
+		column 'ccn'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: ccn
+
+		column 'name'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: name
+
+		column 'state'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: state
+
+		column 'city'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: city
+
+		column 'address'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: address
+
+		column 'hospital_type'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: hospital_type
+
+		column 'system'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: system
+
+		column 'system_evidence'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: system_evidence
+
+		column 'overall_rating'
+			dataType: double
+			summarizeBy: none
+			sourceColumn: overall_rating
+
+		column 'ownership'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: ownership
+
+		column 'emergency_services'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: emergency_services
+
+		column 'county'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: county
+
+		column 'birthing_friendly'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: birthing_friendly
+
+		column 'profile_snapshot_id'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: profile_snapshot_id
+
+		column 'profile_source_row'
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: profile_source_row
+
+		partition dim_hospital = m
+			mode: import
+			source =
+				Table.SelectRows(LoadCsv("dim_hospital.csv", {{"ccn", type text}, {"name", type text}, {"state", type text}, {"city", type text}, {"address", type text}, {"hospital_type", type text}, {"system", type text}, {"system_evidence", type text}, {"overall_rating", type number}, {"ownership", type text}, {"emergency_services", type text}, {"county", type text}, {"birthing_friendly", type text}, {"profile_snapshot_id", type text}, {"profile_source_row", Int64.Type}}, 378), each List.Contains({"050002","050006","050007","050008","050009","050013","050014","050017","050022","050024","050025","050026","050028","050030","050036","050038","050039","050040","050042","050043","050045","050047","050054","050055","050056","050057","050058","050060","050063","050067","050069","050070","050071","050072","050073","050075","050076","050077","050078","050082","050084","050089","050090","050091","050093","050099","050100","050101","050102","050103","050104","050107","050108","050110","050112","050113","050115","050116","050118","050121","050122","050124","050126","050127","050128","050129","050131","050132","050133","050135","050136","050137","050138","050139","050140","050145","050149","050150","050152","050158","050159","05015F","050167","050168","050169","050174","050179","050180","050191","050192","050194","050195","050197","050204","05020F","050211","050222","050224","050226","050228","05022F","050230","050231","050232","050234","050235","050236","050238","050239","050242","050243","050245","050248","050254","050257","05025F","050261","050262","050272","050276","050278","050279","05027F","050280","050281","050283","050289","050290","050291","050292","050295","050298","050300","050301","050305","050308","050309","05030F","050313","050315","05031F","050320","050324","050327","050329","050334","050335","050336","050342","050348","050350","050351","050352","050353","050357","050360","050367","050373","050376","050378","050380","050382","050390","050393","050394","050396","05039F","050407","050411","050414","050417","05041F","050424","050425","050426","050438","050441","050444","050454","050455","050457","050464","050468","050471","050481","050485","050488","050492","050496","050498","050503","050506","050510","050512","050515","050516","050517","050523","050526","050528","050534","050537","050541","050543","050546","050549","050551","050557","050561","050567","050570","050573","050580","050581","050586","050588","050590","050597","050599","050603","050604","050608","050609","050624","050625","050633","050636","050641","050663","050668","050674","050677","050678","050684","050686","050689","050690","050696","050697","050701","050704","050708","050709","050710","050714","050717","050723","050726","050735","050736","050737","050738","050739","050740","050744","050745","050746","050747","050748","050755","050758","050760","050761","050763","050764","050765","050766","050767","050769","050770","050771","050772","050775","050776","050777","050778","050779","050780","050782","050783","050784","050854","050855","050856","05114F","05127F","05128F","051300","051301","051302","051303","051304","051305","051306","051307","051308","051309","05130F","051310","051311","051312","051314","051315","051316","051317","051318","051319","051320","051321","051323","051324","051325","051326","051327","051328","051329","051330","051331","051332","051333","051334","051335","051336","051337","051338","051339","053300","053301","053302","053303","053304","053305","053306","053308","053309","053311"}, [ccn]))
+
+	table dim_measure
+
+		column 'measure_id'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: measure_id
+
+		column 'name'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: name
+
+		column 'category'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: category
+
+		column 'unit'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: unit
+
+		column 'direction'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: direction
+
+		column 'definition'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: definition
+
+		column 'methodology_url'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: methodology_url
+
+		column 'minimum'
+			dataType: double
+			summarizeBy: none
+			sourceColumn: minimum
+
+		column 'maximum'
+			dataType: double
+			summarizeBy: none
+			sourceColumn: maximum
+
+		partition dim_measure = m
+			mode: import
+			source =
+				LoadCsv("dim_measure.csv", {{"measure_id", type text}, {"name", type text}, {"category", type text}, {"unit", type text}, {"direction", type text}, {"definition", type text}, {"methodology_url", type text}, {"minimum", type number}, {"maximum", type number}}, 48)
+
+	table dim_reporting_period
+
+		column 'period_id'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: period_id
+
+		column 'start_date'
+			dataType: dateTime
+			summarizeBy: none
+			sourceColumn: start_date
+
+		column 'end_date'
+			dataType: dateTime
+			summarizeBy: none
+			sourceColumn: end_date
+
+		column 'label'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: label
+
+		partition dim_reporting_period = m
+			mode: import
+			source =
+				LoadCsv("dim_reporting_period.csv", {{"period_id", type text}, {"start_date", type date}, {"end_date", type date}, {"label", type text}}, 9)
+
+	table source_snapshot
+
+		column 'snapshot_id'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: snapshot_id
+
+		column 'dataset_id'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: dataset_id
+
+		column 'title'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: title
+
+		column 'url'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: url
+
+		column 'landing_page'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: landing_page
+
+		column 'retrieved_at'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: retrieved_at
+
+		column 'released'
+			dataType: dateTime
+			summarizeBy: none
+			sourceColumn: released
+
+		column 'sha256'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: sha256
+
+		column 'rows'
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: rows
+
+		column 'columns_json'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: columns_json
+
+		column 'path'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: path
+
+		partition source_snapshot = m
+			mode: import
+			source =
+				LoadCsv("source_snapshot.csv", {{"snapshot_id", type text}, {"dataset_id", type text}, {"title", type text}, {"url", type text}, {"landing_page", type text}, {"retrieved_at", type text}, {"released", type date}, {"sha256", type text}, {"rows", Int64.Type}, {"columns_json", type text}, {"path", type text}}, 21)
+
+	table fact_hospital_performance
+
+		column 'id'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: id
+
+		column 'ccn'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: ccn
+
+		column 'measure_id'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: measure_id
+
+		column 'period_id'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: period_id
+
+		column 'snapshot_id'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: snapshot_id
+
+		column 'value'
+			dataType: double
+			summarizeBy: none
+			sourceColumn: value
+
+		column 'raw_value'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: raw_value
+
+		column 'value_status'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: value_status
+
+		column 'footnote'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: footnote
+
+		column 'footnote_text'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: footnote_text
+
+		column 'comparison'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: comparison
+
+		column 'denominator'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: denominator
+
+		column 'lower_estimate'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: lower_estimate
+
+		column 'higher_estimate'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: higher_estimate
+
+		column 'source_row'
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: source_row
+
+		measure 'Supported rows' = COALESCE(COUNTROWS(fact_hospital_performance), 0)
+			formatString: #,0
+
+		measure 'Numeric rows' = COALESCE(COUNT(fact_hospital_performance[value]), 0)
+			formatString: #,0
+
+		measure 'Missing rows' = [Supported rows] - [Numeric rows]
+			formatString: #,0
+
+		measure 'Numeric coverage' = DIVIDE([Numeric rows], [Supported rows])
+			formatString: 0.0%
+
+		measure 'Comparable selection' = HASONEVALUE(dim_measure[measure_id]) && HASONEVALUE(dim_reporting_period[period_id])
+
+		measure 'Hospital value' = IF([Comparable selection] && HASONEVALUE(dim_hospital[ccn]) && [Supported rows] = 1, SELECTEDVALUE(fact_hospital_performance[value]))
+			formatString: 0.000
+
+		measure 'US published' = IF([Comparable selection], CALCULATE(IF(COUNTROWS(fact_benchmark) = 1, MAX(fact_benchmark[value])), fact_benchmark[geography] = "US"))
+			formatString: 0.000
+
+		measure 'CA published' = IF([Comparable selection], CALCULATE(IF(COUNTROWS(fact_benchmark) = 1, MAX(fact_benchmark[value])), fact_benchmark[geography] = "CA"))
+			formatString: 0.000
+
+		measure 'Gap to US' = IF(NOT ISBLANK([Hospital value]) && NOT ISBLANK([US published]), [Hospital value] - [US published])
+			formatString: +0.000;-0.000;0.000
+
+		measure 'Gap in points' = IF(SELECTEDVALUE(dim_measure[unit]) = "%", [Gap to US])
+			formatString: +0.000;-0.000;0.000
+
+		measure 'CA numeric facilities' = IF([Comparable selection], CALCULATE([Numeric rows], REMOVEFILTERS(dim_hospital)))
+			formatString: #,0
+
+		measure 'CA facility mean' = IF([Comparable selection], CALCULATE(AVERAGE(fact_hospital_performance[value]), REMOVEFILTERS(dim_hospital)))
+			formatString: 0.000
+
+		measure 'HF readmissions' = CALCULATE([Hospital value], dim_measure[measure_id] = "READM_30_HF", dim_reporting_period[period_id] = "2023-07-01_2025-06-30")
+			formatString: 0.0"%"
+
+		measure 'HF US gap pp' = CALCULATE([Gap in points], dim_measure[measure_id] = "READM_30_HF", dim_reporting_period[period_id] = "2023-07-01_2025-06-30")
+			formatString: +0.000;-0.000;0.000
+
+		measure 'Rating nine or ten' = CALCULATE([Hospital value], dim_measure[measure_id] = "H_HSP_RATING_9_10", dim_reporting_period[period_id] = "2025-01-01_2025-12-31")
+			formatString: 0.0"%"
+
+		measure 'Rating US gap pp' = CALCULATE([Gap in points], dim_measure[measure_id] = "H_HSP_RATING_9_10", dim_reporting_period[period_id] = "2025-01-01_2025-12-31")
+			formatString: +0.000;-0.000;0.000
+
+		measure 'National errors' = CALCULATE(SUM(fact_data_quality[count]), fact_data_quality[severity] = "error")
+			formatString: #,0
+
+		measure 'National nulls' = CALCULATE(SUM(fact_data_quality[count]), fact_data_quality[rule] = "unavailable_value")
+			formatString: #,0
+
+		measure 'Source rows' = SUM(source_snapshot[rows])
+			formatString: #,0
+
+		measure 'Release age at snapshot' = IF(HASONEVALUE(source_snapshot[snapshot_id]) && NOT ISBLANK(MAX(source_snapshot[released])), DATEDIFF(MAX(source_snapshot[released]), DATE(2026,12,13), DAY))
+			formatString: #,0
+
+		partition fact_hospital_performance = m
+			mode: import
+			source =
+				LoadCsv("fact_hospital_performance.csv", {{"id", type text}, {"ccn", type text}, {"measure_id", type text}, {"period_id", type text}, {"snapshot_id", type text}, {"value", type number}, {"raw_value", type text}, {"value_status", type text}, {"footnote", type text}, {"footnote_text", type text}, {"comparison", type text}, {"denominator", type text}, {"lower_estimate", type text}, {"higher_estimate", type text}, {"source_row", Int64.Type}}, 15534)
+
+	table fact_benchmark
+
+		column 'id'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: id
+
+		column 'measure_id'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: measure_id
+
+		column 'period_id'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: period_id
+
+		column 'geography'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: geography
+
+		column 'value'
+			dataType: double
+			summarizeBy: none
+			sourceColumn: value
+
+		column 'raw_value'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: raw_value
+
+		column 'method'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: method
+
+		column 'snapshot_id'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: snapshot_id
+
+		column 'footnote'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: footnote
+
+		column 'source_row'
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: source_row
+
+		partition fact_benchmark = m
+			mode: import
+			source =
+				LoadCsv("fact_benchmark.csv", {{"id", type text}, {"measure_id", type text}, {"period_id", type text}, {"geography", type text}, {"value", type number}, {"raw_value", type text}, {"method", type text}, {"snapshot_id", type text}, {"footnote", type text}, {"source_row", Int64.Type}}, 66)
+
+	table fact_data_quality
+
+		column 'rule'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: rule
+
+		column 'severity'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: severity
+
+		column 'count'
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: count
+
+		partition fact_data_quality = m
+			mode: import
+			source =
+				LoadCsv("fact_data_quality.csv", {{"rule", type text}, {"severity", type text}, {"count", Int64.Type}}, 2)
+
+	table ed_shift
+
+		column 'shift_id'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: shift_id
+
+		column 'label'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: label
+
+		column 'start_hour'
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: start_hour
+
+		partition ed_shift = m
+			mode: import
+			source =
+				LoadCsv("ed_shift.csv", {{"shift_id", type text}, {"label", type text}, {"start_hour", Int64.Type}}, 4)
+
+	table ed_encounter
+
+		column 'encounter_id'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: encounter_id
+
+		column 'shift_id'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: shift_id
+
+		column 'arrival_time'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: arrival_time
+
+		column 'clinician_time'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: clinician_time
+
+		column 'decision_time'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: decision_time
+
+		column 'departure_time'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: departure_time
+
+		column 'disposition'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: disposition
+
+		column 'source_row'
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: source_row
+
+		column 'wait_minutes'
+			dataType: double
+			summarizeBy: none
+			sourceColumn: wait_minutes
+
+		column 'length_of_stay_minutes'
+			dataType: double
+			summarizeBy: none
+			sourceColumn: length_of_stay_minutes
+
+		column 'boarding_minutes'
+			dataType: double
+			summarizeBy: none
+			sourceColumn: boarding_minutes
+
+		measure 'ED arrivals' = COALESCE(COUNTROWS(ed_encounter), 0)
+			formatString: #,0
+
+		measure 'ED numeric waits' = COALESCE(COUNT(ed_encounter[wait_minutes]), 0)
+			formatString: #,0
+
+		measure 'ED missing waits' = [ED arrivals] - [ED numeric waits]
+			formatString: #,0
+
+		measure 'ED missing share' = DIVIDE([ED missing waits], [ED arrivals])
+			formatString: 0.0%
+
+		measure 'ED median minutes' = MEDIAN(ed_encounter[wait_minutes])
+			formatString: 0.0
+
+		measure 'ED rejected total' = COALESCE(COUNTROWS(ed_exception), 0)
+			formatString: #,0
+
+		partition ed_encounter = m
+			mode: import
+			source =
+				LoadCsv("ed_encounter.csv", {{"encounter_id", type text}, {"shift_id", type text}, {"arrival_time", type text}, {"clinician_time", type text}, {"decision_time", type text}, {"departure_time", type text}, {"disposition", type text}, {"source_row", Int64.Type}, {"wait_minutes", type number}, {"length_of_stay_minutes", type number}, {"boarding_minutes", type number}}, 4303)
+
+	table ed_exception
+
+		column 'source_row'
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: source_row
+
+		column 'encounter_id'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: encounter_id
+
+		column 'rule'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: rule
+
+		partition ed_exception = m
+			mode: import
+			source =
+				LoadCsv("ed_exception.csv", {{"source_row", Int64.Type}, {"encounter_id", type text}, {"rule", type text}}, 29)
+
+	relationship fact_hospital_performance_dim_hospital
+		fromColumn: fact_hospital_performance.ccn
+		toColumn: dim_hospital.ccn
+
+	relationship fact_hospital_performance_dim_measure
+		fromColumn: fact_hospital_performance.measure_id
+		toColumn: dim_measure.measure_id
+
+	relationship fact_hospital_performance_dim_reporting_period
+		fromColumn: fact_hospital_performance.period_id
+		toColumn: dim_reporting_period.period_id
+
+	relationship fact_hospital_performance_source_snapshot
+		fromColumn: fact_hospital_performance.snapshot_id
+		toColumn: source_snapshot.snapshot_id
+
+	relationship fact_benchmark_dim_measure
+		fromColumn: fact_benchmark.measure_id
+		toColumn: dim_measure.measure_id
+
+	relationship fact_benchmark_dim_reporting_period
+		fromColumn: fact_benchmark.period_id
+		toColumn: dim_reporting_period.period_id
+
+	relationship fact_benchmark_source_snapshot
+		fromColumn: fact_benchmark.snapshot_id
+		toColumn: source_snapshot.snapshot_id
+
+	relationship ed_encounter_ed_shift
+		fromColumn: ed_encounter.shift_id
+		toColumn: ed_shift.shift_id

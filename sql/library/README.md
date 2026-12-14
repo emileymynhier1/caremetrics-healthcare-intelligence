@@ -1,20 +1,20 @@
-# Executable analytical SQL
+# Analytical SQL | Questions and verified outputs
 
-These eight read-only examples run against the same validated SQLite database as the local application. Parameters are bound, never interpolated from user input. They complement the [synthetic operational queries](../../operational-case/sql/) and [case reproduction query](../../case-study/reproduce.sql).
+From a clean, single-release database run `python scripts/verify_sql_library.py`, `python scripts/verify_release_data.py`, `python -m scripts.build_operational_case` and `python bi/build_import.py --check`. Review [the eight result sets with bound parameters and SQL hashes](../../reports/sql-library-verification.json), [workbook controls](../../bi/verification.json) and [synthetic outputs](../../operational-case/evidence.json). Record numbers count the header as one. A null marks a retained row without a numeric result. A missing row supplies no denominator.
 
-| Query | Technique | Check or interpretation |
-|---|---|---|
-| 01 exact-period benchmark | CTE, joins, aggregation | Rideout HF 22.0; CA mean 21.4102564, numeric n 273 |
-| 02 missingness | Conditional aggregation | Numeric plus missing equals supported rows; genuine zeros counted separately |
-| 03 unmatched identifiers | Left join and anti-match | 38 unmatched CCNs and 275 quarantined source rows |
-| 04 duplicate grain | GROUP BY / HAVING | No duplicate facility-measure-period-snapshot records |
-| 05 lineage | Fact-to-source join | Original CSV row, source URL and immutable checksum |
-| 06 observation inventory | LAG window | Earlier-period inventory only; no automatic change calculation |
-| 07 official reference | Correlated latest-source selection | CMS US 21.3, official CA unavailable for this measure-period |
-| 08 query plan | SQLite EXPLAIN QUERY PLAN | Fact composite key supports facility/measure/period lookup |
+| Question and implementation | Inputs and assumptions | Expected control | Observed and checked |
+|---|---|---|---|
+| [01 How far is Rideout from the facility mean?](01_exact_period_benchmark.sql) | Current CA facts and directory, one HF record per CCN, July 2023 to June 2025 | One selected row, equal weight per available hospital including the selected facility | 22% vs 21.410256%, n=273 of 336. Independently grouped the exported rows |
+| [02 Which measures have missing results?](02_missingness.sql) | Same CA view by exact measure and period | Numeric + null = supported in each group, zeros remain numeric | 48 groups, 10,871 numeric including 187 zeros, 4,663 null, 15,534 supported. Compared to the published rows |
+| [03 Which CCNs need identity review?](03_unmatched_identifiers.sql) | National error queue against directory, preserve unmatched keys | Sum by CCN equals the rejected source population in this snapshot | 38 unmatched identifiers and 275 rows. Cross-checked against the error ledger |
+| [04 Could repeated rows bias an average?](04_duplicate_grain.sql) | Performance facts at CCN, measure, period and snapshot | Empty result | Zero groups. Independently checked uniqueness in the CA extract |
+| [05 Which source supports the displayed value?](05_lineage.sql) | Fact and snapshot IDs for 050133 and the HF period | One source for this release | Dataset 632h-zaca, CSV record 4,885, 22%. Reconciled to hashed raw source |
+| [06 Can we report change?](06_observation_inventory.sql) | Ordered periods within facility and measure | No prior comparable period in this release | 48 rows for 050133, all prior periods null. Having two periods in future would still require method and overlap review |
+| [07 Is there an official state HF rate?](07_official_reference.sql) | Published reference facts by measure, period and geography | US 21.3%, no state rate from category counts | One US result, cvcs-xecj record 13. Matched to source. No imputed state value |
+| [08 Does one-record lookup scan the table?](08_sqlite_query_plan.sql) | SQLite plan for CCN + measure + period | Index search on the fact key | One indexed search on the composite uniqueness index. Plans vary by engine |
+| [Can the case be reproduced without the UI?](../../case-study/reproduce.sql) | Four hospitals × five measures, reference window partitioned by geography | 20 unique pairs | All 20 values and official comparisons agree with case evidence. Checked 20 cached formula gaps against independent SQL |
+| [How do waits vary by arrival shift?](../../operational-case/sql/shift_metrics.sql) | Validated synthetic encounters and shift dimension. Exclude missing waits only from wait statistics | Four groups and ordered medians with nearest-rank p90 | Four groups, 4,112 waits. Independent Python medians and p90 agree for every shift |
+| [Does daily volume reconcile?](../../operational-case/sql/daily_volume.sql) | Arrival date, rolling window over observed dates | 90 groups, totals agree with accepted batch | 90 days, 4,303 arrivals, 4,112 waits. First window covers one observed day |
+| [Which stays have a boarding interval?](../../operational-case/sql/boarding_cohorts.sql) | Synthetic admissions only. Scenario threshold has no clinical standing | Four shift groups, recorded intervals bounded by admissions | Night 99 of 99 recorded, 39 above the scenario threshold. Checked against the accepted encounters |
 
-Run `python -m scripts.verify_sql_library` after ingestion. [Executed results](../../reports/sql-library-verification.json) include parameters, every query hash, result rows and the actual plan. Verification independently checks the clinical baseline, peer count/mean, missingness balance and unresolved identifier totals. Full original-row reconciliation is separate: `python -m etl.reconcile`.
-
-Queries 01-07 use broadly portable relational constructs; 08 is SQLite-specific. The PostgreSQL/dbt verification path is documented in [engineering validation](../../ENGINEERING_VERIFICATION.md). Portability is not claimed from text inspection alone. The current snapshot contains one current comparable period for most measures, so LAG can return null. Adding history does not itself establish method comparability or authorize SPC.
-
-The key plan is evidence of index selection, not a measured production SLA. Performance depends on workload, cardinality, concurrency and database configuration. Additional indexes should follow measured queries and write-cost review.
+The PostgreSQL [plan capture](../../reports/postgres-plan.json) used the measure-period index and returned 336 CA rows in one 38.671 ms execution. This is a local observation, not a latency guarantee. SQLite used `ix_operational_shift_wait` for the indexed shift lookup. Existing keys support these access paths. The local comparison code now computes tied midranks once per distinct numeric value instead of scanning every value for each facility.

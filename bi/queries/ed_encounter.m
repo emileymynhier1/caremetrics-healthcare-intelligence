@@ -1,0 +1,1 @@
+LoadCsv("ed_encounter.csv", {{"encounter_id", type text}, {"shift_id", type text}, {"arrival_time", type text}, {"clinician_time", type text}, {"decision_time", type text}, {"departure_time", type text}, {"disposition", type text}, {"source_row", Int64.Type}, {"wait_minutes", type number}, {"length_of_stay_minutes", type number}, {"boarding_minutes", type number}}, 4303)

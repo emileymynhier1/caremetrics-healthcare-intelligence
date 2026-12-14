@@ -17,5 +17,5 @@ def main():
     after={t:one('SELECT COUNT(*) n FROM '+t)['n'] for t in before};assert before==after
     result.update(idempotent_counts=after,duration_seconds=round(time.perf_counter()-began,3))
     (ROOT/'reports/reconciliation.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
-    subprocess.run([sys.executable,'-m','pytest','-q','--junitxml=reports/pytest-results.xml'],check=True,cwd=ROOT)
+    subprocess.run([sys.executable,'-m','pytest','-q','--junitxml=work/checks/pytest-results.xml'],check=True,cwd=ROOT)
 if __name__=='__main__':main()

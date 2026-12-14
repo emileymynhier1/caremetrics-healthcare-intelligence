@@ -10,7 +10,7 @@ from etl.contracts import preflight
 def digest(*items):return hashlib.sha256('|'.join(str(x) for x in items).encode()).hexdigest()
 def utc():return datetime.now(timezone.utc).isoformat()
 def parse_value(raw):
-    s=str(raw or '').strip()
+    s=str('' if raw is None else raw).strip()
     states={'':'missing','Not Available':'unavailable','Not Applicable':'not_applicable','N/A':'unavailable','Too Few to Report':'suppressed','--':'unavailable'}
     if s in states:return None,states[s]
     if re.search(r'too few|suppress',s,re.I):return None,'suppressed'
@@ -29,6 +29,10 @@ def validate(value,status,sem,start,end,ccn,known):
     errors=[]
     if ccn not in known:errors.append(('foreign_key','Facility CCN not found in current general information'))
     if not re.fullmatch(r'[A-Z0-9]{6}',ccn):errors.append(('identifier','CCN must preserve six source characters'))
+    return errors+validate_value(value,status,sem,start,end)
+
+def validate_value(value,status,sem,start,end):
+    errors=[]
     if status=='invalid':errors.append(('numeric_type','Unrecognized numeric value'))
     if value is not None and ((sem['minimum'] is not None and value<sem['minimum']) or (sem['maximum'] is not None and value>sem['maximum'])):errors.append(('measure_range','Value outside registered measure range'))
     if start and end and start>end:errors.append(('period_order','Reporting start is later than end'))
@@ -44,15 +48,18 @@ def main():
     with (ROOT/'etl/facility_crosswalk.csv').open() as f:cross={r['ccn']:r for r in csv.DictReader(f)}
     stats={'source_rows':sum(m['rows'] for m in manifests),'datasets':len(manifests),'loaded_facts':0,'loaded_benchmarks':0,'quarantined':0,'skipped_snapshots':0,'unsupported_rows':0,'rules':['schema_columns','checksum','foreign_key','identifier','numeric_type','measure_range','period_order','duplicate','unavailable_value','schema_change','source_freshness']}
     with engine.begin() as conn:
-        known={r[0] for r in conn.execute(select(hospital.c.ccn))}; mids={r[0] for r in conn.execute(select(measure.c.measure_id))};pids={r[0] for r in conn.execute(select(period.c.period_id))}
+        known=set();registered={r[0] for r in conn.execute(select(hospital.c.ccn))}; mids={r[0] for r in conn.execute(select(measure.c.measure_id))};pids={r[0] for r in conn.execute(select(period.c.period_id))}
         existing={r[0] for r in conn.execute(select(snapshot.c.snapshot_id))}
         m=sources['xubh-q36u']
         with (ROOT/m['path']).open(encoding='utf-8-sig') as f:
             hs=[]
             for r in csv.DictReader(f):
                 c=r['Facility ID'];x=cross.get(c,{})
-                if c not in known:
-                    hs.append({'ccn':c,'name':r['Facility Name'],'state':r['State'],'city':r['City/Town'],'address':r['Address'],'hospital_type':r['Hospital Type'],'system':x.get('system','Other / unverified'),'system_evidence':x.get('evidence',''),'overall_rating':parse_value(r['Hospital overall rating'])[0]});known.add(c)
+                if not re.fullmatch(r'[A-Z0-9]{6}',c) or c in known:
+                    raise ValueError('Invalid or duplicate directory identifier')
+                known.add(c)
+                if c not in registered:
+                    hs.append({'ccn':c,'name':r['Facility Name'],'state':r['State'],'city':r['City/Town'],'address':r['Address'],'hospital_type':r['Hospital Type'],'system':x.get('system','Other / unverified'),'system_evidence':x.get('evidence',''),'overall_rating':parse_value(r['Hospital overall rating'])[0]})
             if hs:conn.execute(insert(hospital),hs)
         for m in manifests:
             sid=digest(m['id'],m['sha256'])
@@ -87,6 +94,8 @@ def main():
                     if not any(k in r for k in ['Score','National Rate','HCAHPS Answer Percent','Excess Readmission Ratio','Total Performance Score','Total HAC Score']):stats['unsupported_rows']+=1;continue
                     try:a,b=date(ps),date(pe)
                     except ValueError as e:issue(line,r,'period_order',str(e));stats['quarantined']+=1;continue
+                    if pid and not re.fullmatch(r'FY[0-9]{4}',pid):
+                        issue(line,r,'period_order','Invalid fiscal year');stats['quarantined']+=1;continue
                     if not pid and (not a or not b):issue(line,r,'period_order','Missing observation period');stats['quarantined']+=1;continue
                     pid=pid or a+'_'+b
                     if mid not in mids:
@@ -96,10 +105,15 @@ def main():
                         conn.execute(insert(period),{'period_id':pid,'start_date':a,'end_date':b,'label':f'{a} to {b}' if a else pid+' program score (component periods differ)'});pids.add(pid)
                     val,status=parse_value(raw)
                     if status=='unavailable' and '1' in re.split(r'[,; ]+',ft):status='suppressed'
-                    c=r.get('Facility ID');key=(c or r.get('State','US'),mid,pid)
+                    facility_row='Facility ID' in r
+                    c=r.get('Facility ID') or ''
+                    geo=r.get('State','US')
+                    if not facility_row and not re.fullmatch(r'[A-Z]{2}',geo or ''):
+                        issue(line,r,'identifier','Missing or invalid geography');stats['quarantined']+=1;continue
+                    key=(c if facility_row else geo,mid,pid)
                     if key in seen:issue(line,r,'duplicate','Repeated facility/geography-measure-period within snapshot');stats['quarantined']+=1;continue
                     seen.add(key)
-                    errors=validate(val,status,sem,a,b,c,known) if c else ([('numeric_type','Unrecognized benchmark')] if status=='invalid' else [])
+                    errors=validate(val,status,sem,a,b,c,known) if facility_row else validate_value(val,status,sem,a,b)
                     if errors:
                         for rule,msg in errors:issue(line,r,rule,msg)
                         stats['quarantined']+=1;continue

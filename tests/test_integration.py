@@ -115,3 +115,24 @@ def test_export_reads_every_page(monkeypatch):
     monkeypatch.setattr(reports,'performance',paged)
     content,_=reports.export_data('csv')
     assert calls==[0,1] and b'050133' in content and b'050335' in content
+
+def test_public_initiative_sample_omits_local_records(monkeypatch):
+    from backend import reports
+    from pypdf import PdfReader
+    query=reports.rows
+    def guard(sql,*args):
+        assert 'quality_initiative' not in sql
+        return query(sql,*args)
+    monkeypatch.setattr(reports,'rows',guard)
+    pdf=reports.pdf_report('initiative','050133',public_sample=True)
+    assert '0 locally recorded' in PdfReader(io.BytesIO(pdf)).pages[0].extract_text()
+
+
+def test_experience_report_uses_only_survey_rows():
+    from backend.reports import pdf_report
+    from backend.analytics import performance
+    from pypdf import PdfReader
+    rows=performance(ccn='050133',category='Patient experience')['rows']
+    numeric=sum(row['value'] is not None for row in rows)
+    pdf=pdf_report('experience','050133')
+    assert f'{numeric} of {len(rows)} supported' in PdfReader(io.BytesIO(pdf)).pages[0].extract_text()
